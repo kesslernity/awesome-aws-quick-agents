@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+* 2.md
+* 2.py
+* 2.json
+# Drafts that still carry a blocker. Nothing under build/ is publishable.
+build/
+tools/.safety-register.lock
+tools/safety-register.json.tmp

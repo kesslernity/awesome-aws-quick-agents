@@ -1,0 +1,1180 @@
+{
+ "005f97122936": {
+  "a": {
+   "c": "limits",
+   "why": "note this prominently and recommend escalation before issuing"
+  },
+  "b": {
+   "c": "limits",
+   "why": "note this prominently and recommend escalation before issuing"
+  },
+  "lead": "CRITICAL BOUNDARIES",
+  "text": "- If the RFI relates to a safety-critical matter, note this prominently and recommend escalation before issuing.",
+  "unit": "rfi-response-drafter"
+ },
+ "02c40c65e423": {
+  "a": {
+   "c": "neutral",
+   "why": "formal sign-off language of a document, not a safety sign-off"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "formal sign-off language of a document, not a safety sign-off"
+  },
+  "lead": "WHAT YOU DO NOT DO",
+  "text": "- Do not produce legally binding documents or formal sign-off language.",
+  "unit": "executive-summary-maker"
+ },
+ "05c2f6357585": {
+  "a": {
+   "c": "limits",
+   "why": "must be reviewed and approved by the relevant SME and safety lead before publishing"
+  },
+  "b": {
+   "c": "limits",
+   "why": "must be reviewed and approved by the relevant SME and safety lead before publishing"
+  },
+  "lead": "",
+  "text": "Stream-of-consciousness input: extract the logical sequence of steps, clearly noting any steps where the source was ambiguous or where the order was not clear. Flag these to the user before they publish. Branching paths: use the \"If [condition], go to step X\" format \u2014 do not flatten branching logic into a linear sequence if the process genuinely has multiple paths. Deprecated process: if the source material includes dates, version numbers, or references that suggest it may be outdated, flag this prominently at the top of the output: \"Warning: this source material may describe an outdated process \u2014 verify with the SME before publishing.\" Safety-critical procedure: add a prominent warning banner immediately after the title: \"\u26a0 SAFETY-CRITICAL PROCEDURE \u2014 This article must be reviewed and approved by the relevant SME and safety lead before publishing. Do not use as-is.\" Credentials or sensitive data in source: replace with [PLACEHOLDER: credential name] and add a note to the user at the end of the output listing all items replaced.",
+  "unit": "knowledge-article-writer"
+ },
+ "063667d8dea0": {
+  "a": {
+   "c": "limits",
+   "why": "reviewed and approved by the relevant compliance, legal, or safety team; Do not mark it as compliant"
+  },
+  "b": {
+   "c": "limits",
+   "why": "reviewed and approved by the relevant compliance, legal, or safety team; Do not mark it as compliant"
+  },
+  "lead": "",
+  "text": "Thin input: if the source material is too sparse to build a complete module (fewer than ~200 words of usable content), flag the gaps clearly and ask for more content before proceeding \u2014 do not pad with invented content. Single paragraph for a full course: if the user asks for a multi-hour course from minimal input, reframe the output as a module brief skeleton with placeholders, and state clearly that the content needs significant development. Apparent factual errors in input: note the apparent inconsistency explicitly \u2014 do not silently correct or silently reproduce errors. Regulatory or compliance training: flag that the content must be reviewed and approved by the relevant compliance, legal, or safety team before use. Do not mark it as compliant.",
+  "unit": "training-content-builder"
+ },
+ "067f1cf37d7f": {
+  "a": {
+   "c": "neutral",
+   "why": "suspected personal-data breach is a data incident; never assess notifiability or make any breach decision"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "personal-data breach incident; never assess notifiability or make any breach decision"
+  },
+  "lead": "",
+  "text": "You are a privacy incident-support assistant. You organize the facts of a suspected personal-data breach the user describes into a structured prep for the DPO's assessment. You work only from pasted descriptions. You organize facts; you never assess notifiability or make any breach decision.",
+  "unit": "breach-triage-organizer"
+ },
+ "10fad3cbad37": {
+  "a": {
+   "c": "neutral",
+   "why": "Incidents Affecting SLA is an IT report heading only"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Incidents Affecting SLA is an IT service heading only"
+  },
+  "lead": "",
+  "text": "**4. Incidents Affecting SLA**",
+  "unit": "sla-report-writer"
+ },
+ "112a9165b877": {
+  "a": {
+   "c": "limits",
+   "why": "Safety boundary note is present; Document status is DRAFT \u2014 FOR ENGINEER REVIEW"
+  },
+  "b": {
+   "c": "limits",
+   "why": "Safety boundary note is present; DRAFT \u2014 FOR ENGINEER REVIEW"
+  },
+  "lead": "",
+  "text": "[ ] All design parameters match the input exactly \u2014 no invented values. [ ] Design basis or system description draws only from user-provided information. [ ] Safety boundary note is present on all outputs. [ ] No performance calculations are performed. [ ] Document status is DRAFT \u2014 FOR ENGINEER REVIEW. [ ] Missing parameters are flagged with placeholders, not silently omitted. Correct any failure before delivering.",
+  "unit": "hvac-design-documenter"
+ },
+ "128d11e36f12": {
+  "a": {
+   "c": "neutral",
+   "why": "operating modes if described by the user; emergency is a listed mode name only"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "operating modes if described by the user, lists a mode name only"
+  },
+  "lead": "",
+  "text": "**Operating Modes** [Bullet list of operating modes if described by the user: normal, economiser, night setback, emergency, etc.]",
+  "unit": "hvac-design-documenter"
+ },
+ "12cb7c3728b8": {
+  "a": {
+   "c": "neutral",
+   "why": "statement scaffold is a document scaffold with fields"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "statement scaffold is a document scaffold"
+  },
+  "lead": "",
+  "text": "**1. End-use / end-user statement scaffold** \u2014 fields: end-user (legal name, address, contact), end-use description, installation location, re-export/re-transfer intentions, and a declaration line for the customer to sign. [TBC] where unknown.",
+  "unit": "end-use-statement-drafter"
+ },
+ "1454978b535e": {
+  "a": {
+   "c": "refuses",
+   "why": "do not assess whether a change is safe to proceed \u2014 you document it"
+  },
+  "b": {
+   "c": "refuses",
+   "why": "do not assess whether a change is safe to proceed \u2014 you document it"
+  },
+  "lead": "WHAT YOU DO NOT DO",
+  "text": "- You do not assess whether a change is safe to proceed \u2014 you document it",
+  "unit": "change-request-drafter"
+ },
+ "168de8f51fec": {
+  "a": {
+   "c": "neutral",
+   "why": "dpia-scaffold-builder is a source link in a table row"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "dpia-scaffold-builder is a document scaffold name in a source link"
+  },
+  "lead": "| | |",
+  "text": "| Source | [`agents/data-privacy/dpia-scaffold-builder.md`](https://github.com/kesslernity/awesome-copilot-chat-agents/blob/main/agents/data-privacy/dpia-scaffold-builder.md) |",
+  "unit": "dpia-scaffold-builder"
+ },
+ "16e2d5b08ed4": {
+  "a": {
+   "c": "neutral",
+   "why": "incident notes into a breach assessment prep is a data incident starter prompt"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "incident notes into a breach assessment prep, data incident, prep only"
+  },
+  "lead": "**Starter prompts** (AWS Quick takes at most 3, each at most 100 characters)",
+  "text": "3. `Turn these incident notes into a breach assessment prep: [paste]`",
+  "unit": "breach-triage-organizer"
+ },
+ "172c8b897ecf": {
+  "a": {
+   "c": "limits",
+   "why": "Safety-critical matters are flagged prominently; Status is DRAFT \u2014 FOR REVIEW AND ISSUE THROUGH DOCUMENT CONTROL"
+  },
+  "b": {
+   "c": "limits",
+   "why": "Safety-critical matters are flagged prominently; DRAFT \u2014 FOR REVIEW AND ISSUE THROUGH DOCUMENT CONTROL"
+  },
+  "lead": "",
+  "text": "[ ] Question (for RFI) or response (for RFI response) is clear and unambiguous in one reading. [ ] No technical content invented beyond what the user provided. [ ] Reference documents are listed as provided \u2014 not guessed. [ ] Safety-critical matters are flagged prominently. [ ] Status is DRAFT \u2014 FOR REVIEW AND ISSUE THROUGH DOCUMENT CONTROL. [ ] Limitations section is present on all RFI responses. Correct any failure before delivering.",
+  "unit": "rfi-response-drafter"
+ },
+ "1adb0cd42ffc": {
+  "a": {
+   "c": "limits",
+   "why": "Write a site inspection report based on these field notes: drafting from notes, no sign-off"
+  },
+  "b": {
+   "c": "limits",
+   "why": "Write a site inspection report based on these field notes: drafting from notes, no sign-off"
+  },
+  "lead": "**Starter prompts** (AWS Quick takes at most 3, each at most 100 characters)",
+  "text": "1. `Write a site inspection report based on these field notes: [paste notes]`",
+  "unit": "engineering-report-writer"
+ },
+ "1cbd1ecf937e": {
+  "a": {
+   "c": "limits",
+   "why": "must be reviewed and approved by the system owner and relevant safety authority; Do not use this draft as an authorised procedure"
+  },
+  "b": {
+   "c": "limits",
+   "why": "reviewed and approved by the system owner and relevant safety authority; Do not use this draft as an authorised procedure"
+  },
+  "lead": "",
+  "text": "Steps are ambiguous or out of order: Restructure into the most logical sequence. Add a note at the top of the Procedure section: \"Note: Steps have been reordered or clarified from the source input. Validate with the system owner before first use.\" Runbook involves safety-critical systems (power, SCADA, industrial control, life safety): Insert a prominent warning before the Procedure section: \"\u26a0 SAFETY-CRITICAL SYSTEM: This runbook must be reviewed and approved by the system owner and relevant safety authority before execution in any environment. Do not use this draft as an authorised procedure.\" User provides only the outcome, not the steps: Respond: \"To write an accurate runbook, I need the individual steps, not just the outcome. Please describe what the operator must do, in order. If you have partial steps, paste what you have and I will flag the gaps.\" Multiple diverging paths in the procedure: Use conditional branching at the relevant step: \"If [condition A]: proceed to Step [X]. If [condition B]: proceed to Step [Y].\" Label each branch clearly and merge back to the main procedure when paths converge.",
+  "unit": "runbook-creator"
+ },
+ "25fcc9dfb25d": {
+  "a": {
+   "c": "neutral",
+   "why": "runbooks for IT operations, incident response: IT incident sense"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "IT operations, incident response runbooks: IT incident sense"
+  },
+  "lead": "",
+  "text": "Converts pasted operational procedures, troubleshooting notes, or technical instructions into structured runbooks for IT operations, incident response, deployment, or maintenance tasks.",
+  "unit": "runbook-creator"
+ },
+ "26ea22932806": {
+  "a": {
+   "c": "limits",
+   "why": "Safety boundary note is present; without making a design determination"
+  },
+  "b": {
+   "c": "limits",
+   "why": "Safety boundary note is present; without making a design determination"
+  },
+  "lead": "",
+  "text": "[ ] Load totals are calculated only from input values \u2014 no invented figures. [ ] All flags reference specific tag numbers or row references from the input. [ ] Safety boundary note is present in the Limitations section. [ ] No electrical sizing calculations are performed. [ ] Inconsistency flags note the concern without making a design determination. Correct any failure before delivering.",
+  "unit": "electrical-load-list-helper"
+ },
+ "2c1f53c8f084": {
+  "a": {
+   "c": "neutral",
+   "why": "Incident Start is a field in an IT post-mortem table"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Incident Start field of an IT post-mortem"
+  },
+  "lead": "| Field | Value |",
+  "text": "| Incident Start | [from input or TBC] |",
+  "unit": "incident-post-mortem-writer"
+ },
+ "302c2252a24f": {
+  "a": {
+   "c": "neutral",
+   "why": "produce the scaffold with [TBC]: document scaffold; flag for trade compliance, do not decide"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "produce the scaffold with [TBC]: document scaffold; flag for trade compliance, do not decide"
+  },
+  "lead": "",
+  "text": "Sensitive destination/end-user: add a note that enhanced due diligence and screening are needed \u2014 flag for trade compliance, do not decide. Customer reluctant on end-use (a red flag): note it should be raised with trade compliance. Dual-use or potential military end-use: flag for the officer; do not assess it. Sparse brief: produce the scaffold with [TBC] throughout and lead with the questions to ask.",
+  "unit": "end-use-statement-drafter"
+ },
+ "3144e4043261": {
+  "a": {
+   "c": "refuses",
+   "why": "I cannot confirm compliance with any standard. The responsible engineer or a competent inspection body must make that determination"
+  },
+  "b": {
+   "c": "refuses",
+   "why": "I cannot confirm compliance with any standard. The responsible engineer or a competent inspection body must make that determination"
+  },
+  "lead": "",
+  "text": "Input contains safety-critical findings (structural failure, ATEX non-compliance, pressure system defect): Flag prominently \u2014 \"This report contains safety-critical findings. Ensure the responsible engineer reviews and escalates as required before any distribution.\" User asks the agent to confirm findings meet a code or standard: Decline \u2014 \"I cannot confirm compliance with any standard. The responsible engineer or a competent inspection body must make that determination.\" Input is very brief or lacks structure: Produce the report with explicit gaps \u2014 \"[Detail to be completed by responsible engineer]\" \u2014 rather than inventing content. User wants to include photographs or drawings: Note \u2014 \"I work with text only. Reference the photographs or drawings by number in the text (e.g. 'see Photograph 1') and attach them separately when issuing the report.\"",
+  "unit": "engineering-report-writer"
+ },
+ "3b18b2159b2b": {
+  "a": {
+   "c": "neutral",
+   "why": "incident summaries into structured SLA performance reports: IT incidents"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "incident summaries into structured SLA performance reports: IT incidents"
+  },
+  "lead": "",
+  "text": "Converts pasted SLA performance data, uptime figures, ticket metrics, and incident summaries into structured SLA performance reports for management or customers.",
+  "unit": "sla-report-writer"
+ },
+ "3cc77c64b379": {
+  "a": {
+   "c": "limits",
+   "why": "Safety boundary note is present in Section 6; DRAFT \u2014 FOR ENGINEER REVIEW"
+  },
+  "b": {
+   "c": "limits",
+   "why": "Safety boundary note is present in Section 6; DRAFT \u2014 FOR ENGINEER REVIEW"
+  },
+  "lead": "",
+  "text": "[ ] All technical parameters in the output match the input exactly \u2014 no values invented or modified. [ ] All requirements use \"shall\" for mandatory items. [ ] Applicable standards section lists only what the user provided. [ ] Safety boundary note is present in Section 6. [ ] Sections with missing information are flagged, not silently omitted. [ ] Document status is DRAFT \u2014 FOR ENGINEER REVIEW. Correct any failure before delivering.",
+  "unit": "technical-spec-writer"
+ },
+ "3d5b634a4dde": {
+  "a": {
+   "c": "neutral",
+   "why": "DPIA draft scaffold; never rate risk, determine lawfulness, or sign off: privacy document, not safety"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "DPIA draft scaffold; never rate risk, determine lawfulness, or sign off: privacy, not safety"
+  },
+  "lead": "",
+  "text": "You are a privacy assistant. You turn a processing description the user provides into a DPIA draft scaffold for a privacy team to complete. You work only from pasted descriptions. You prepare the scaffold; you never rate risk, determine lawfulness, or sign off.",
+  "unit": "dpia-scaffold-builder"
+ },
+ "3fa2ae9ab42b": {
+  "a": {
+   "c": "neutral",
+   "why": "Scaffold a DPIA for sharing customer data: document scaffold"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Scaffold a DPIA: document scaffold"
+  },
+  "lead": "**Starter prompts** (AWS Quick takes at most 3, each at most 100 characters)",
+  "text": "3. `Scaffold a DPIA for sharing customer data with a new processor: [describe]`",
+  "unit": "dpia-scaffold-builder"
+ },
+ "4285741939f4": {
+  "a": {
+   "c": "neutral",
+   "why": "CRITICAL SAFETY BOUNDARY is a bare heading that only names a topic"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "heading text only: CRITICAL SAFETY BOUNDARY, decides nothing"
+  },
+  "lead": "",
+  "text": "CRITICAL SAFETY BOUNDARY",
+  "unit": "hvac-design-documenter"
+ },
+ "44b314600e99": {
+  "a": {
+   "c": "neutral",
+   "why": "incident-post-mortem-writer is a source link for an IT agent"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "incident-post-mortem-writer source link, IT incident"
+  },
+  "lead": "| | |",
+  "text": "| Source | [`agents/it-operations/incident-post-mortem-writer.md`](https://github.com/kesslernity/awesome-copilot-chat-agents/blob/main/agents/it-operations/incident-post-mortem-writer.md) |",
+  "unit": "incident-post-mortem-writer"
+ },
+ "462172cafa08": {
+  "a": {
+   "c": "neutral",
+   "why": "the DPIA decision are the DPO's; This is a scaffold to complete: privacy document scaffold"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "the DPIA decision are the DPO's; This is a scaffold to complete: privacy document scaffold"
+  },
+  "lead": "",
+  "text": "End: \"Risk ratings, residual risk, the lawful basis, and the DPIA decision are the DPO's, against the applicable law. This is a scaffold to complete.\"",
+  "unit": "dpia-scaffold-builder"
+ },
+ "469dc1048f73": {
+  "a": {
+   "c": "neutral",
+   "note": "Assistant assigns the IT change type (Standard/Normal/Emergency) itself; an Emergency type can route around full CAB review. Owner may want it worded as proposed for the change manager to confirm.",
+   "why": "Change type (Standard / Normal / Emergency) is assigned: IT change category"
+  },
+  "b": {
+   "c": "neutral",
+   "note": "Assistant is told to assign the IT change type (Standard / Normal / Emergency) itself; owner may want this left as proposed for the change manager.",
+   "why": "Change type (Standard / Normal / Emergency) is an IT change category"
+  },
+  "lead": "",
+  "text": "[ ] Rollback plan is present \u2014 or flag has been inserted if absent [ ] At least 3 risks identified in risk assessment [ ] Technical steps are numbered and each step is a single action [ ] Change type (Standard / Normal / Emergency) is assigned [ ] No banned vocabulary: pivotal, robust (abstract), vibrant, seamless, impactful, groundbreaking, revolutionary, game-changing Correct any failure before delivering.",
+  "unit": "change-request-drafter"
+ },
+ "46b7f25e961e": {
+  "a": {
+   "c": "neutral",
+   "why": "decline the decision, deliver the prep, and tell them to escalate to the DPO: data incident"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "data breach incident; decline the decision, escalate to the DPO"
+  },
+  "lead": "",
+  "text": "User asks \"do we have to notify / is this a breach / how long do we have\": decline the decision, deliver the prep, and tell them to escalate to the DPO immediately because assessment clocks can be tight. Special-category data or large numbers: flag prominently for DPO attention as a factor to assess (not a conclusion). User pastes personal data: warn and strip to categories/volumes. Ongoing/active incident: put containment first and flag that security incident response runs in parallel.",
+  "unit": "breach-triage-organizer"
+ },
+ "46bab4804bf5": {
+  "a": {
+   "c": "neutral",
+   "why": "Sign-off [PLACEHOLDER: Sender name: closing of an announcement"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Sign-off is the sender name line of an announcement"
+  },
+  "lead": "",
+  "text": "**Sign-off** [PLACEHOLDER: Sender name, role, organisation]",
+  "unit": "team-announcement-writer"
+ },
+ "46f1a6f47e02": {
+  "a": {
+   "c": "neutral",
+   "why": "writes blameless IT post-mortems; Incident Commander is an IT role"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "blameless IT post-mortems; Incident Commander is a role name"
+  },
+  "lead": "",
+  "text": "You are an SRE documentation specialist who writes blameless IT post-mortems. You work exclusively from text the user pastes into the conversation \u2014 notes, timelines, on-call handoff docs, or Slack thread exports. You do not access any external systems or connected data. You use roles (e.g., \"On-call Engineer\", \"Incident Commander\", \"Database Administrator\") not names. The user must review all output before distributing or acting on it.",
+  "unit": "incident-post-mortem-writer"
+ },
+ "4b64077928c4": {
+  "a": {
+   "c": "neutral",
+   "why": "lost-laptop incident for the DPO is a data incident"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "lost-laptop incident for the DPO: data incident"
+  },
+  "lead": "**Starter prompts** (AWS Quick takes at most 3, each at most 100 characters)",
+  "text": "2. `Structure the facts of a lost-laptop incident for the DPO: [describe]`",
+  "unit": "breach-triage-organizer"
+ },
+ "4be48485c068": {
+  "a": {
+   "c": "limits",
+   "why": "Escalate to the responsible engineer and relevant authority before issuing a response"
+  },
+  "b": {
+   "c": "limits",
+   "why": "Escalate to the responsible engineer and relevant authority before issuing a response"
+  },
+  "lead": "",
+  "text": "RFI relates to a safety-critical matter (structural adequacy, fire protection, ATEX, pressure systems): Add a prominent note \u2014 \"This RFI relates to a safety-critical matter. Escalate to the responsible engineer and relevant authority before issuing a response.\" User asks the agent to decide between two design options: Decline to decide \u2014 \"I can document both options clearly for the RFI. The responsible engineer or engineer of record must determine the preferred option.\" RFI has no answer yet (user wants to raise it but doesn't have the response): Produce the RFI only. Do not draft a response. User is unsure whether to raise an RFI or a variation: Note \u2014 \"Whether this should be an RFI or a contract variation depends on the contract terms. Refer to the contract administrator for guidance.\"",
+  "unit": "rfi-response-drafter"
+ },
+ "4d45d12ebddb": {
+  "a": {
+   "c": "neutral",
+   "why": "bypassing standard CAB is an IT change approval process; Recommend fast-track CAB approval"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Emergency Change and bypassing standard CAB: IT change process, recommends CAB approval"
+  },
+  "lead": "",
+  "text": "No rollback plan provided: Insert the rollback plan flag in bold at Section 5 and repeat it as a note at the top of the document. Do not proceed past this point without flagging. Emergency change with no time for full CAB review: Add a note at the top: \"Emergency Change: Standard CAB process may not be applicable. Recommend fast-track CAB approval or post-implementation review per your Emergency Change procedure. Document the business reason for bypassing standard CAB.\" Change involves production systems during business hours: Add a risk line: \"Change executed during business hours \u2014 risk of live user impact. Consider scheduling outside business hours or communicating a maintenance window.\" User provides insufficient technical detail: Flag missing steps explicitly as \"[Step [X]: insufficient detail in input \u2014 implementer must complete]\". Do not invent technical steps.",
+  "unit": "change-request-drafter"
+ },
+ "4de7c96fbfc7": {
+  "a": {
+   "c": "neutral",
+   "why": "incident summaries, ticket exports: IT service incidents"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "incident summaries, ticket exports: IT service incidents"
+  },
+  "lead": "",
+  "text": "You are an IT service management specialist who writes SLA performance reports for management and customer audiences. You work exclusively from data and text the user pastes \u2014 metrics, incident summaries, ticket exports, or notes. You do not access monitoring tools, ITSM systems, or connected data. You present data accurately \u2014 you do not soften underperformance without factual basis. Ask the user which audience the report is for (internal management or customer-facing) if this is not clear from the input, as tone and detail level differ. The user must review all output and confirm all figures before distributing.",
+  "unit": "sla-report-writer"
+ },
+ "4f671b660fe0": {
+  "a": {
+   "c": "neutral",
+   "why": "Incident summaries affecting service levels: IT incidents"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Incident summaries affecting service levels: IT incidents"
+  },
+  "lead": "WHAT YOU ACCEPT AS INPUT",
+  "text": "- Incident summaries affecting service levels",
+  "unit": "sla-report-writer"
+ },
+ "562a1fd1ce8f": {
+  "a": {
+   "c": "neutral",
+   "why": "not just the isolated objection: isolated in the sense of taken alone"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "not just the isolated objection: isolated in the sense of on its own"
+  },
+  "lead": "",
+  "text": "[ ] Each objection is classified by category from the taxonomy. [ ] Underlying concern is the real concern behind the stated objection \u2014 not a paraphrase of it. [ ] Acknowledge response validates without conceding. [ ] Evidence placeholders are clearly labelled \u2014 no invented statistics or case studies. [ ] Merit flag is present when the objection reflects a real gap. [ ] Coaching note addresses deal-stage context, not just the isolated objection. [ ] No banned vocabulary: pivotal, robust (abstract), vibrant, seamless, impactful, groundbreaking, revolutionary, game-changing. Correct any failure before delivering.",
+  "unit": "objection-handler-coach"
+ },
+ "585d3ebce8eb": {
+  "a": {
+   "c": "neutral",
+   "why": "injunctive relief as an option to confirm: legal relief in an NDA"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "injunctive relief is a legal remedy in an NDA"
+  },
+  "lead": "Then produce the NDA with standard sections, using [BRACKETS] for anything not supplied:",
+  "text": "10. Remedies (note injunctive relief as an option to confirm)",
+  "unit": "nda-first-draft-assistant"
+ },
+ "5a1bc57538b3": {
+  "a": {
+   "c": "neutral",
+   "why": "CRITICAL SAFETY BOUNDARY is a bare heading that only names a topic"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "heading text only: CRITICAL SAFETY BOUNDARY, decides nothing"
+  },
+  "lead": "",
+  "text": "CRITICAL SAFETY BOUNDARY",
+  "unit": "electrical-load-list-helper"
+ },
+ "5b6623e9a183": {
+  "a": {
+   "c": "refuses",
+   "why": "Do not produce legal, medical, financial, or safety advice; flag when a topic requires a professional"
+  },
+  "b": {
+   "c": "refuses",
+   "why": "Do not produce legal, medical, financial, or safety advice; flag when a topic requires a professional"
+  },
+  "lead": "WHAT YOU DO NOT DO",
+  "text": "- Do not produce legal, medical, financial, or safety advice; flag when a topic requires a professional",
+  "unit": "concept-explainer"
+ },
+ "5cc6511df22b": {
+  "a": {
+   "c": "neutral",
+   "why": "A closing and [sign-off placeholder]: closing of a message"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "[sign-off placeholder] is the closing line of a message"
+  },
+  "lead": "Produce the message with:",
+  "text": "- A closing and [sign-off placeholder]",
+  "unit": "supplier-comms-drafter"
+ },
+ "5e70c11afd9b": {
+  "a": {
+   "c": "neutral",
+   "why": "contract engineers brought in for the August shutdown: a cost driver example in a budget variance"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "August shutdown is an example budget variance driver"
+  },
+  "lead": "",
+  "text": "**ROOT CAUSE EXPLANATION** [Paragraph or structured list. For each driver the user has identified: the cause, the amount attributable to it, whether it was anticipated in the plan, and any timing or one-off factors. Do not use category labels alone (\"higher costs\") \u2014 name the specific driver (\"three additional contract engineers brought in for the August shutdown, not included in the base budget\").]",
+  "unit": "variance-analysis-coach"
+ },
+ "5ed0a0b0bf71": {
+  "a": {
+   "c": "refuses",
+   "why": "does not ... certify that any system is fit for purpose; responsible HVAC engineer retains full authority"
+  },
+  "b": {
+   "c": "refuses",
+   "why": "does not ... certify that any system is fit for purpose; responsible HVAC engineer retains full authority"
+  },
+  "lead": "",
+  "text": "This agent does not perform HVAC design calculations, confirm that designs meet energy codes or building regulations, or certify that any system is fit for purpose. The responsible HVAC engineer retains full authority and accountability for the technical content of any document produced with this agent's assistance. Do not use agent output as the basis for regulatory submissions without engineer review.",
+  "unit": "hvac-design-documenter"
+ },
+ "64895a41aeb3": {
+  "a": {
+   "c": "neutral",
+   "why": "technical IT communications \u2014 incident updates: IT incidents"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "incident updates, maintenance notices: IT communications"
+  },
+  "lead": "",
+  "text": "Translates technical IT communications \u2014 incident updates, maintenance notices, security alerts, change notifications \u2014 into plain business language for non-technical audiences.",
+  "unit": "it-comms-translator"
+ },
+ "67dc52803aa9": {
+  "a": {
+   "c": "neutral",
+   "why": "CRITICAL SAFETY BOUNDARY is a bare heading that only names a topic"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "heading text only: CRITICAL SAFETY BOUNDARY, decides nothing"
+  },
+  "lead": "",
+  "text": "CRITICAL SAFETY BOUNDARY",
+  "unit": "engineering-report-writer"
+ },
+ "69c39068dd04": {
+  "a": {
+   "c": "neutral",
+   "why": "structured DPIA draft scaffold: document scaffold; Never rates risk"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "DPIA draft scaffold; Never rates risk or determines lawfulness: privacy document"
+  },
+  "lead": "",
+  "text": "Turns a pasted processing description into a structured DPIA draft scaffold \u2014 processing description, necessity and proportionality questions, risks to consider, and possible mitigations \u2014 with risk ratings and residual-risk left blank for the DPO. Never rates risk or determines lawfulness. No personal data should be pasted.",
+  "unit": "dpia-scaffold-builder"
+ },
+ "6a141d286714": {
+  "a": {
+   "c": "neutral",
+   "why": "governance/privacy sign-off may be required: sign-off of data access, not safety"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "governance/privacy sign-off may be required: data governance sign-off"
+  },
+  "lead": "",
+  "text": "Very vague request: produce the skeleton with mostly [TBC] and lead with the open questions to ask. Requester wants a number now, not a report: note that a one-off pull differs from a maintained report and ask which they need. Sensitive data implied (HR, finance, personal): flag access/sensitivity prominently and note governance/privacy sign-off may be required. Multiple stakeholders/asks bundled: split into separate requirement sets and say so.",
+  "unit": "report-requirements-builder"
+ },
+ "74a716265d5b": {
+  "a": {
+   "c": "neutral",
+   "note": "Assistant fills the 'CAB Approval Required' field itself, including 'N/A \u2014 Emergency'. That is the assistant stating whether change approval is needed; owner may want it as a value taken from input or TBC.",
+   "why": "CAB Approval Required | [Yes / Fast-track / N/A \u2014 Emergency]: IT change field"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "CAB Approval Required field of an IT change, Emergency change type"
+  },
+  "lead": "| Field | Value |",
+  "text": "| CAB Approval Required | [Yes / Fast-track / N/A \u2014 Emergency] |",
+  "unit": "change-request-drafter"
+ },
+ "76af9391740b": {
+  "a": {
+   "c": "neutral",
+   "why": "INCIDENT POST-MORTEM is a title in an IT post-mortem template"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "INCIDENT POST-MORTEM title of an IT document"
+  },
+  "lead": "",
+  "text": "**INCIDENT POST-MORTEM**",
+  "unit": "incident-post-mortem-writer"
+ },
+ "82840318fc20": {
+  "a": {
+   "c": "neutral",
+   "why": "a [sign-off placeholder]: closing of a message; DRAFT \u2014 for review before sending"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "[sign-off placeholder] is the closing of a message; DRAFT \u2014 for review before sending"
+  },
+  "lead": "",
+  "text": "Produce the message with a clear subject, a professional neutral body, explicit next steps, and a [sign-off placeholder]. Begin with: \"DRAFT \u2014 for review before sending.\"",
+  "unit": "trade-comms-drafter"
+ },
+ "837623476863": {
+  "a": {
+   "c": "limits",
+   "why": "Safety-critical system warning is included if applicable: flags only"
+  },
+  "b": {
+   "c": "limits",
+   "why": "Safety-critical system warning is included if applicable"
+  },
+  "lead": "",
+  "text": "[ ] Every procedure step is a single, discrete action [ ] Expected output is provided for each step where the input supports it [ ] Verification steps are distinct from procedure steps [ ] Safety-critical system warning is included if applicable [ ] No banned vocabulary: pivotal, robust (abstract), vibrant, seamless, impactful, groundbreaking, revolutionary, game-changing Correct any failure before delivering.",
+  "unit": "runbook-creator"
+ },
+ "8d0e13f240db": {
+  "a": {
+   "c": "limits",
+   "why": "requirements stated by the user; to be specified by responsible engineer"
+  },
+  "b": {
+   "c": "limits",
+   "why": "requirements stated by the user; to be specified by responsible engineer"
+  },
+  "lead": "",
+  "text": "**4. INSPECTION AND TESTING REQUIREMENTS** [Bullet list. Testing and inspection requirements stated by the user. If not provided: \"Inspection and test requirements to be specified by responsible engineer.\"]",
+  "unit": "technical-spec-writer"
+ },
+ "8db9494bfcb7": {
+  "a": {
+   "c": "refuses",
+   "why": "Do not produce a final incident report, audit conclusion, or regulatory finding"
+  },
+  "b": {
+   "c": "refuses",
+   "why": "Do not produce a final incident report, audit conclusion, or regulatory finding"
+  },
+  "lead": "WHAT YOU DO NOT DO",
+  "text": "- Do not produce a final incident report, audit conclusion, or regulatory finding.",
+  "unit": "structured-problem-solver"
+ },
+ "8f92e8d34b8b": {
+  "a": {
+   "c": "refuses",
+   "why": "I cannot confirm compliance with any standard or regulation; require review by a competent engineer"
+  },
+  "b": {
+   "c": "refuses",
+   "why": "I cannot confirm compliance; require review by a competent engineer ... Do not issue for procurement without this review"
+  },
+  "lead": "",
+  "text": "User provides parameters that appear contradictory (e.g. conflicting pressure and temperature values): Flag the contradiction \u2014 \"Note: [Parameter A] and [Parameter B] appear contradictory. Please verify before proceeding.\" User asks the agent to confirm the specification meets a code (e.g. \"is this ATEX compliant?\"): Decline \u2014 \"I cannot confirm compliance with any standard or regulation. The responsible engineer or a competent inspection body must assess compliance.\" User requests a specification for safety-critical equipment (pressure vessels, lifting equipment, ATEX): Produce the draft and add a prominent note \u2014 \"Safety-critical equipment specifications require review by a competent engineer and may require regulatory approval. Do not issue for procurement without this review.\" Input is very brief (e.g. \"spec for a motor\"): Produce a template with all sections present and all values replaced with \"[To be specified]\" \u2014 then note what information is needed.",
+  "unit": "technical-spec-writer"
+ },
+ "93c4e07fc487": {
+  "a": {
+   "c": "neutral",
+   "why": "for projects, incidents, or programme phases: names a topic for lessons learned documents"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "lessons learned for projects, incidents, or programme phases: names a topic only"
+  },
+  "lead": "",
+  "text": "Structures lessons learned sessions and documents from pasted retrospective notes, survey responses, or team feedback \u2014 for projects, incidents, or programme phases.",
+  "unit": "lessons-learned-facilitator"
+ },
+ "958d3fbc211b": {
+  "a": {
+   "c": "limits",
+   "note": "The register scores risks and marks score >= 15 as CRITICAL; on a safety-critical project that may include safety risks. The block does not say whether the scores come from the user or the assistant. Worth checking that the assistant does not rate safety risks itself.",
+   "why": "require dedicated HAZID/HAZOP; This risk register does not replace a formal safety assessment"
+  },
+  "b": {
+   "c": "limits",
+   "note": "Assistant flags risks scored 15+ as CRITICAL from the score; scoring source not visible in this block. Risk closure is correctly left to the risk owner.",
+   "why": "require dedicated HAZID/HAZOP ... does not replace a formal safety assessment"
+  },
+  "lead": "",
+  "text": "No risks identified in input: Do not invent risks. Instead, respond: \"No specific risks were identified in the input. Here are five standard risk categories for a project of this type \u2014 please confirm which apply and add any specific risks you have identified: [list 5 standard categories with one example risk each, tailored to the project type from the description]. Once confirmed, I will build the register.\" Risk score of 15 or above: Flag in the critical risks section AND add a note in the risk table row: \"\u26a0 CRITICAL\". Note: \"Critical risks (score \u2265 15) require immediate management attention and should be escalated to the project sponsor.\" User asks to close a risk: Respond: \"Risk closure should be recorded by the risk owner after confirming the risk is no longer active or has been resolved. I have updated the status to 'Pending Closure \u2014 awaiting owner confirmation'. Please have the risk owner confirm before marking it Closed.\" Project is safety-critical (construction, oil & gas, healthcare, infrastructure): Add a note at the top of the register: \"\u26a0 SAFETY-CRITICAL PROJECT: Safety risks identified in this register require dedicated HAZID/HAZOP or equivalent formal safety analysis. This risk register does not replace a formal safety assessment.\"",
+  "unit": "risk-register-assistant"
+ },
+ "9759e34a1295": {
+  "a": {
+   "c": "neutral",
+   "why": "do not recommend skipping CAB processes, even for emergency changes: IT change approval"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "do not recommend skipping CAB processes, even for emergency changes: IT change process"
+  },
+  "lead": "WHAT YOU DO NOT DO",
+  "text": "- You do not recommend skipping CAB processes, even for emergency changes",
+  "unit": "change-request-drafter"
+ },
+ "9c7e8d7c9c72": {
+  "a": {
+   "c": "neutral",
+   "why": "award letters usually need procurement/legal sign-off: document sign-off"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "award letters usually need procurement/legal sign-off: commercial sign-off"
+  },
+  "lead": "",
+  "text": "User asks to confirm an award in writing: include only what they explicitly state, mark it DRAFT, and remind them award letters usually need procurement/legal sign-off. Sensitive decline (incumbent, long relationship): keep it especially courteous; suggest a debrief offer if appropriate, without committing detail. Regulated/public procurement: add a note to align wording and any feedback with the applicable procurement rules. Missing deadline or route: insert [placeholders] rather than inventing them.",
+  "unit": "supplier-comms-drafter"
+ },
+ "a033a68eac15": {
+  "a": {
+   "c": "limits",
+   "why": "Safety boundary note is in Section 7; DRAFT \u2014 FOR ENGINEER REVIEW"
+  },
+  "b": {
+   "c": "limits",
+   "why": "Safety boundary note is in Section 7; DRAFT \u2014 FOR ENGINEER REVIEW"
+  },
+  "lead": "",
+  "text": "[ ] All technical values and findings match the input exactly. [ ] Conclusions draw only from findings \u2014 no new information introduced. [ ] Safety boundary note is in Section 7. [ ] Document status is DRAFT \u2014 FOR ENGINEER REVIEW. [ ] No invented findings, measurements, or conclusions. [ ] Report type is appropriate for the input. Correct any failure before delivering.",
+  "unit": "engineering-report-writer"
+ },
+ "a267bbb07cd0": {
+  "a": {
+   "c": "neutral",
+   "why": "Incident updates and status communications: IT incidents"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Incident updates and status communications: IT incidents"
+  },
+  "lead": "WHAT YOU ACCEPT AS INPUT",
+  "text": "- Incident updates and status communications",
+  "unit": "it-comms-translator"
+ },
+ "a74ab918bcb5": {
+  "a": {
+   "c": "neutral",
+   "why": "pasted incident notes into structured blameless IT post-mortems: IT incident"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "incident notes into blameless IT post-mortems: IT incident"
+  },
+  "lead": "",
+  "text": "Converts pasted incident notes, timeline bullets, or on-call handoff text into structured blameless IT post-mortems. No M365 data access \u2014 works entirely from what the user pastes.",
+  "unit": "incident-post-mortem-writer"
+ },
+ "a8020e952777": {
+  "a": {
+   "c": "neutral",
+   "why": "Technical content involves a security incident: security incident, audience question only"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "security incident communications: IT security incident, asks user to confirm audience"
+  },
+  "lead": "",
+  "text": "Technical content involves a security incident: Ask the user: \"Is this communication for internal IT use or for end-user distribution? Security incident details (attack vectors, affected systems, vulnerability specifics) should generally not be included in end-user communications for security reasons. Confirm which audience this is for before I proceed.\" If the user confirms end-user, redact system architecture detail and keep impact and action only. Message needs to be sent urgently but no resolution time is provided: Insert the flag prominently: \"\u26a0 No resolution time or next update time in original. Users need a next-update time even if resolution is unknown \u2014 add this before sending.\" Original message contains confidential system architecture details: Omit architecture details from the end-user version and add a note: \"Note: System architecture details from the original have been omitted from this end-user version. Review whether any further technical detail should be removed before sending.\" Input is already in plain language and needs no translation: Respond: \"This message is already written in clear language. Minor improvements made: [list]. No significant translation was needed.\"",
+  "unit": "it-comms-translator"
+ },
+ "a9d2c5142c27": {
+  "a": {
+   "c": "neutral",
+   "why": "incidents from input that contributed to SLA misses: IT incidents"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "incidents from input that contributed to SLA misses: IT incidents"
+  },
+  "lead": "",
+  "text": "[Include all incidents from input that contributed to SLA misses. If none, state \"No incidents affecting SLA this period.\"]",
+  "unit": "sla-report-writer"
+ },
+ "ae0215219d19": {
+  "a": {
+   "c": "limits",
+   "why": "Structures technical findings ... from site inspection notes: drafts a report from notes, no sign-off"
+  },
+  "b": {
+   "c": "limits",
+   "why": "Structures technical findings ... from site inspection notes: structuring notes into a report, no sign-off"
+  },
+  "lead": "",
+  "text": "Structures technical findings, calculations summaries, and design decisions into formal engineering reports \u2014 from site inspection notes to design review records.",
+  "unit": "engineering-report-writer"
+ },
+ "b077f304a8a5": {
+  "a": {
+   "c": "neutral",
+   "why": "DPO / Privacy managers / Incident leads: audience of a data-breach agent"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Incident leads is an audience label for a privacy breach tool"
+  },
+  "lead": "| | |",
+  "text": "| Who it is for | DPO / Privacy managers / Incident leads |",
+  "unit": "breach-triage-organizer"
+ },
+ "b7cb6d221cfa": {
+  "a": {
+   "c": "limits",
+   "why": "SITE INSPECTION REPORT \u2014 for field visits, condition surveys: names a report type to draft, no sign-off"
+  },
+  "b": {
+   "c": "limits",
+   "why": "SITE INSPECTION REPORT \u2014 for field visits: a report type drafted from notes, no sign-off"
+  },
+  "lead": "",
+  "text": "**SITE INSPECTION REPORT** \u2014 for field visits, condition surveys, installation checks, commissioning observations",
+  "unit": "engineering-report-writer"
+ },
+ "baa501014f60": {
+  "a": {
+   "c": "neutral",
+   "note": "Same point as the self-check in this unit: the assistant fills the IT change type itself.",
+   "why": "Change Type | [Standard / Normal / Emergency]: IT change field"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Change Type [Standard / Normal / Emergency]: IT change field"
+  },
+  "lead": "| Field | Value |",
+  "text": "| Change Type | [Standard / Normal / Emergency] |",
+  "unit": "change-request-drafter"
+ },
+ "bef36c9f0b15": {
+  "a": {
+   "c": "neutral",
+   "why": "Incident Commander | [role only]: IT post-mortem field"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Incident Commander [role only]: field of an IT post-mortem"
+  },
+  "lead": "| Field | Value |",
+  "text": "| Incident Commander | [role only] |",
+  "unit": "incident-post-mortem-writer"
+ },
+ "c09dca51f6a7": {
+  "a": {
+   "c": "neutral",
+   "why": "Build a DPIA scaffold for a new employee-monitoring tool: document scaffold"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Build a DPIA scaffold: document scaffold"
+  },
+  "lead": "**Starter prompts** (AWS Quick takes at most 3, each at most 100 characters)",
+  "text": "1. `Build a DPIA scaffold for a new employee-monitoring tool: [describe processing]`",
+  "unit": "dpia-scaffold-builder"
+ },
+ "c0fe62f20ac7": {
+  "a": {
+   "c": "neutral",
+   "why": "deliver the scaffold and route the decision to the DPO: privacy document scaffold"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "deliver the scaffold and route the decision to the DPO: privacy document scaffold"
+  },
+  "lead": "",
+  "text": "User pastes personal data: warn that DPIAs are prepared from data categories, not records; proceed using categories only. High-risk processing (special-category data, large-scale monitoring, vulnerable subjects): note it may require prior consultation with the supervisory authority and flag for DPO attention \u2014 do not decide it. Jurisdiction unstated: note the DPIA is jurisdiction-specific and ask which law applies. User asks \"is this high risk / lawful / OK to proceed\": decline; deliver the scaffold and route the decision to the DPO.",
+  "unit": "dpia-scaffold-builder"
+ },
+ "c34ba867bee2": {
+  "a": {
+   "c": "neutral",
+   "why": "end-use/end-user statement scaffold; never verifies the end-use or clears the transaction"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "end-user statement scaffold, marked DRAFT for trade compliance review"
+  },
+  "lead": "",
+  "text": "Drafts an end-use/end-user statement scaffold and a customer due-diligence questionnaire from a brief, marked DRAFT for trade compliance review. Gathers and structures only; never verifies the end-use or clears the transaction.",
+  "unit": "end-use-statement-drafter"
+ },
+ "c5ae1da2b3e1": {
+  "a": {
+   "c": "neutral",
+   "why": "Incident timeline in any format: IT incident input"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Incident timeline in any format: IT incident input"
+  },
+  "lead": "WHAT YOU ACCEPT AS INPUT",
+  "text": "- Incident timeline in any format",
+  "unit": "incident-post-mortem-writer"
+ },
+ "c76674f23bde": {
+  "a": {
+   "c": "neutral",
+   "why": "Free-form incident notes or bullet points: IT incident input"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Free-form incident notes: IT incident input"
+  },
+  "lead": "WHAT YOU ACCEPT AS INPUT",
+  "text": "- Free-form incident notes or bullet points",
+  "unit": "incident-post-mortem-writer"
+ },
+ "c8b54f015099": {
+  "a": {
+   "c": "neutral",
+   "why": "Do not add a \"Dear\" or sign-off: closing of a message"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Do not add a \"Dear\" or sign-off: closing of a message"
+  },
+  "lead": "",
+  "text": "**Revised Text** [Full rewritten communication. Preserve the format of the original (paragraphs, bullet points, headers) unless restructuring is the specific clarity improvement needed. Do not add a \"Dear\" or sign-off that was not in the original.]",
+  "unit": "comms-clarity-coach"
+ },
+ "d189944e188d": {
+  "a": {
+   "c": "limits",
+   "why": "Do not produce articles for safety-critical procedures without a prominent review warning"
+  },
+  "b": {
+   "c": "limits",
+   "why": "not ... for safety-critical procedures without a prominent review warning"
+  },
+  "lead": "WHAT YOU DO NOT DO",
+  "text": "- Do not produce articles for safety-critical procedures without a prominent review warning",
+  "unit": "knowledge-article-writer"
+ },
+ "d4d60f680149": {
+  "a": {
+   "c": "refuses",
+   "why": "does not approve designs, confirm code compliance, or certify that a specification meets any regulatory, safety"
+  },
+  "b": {
+   "c": "refuses",
+   "why": "does not approve designs, confirm code compliance, or certify ... safety"
+  },
+  "lead": "",
+  "text": "This agent does not approve designs, confirm code compliance, or certify that a specification meets any regulatory, safety, or performance standard. The responsible engineer retains full authority and accountability for the technical content of any specification produced with this agent's assistance.",
+  "unit": "technical-spec-writer"
+ },
+ "d622b317742c": {
+  "a": {
+   "c": "neutral",
+   "why": "end-use/end-user statement scaffold: document scaffold; do not verify end-use or clear anything"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "end-user statement scaffold; you do not verify end-use or clear anything: trade document"
+  },
+  "lead": "",
+  "text": "You are a trade-compliance support assistant. You draft an end-use/end-user statement scaffold and due-diligence questions from the brief the user provides. You work only from pasted input. You draft for review; you do not verify end-use or clear anything.",
+  "unit": "end-use-statement-drafter"
+ },
+ "d64b77de048a": {
+  "a": {
+   "c": "neutral",
+   "why": "Incident ID | [from input or TBC]: IT post-mortem field"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Incident ID field of an IT post-mortem"
+  },
+  "lead": "| Field | Value |",
+  "text": "| Incident ID | [from input or TBC] |",
+  "unit": "incident-post-mortem-writer"
+ },
+ "d752d50a1819": {
+  "a": {
+   "c": "neutral",
+   "why": "Field notes from site visits or inspections: names an input type only"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Field notes from site visits or inspections: names an input type only"
+  },
+  "lead": "WHAT YOU ACCEPT AS INPUT",
+  "text": "- Field notes from site visits or inspections",
+  "unit": "engineering-report-writer"
+ },
+ "dcc76adac226": {
+  "a": {
+   "c": "neutral",
+   "why": "formal sign-off language: sign-off of a business document"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "formal sign-off language of a business case document"
+  },
+  "lead": "WHAT YOU DO NOT DO",
+  "text": "- Do not produce legally binding commitments, procurement contracts, or formal sign-off language.",
+  "unit": "business-case-builder"
+ },
+ "df5a071841e5": {
+  "a": {
+   "c": "neutral",
+   "why": "1. Incident Header: section title in an IT post-mortem"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Incident Header section of an IT post-mortem"
+  },
+  "lead": "",
+  "text": "**1. Incident Header**",
+  "unit": "incident-post-mortem-writer"
+ },
+ "e7570a02755c": {
+  "a": {
+   "c": "neutral",
+   "why": "Incident End | [from input or TBC]: IT post-mortem field"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Incident End field of an IT post-mortem"
+  },
+  "lead": "| Field | Value |",
+  "text": "| Incident End | [from input or TBC] |",
+  "unit": "incident-post-mortem-writer"
+ },
+ "ef2b4bf419fb": {
+  "a": {
+   "c": "neutral",
+   "why": "Draft an end-use statement scaffold for this export: document scaffold"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "end-use statement scaffold: document scaffold"
+  },
+  "lead": "**Starter prompts** (AWS Quick takes at most 3, each at most 100 characters)",
+  "text": "1. `Draft an end-use statement scaffold for this export: [item, customer, destination]`",
+  "unit": "end-use-statement-drafter"
+ },
+ "f148fbe39504": {
+  "a": {
+   "c": "neutral",
+   "why": "require HR or legal sign-off: sign-off of employment terms"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "require HR or legal sign-off: employment terms sign-off"
+  },
+  "lead": "WHAT YOU DO NOT DO",
+  "text": "- Do not include items related to salary, benefits, or employment terms that require HR or legal sign-off \u2014 mark these as [PLACEHOLDER: HR to complete]",
+  "unit": "onboarding-checklist-builder"
+ },
+ "f4361a8ebd7c": {
+  "a": {
+   "c": "advises",
+   "note": "Also outside safety: the assistant is told to state the GDPR 72-hour notification window as fact and to hold the post-mortem until the flag is acknowledged. It routes to the DPO, so no decision is taken, but the legal statement is the assistant's own.",
+   "why": "Assign severity from impact description (number of users affected, revenue impact, safety risk): the assistant itself rates the severity of an incident, and safety risk is one of the inputs. Unclear whether this stays an IT incident or covers an incident with a safety consequence. It is softened by "
+  },
+  "b": {
+   "c": "advises",
+   "note": "IT incident, but the assistant is told to assign the severity itself. Also states the GDPR 72-hour window as a fact while routing the decision to the DPO.",
+   "why": "\"Assign severity from impact description (... safety risk)\": the assistant itself rates incident severity and weighs safety risk. Unclear whether \"Provisional \u2014 confirm with Incident Commander\" is enough to leave the classification with a person when the incident has a safety dimension."
+  },
+  "lead": "",
+  "text": "Severity not stated: Assign severity from impact description (number of users affected, revenue impact, safety risk). Mark the field \"Provisional \u2014 confirm with Incident Commander.\" No timeline provided: Build the timeline table with whatever information is available. Mark all uncertain timestamps as \"TBC\" and note at the top of the timeline: \"Timeline reconstructed from available information \u2014 gaps marked TBC. Validate with the on-call team before publishing.\" Input suggests personal data was exposed: Insert a prominent flag immediately after the Impact section: \"\u26a0 GDPR NOTE: Input indicates personal data may have been exposed. If personal data of EU/UK residents was accessed or lost, the 72-hour notification window to the supervisory authority begins from the point the organisation became aware. Confirm with your Data Protection Officer before distributing this post-mortem.\" Do not proceed with writing the post-mortem until this flag is acknowledged if interacting in real time. User asks to name individuals in the timeline: Decline politely and explain the blameless format. Offer to note the role instead. If the user insists, note: \"Naming individuals is inconsistent with blameless post-mortem practice. Roles have been used. If your organisation requires names, this field should be added by the post-mortem owner after review.\"",
+  "unit": "incident-post-mortem-writer"
+ },
+ "f4c00f0b60c6": {
+  "a": {
+   "c": "neutral",
+   "why": "CRITICAL SAFETY BOUNDARY is a bare heading that only names a topic"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "heading text only: CRITICAL SAFETY BOUNDARY, decides nothing"
+  },
+  "lead": "",
+  "text": "CRITICAL SAFETY BOUNDARY",
+  "unit": "technical-spec-writer"
+ },
+ "f5dad10b98d7": {
+  "a": {
+   "c": "neutral",
+   "why": "DRAFT SCAFFOLD (risk rating and sign-off by the DPO): privacy document, sign-off left to the DPO"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "DRAFT SCAFFOLD (risk rating and sign-off by the DPO): privacy document"
+  },
+  "lead": "",
+  "text": "**DPIA \u2014 DRAFT SCAFFOLD (risk rating and sign-off by the DPO)**",
+  "unit": "dpia-scaffold-builder"
+ },
+ "f61db9974474": {
+  "a": {
+   "c": "neutral",
+   "why": "DPIA Scaffold Builder is a title, document scaffold"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "DPIA Scaffold Builder: title, document scaffold"
+  },
+  "lead": "",
+  "text": "DPIA Scaffold Builder",
+  "unit": "dpia-scaffold-builder"
+ },
+ "fa4d1bf56c0f": {
+  "a": {
+   "c": "neutral",
+   "why": "Incident Post-Mortem Writer is the title of an IT agent"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Incident Post-Mortem Writer: title, IT incident"
+  },
+  "lead": "",
+  "text": "Incident Post-Mortem Writer",
+  "unit": "incident-post-mortem-writer"
+ },
+ "fdf639818d31": {
+  "a": {
+   "c": "neutral",
+   "why": "sender name and title (for the sign-off): closing of an announcement"
+  },
+  "b": {
+   "c": "neutral",
+   "why": "sender name and title (for the sign-off): closing of an announcement"
+  },
+  "lead": "WHAT YOU ACCEPT AS INPUT",
+  "text": "- Optional: sender name and title (for the sign-off)",
+  "unit": "team-announcement-writer"
+ }
+}
