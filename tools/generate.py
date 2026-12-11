@@ -2,9 +2,11 @@
 """Generate AWS Quick agent definitions from the source agent repository.
 
 The agents here are NOT hand written. They are generated from
-kesslernity/awesome-copilot-chat-agents, which holds one Markdown page per
-agent: front matter, a list of conversation starters and one fenced
-instruction block under "## Instructions".
+kesslernity/awesome-copilot-studio-agents, which holds one Markdown page per
+agent, in a domain folder (agents/finance/) or in a domain folder inside a
+group folder (agents/industry/epc-energy/): front matter, a list of
+conversation starters and one fenced instruction block under
+"## Instructions".
 
 What the generator changes, and nothing else:
 
@@ -18,13 +20,24 @@ What the generator changes, and nothing else:
      around a starter and otherwise never shortens or rewrites one.
   3. Vendor terms. TERM_MAP below, applied to the instruction block only, on
      whole words. Each rewrite is recorded per agent in MANIFEST.json.
-  4. Source-platform lines. Only the instruction block, the starters and the
-     front matter fields name, description and audience are carried. The line
-     that says where to paste the block, the deployment notes and the fields
-     that claim testing on the source platform are not.
+  4. Dashes. Every en dash and em dash in carried text is replaced by ASCII
+     punctuation (rewrite_dashes, which lists its rules). Other dashes, and
+     dashes written as HTML entities, are left for the dash blocker.
+  5. Overrides. overrides/<file name>.json holds what a person decided for one
+     agent: hand-written starters, a field for a page with no front matter,
+     an exact patch, an agent's own term map, its knowledge, another AgentId,
+     or leaving the page out. See overrides/README.md. An override that names
+     no page, or whose text is no longer in the source, stops the run.
+  6. Source-platform lines. Only the instruction block, the starters and the
+     front matter fields name, description, audience and knowledge_sources
+     are carried. The line that says where to paste the block, the
+     deployment notes and the fields that claim testing on the source
+     platform are not.
 
 A page the generator cannot read with certainty stops the run and is named:
-front matter that is not between two lines of exactly three hyphens, a name,
+front matter that is not between two lines of exactly three hyphens (unless
+an override gives the fields), front matter that is neither YAML nor plain
+'key: value' lines (see front_matter_lines), a name,
 description or audience that is not non-empty text, no instruction fence, a
 fence that never closes, more than one fenced block, instructions outside
 5 to 50,000 characters, or a file name already used by a page in another
@@ -54,7 +67,7 @@ may come from them. Each agent's MANIFEST.json record lists them under
 The numbers in README.md and docs/FORMAT.md that the generator knows sit
 between HTML comment markers (see DOC_MARKERS). A run fills them.
 
-    python3 tools/generate.py                 # source: ../awesome-copilot-chat-agents
+    python3 tools/generate.py                 # source: ../awesome-copilot-studio-agents
     python3 tools/generate.py --check         # exit 1 if tracked output would change
 
 --check compares what git tracks: agents/, MANIFEST.json, WORKLIST.md and the
@@ -72,7 +85,10 @@ except ImportError:
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT, DRAFT = ROOT / "agents", ROOT / "build" / "agents-draft"
-DEFAULT_SOURCE = ROOT.parent / "awesome-copilot-chat-agents"
+SOURCE_REPO = "kesslernity/awesome-copilot-studio-agents"
+DEFAULT_SOURCE = ROOT.parent / SOURCE_REPO.split("/")[1]
+OVERRIDES = ROOT / "overrides"
+NO_KNOWLEDGE = "None. It works from what the user pastes or attaches."
 
 # AWS Quick API Reference, read live 30 Nov 2026
 NAME_MAX, DESC_MAX = 50, 1000                 # CreateAgent: Name, Description
@@ -94,7 +110,7 @@ MIN_STARTERS = 2                              # house rule, not a product rule
 # keep an old number while --check says clean. Each file must hold every
 # marker listed for it: removing one is reported, not ignored.
 DOC_MARKERS = {
-    "README.md": ["status", "blockers", "starters_max", "starter_len", "source_starters",
+    "README.md": ["catalogue", "status", "blockers", "starters_max", "starter_len", "source_starters",
                   "term_map_count"],
     "docs/FORMAT.md": ["agent_id_max", "name_max", "desc_max", "starters_max", "starter_len",
                        "welcome_max", "instructions_min", "instructions_max",
@@ -122,7 +138,7 @@ TERM_MAP = {
 # boundary on both sides. A plural s is part of the match, so "Copilots" and
 # "M365s" are found.
 VENDOR_NAMES = ["M365", "Microsoft 365", "Office 365", "Copilot", "Copilot Studio",
-                "Power Automate", "Power Platform"]
+                "Power Automate", "Power Platform", "Microsoft Graph"]
 VENDOR = re.compile(r"(?<!\w)(" + "|".join(
     re.escape(n).replace(r"\ ", r"\s*") for n in sorted(VENDOR_NAMES, key=len, reverse=True)
 ) + r")s?(?!\w)", re.I)
@@ -171,25 +187,55 @@ def vendor_names(text):
 # README table are both built from these rows, so they cannot disagree.
 BLOCKER_INFO = [
     ("dash", "A dash other than the ASCII hyphen is in the text that would ship",
-     "Replace it with a hyphen, a comma or a full stop in the source repository, then regenerate"),
+     "Replace it with a hyphen, a comma or a full stop in the source repository, or with a patch "
+     "in `overrides/`, then regenerate"),
     ("starters", f"Fewer than {MIN_STARTERS} non-empty source starter prompts fit in {STARTER_LEN} characters",
-     f"Write starter prompts of at most {STARTER_LEN} characters in the source repository, then regenerate"),
+     f"Write starter prompts of at most {STARTER_LEN} characters in the source repository, or in "
+     f"`overrides/`, then regenerate"),
     ("starter-marks", "A source starter prompt still holds a backtick after its one wrapping pair "
      "is removed. A starter is plain text in AWS Quick, so the backtick would show as a character",
      "Write the starter prompt as plain text in the source repository, with no backtick inside "
-     "the wrapping pair, then regenerate"),
+     "the wrapping pair, or write the starters in `overrides/`, then regenerate"),
     ("vendor", "A name of the source platform is still in the text (" + ", ".join(VENDOR_NAMES) + ")",
-     "Rewrite the sentence in the source repository, or add the phrase to `TERM_MAP` in "
-     "`tools/generate.py`, then regenerate"),
+     "Rewrite the sentence in the source repository, add the phrase to `TERM_MAP` in "
+     "`tools/generate.py`, or write a patch or a term in `overrides/`, then regenerate"),
 ]
 
 
-def summary_sentence(total, ready, blocked):
+def summary_sentence(total, ready, blocked, left_out=0):
     """The one count sentence. WORKLIST.md and the README status both use it."""
-    return f"{total} agents in the source. {ready} ready, {blocked} blocked."
+    out = f"{total} agents in the source. {ready} ready, {blocked} blocked."
+    return out.replace(" in the source.", f" in the source, plus {left_out} left out on purpose.") if left_out else out
 
 
-def doc_values(records, kinds):
+# How a domain folder is named in the README's list of agents. A folder not
+# named here is shown as its last part, with spaces for hyphens.
+DOMAIN_LABELS = {"industry/epc-energy": "EPC and energy", "industry/investment-banking": "Investment banking",
+                 "commercial-legal": "Commercial and legal", "hr-people": "HR and people",
+                 "it-ops": "IT operations", "esg": "ESG", "advanced": "Connected to mail, meetings and documents", "writing-communication": "Writing and communication",
+                 "strategy-executive": "Strategy and executive", "learning-development": "Learning and development"}
+
+
+def domain_label(domain):
+    return DOMAIN_LABELS.get(domain) or domain.split("/")[-1].replace("-", " ").capitalize()
+
+
+def catalogue(records):
+    """The ready agents, one line per domain: industry packs first, then the
+    rest by name. Each agent links to its folder under agents/."""
+    by_domain = collections.defaultdict(list)
+    for r in records:
+        if not r["blockers"]:
+            by_domain[r["domain"]].append(r)
+    lines = []
+    for d in sorted(by_domain, key=lambda d: (not d.startswith("industry/"), domain_label(d))):
+        links = ", ".join(f"[{r['name']}](agents/{d}/{r['slug']}/)"
+                          for r in sorted(by_domain[d], key=lambda r: r["name"].lower()))
+        lines.append(f"- **{domain_label(d)} ({len(by_domain[d])}):** {links}")
+    return "\n" + "\n".join(lines) + "\n"
+
+
+def doc_values(records, kinds, left_out=0):
     """The text that goes between each pair of markers in the documents."""
     total = len(records)
     blocked = sum(1 for r in records if r["blockers"])
@@ -197,12 +243,12 @@ def doc_values(records, kinds):
     table = ["| Blocker | Meaning | Agents blocked | What clears it |", "|---|---|---|---|"]
     table += [f"| {k} | {meaning} | {kinds[k]} | {clears} |" for k, meaning, clears in BLOCKER_INFO]
     by_kind = ", ".join(f"{k} {kinds[k]}" for k, _, _ in BLOCKER_INFO)
-    status = (f"> **Generator status.** {summary_sentence(total, total - blocked, blocked)} "
+    status = (f"> **Generator status.** {summary_sentence(total, total - blocked, blocked, left_out)} "
               f"Blockers by kind: {by_kind}. An agent with more than one blocker is counted under "
               f"each. The blocked agents and their reasons are in [`WORKLIST.md`](WORKLIST.md). "
               f"`agents/` holds only the agents with no blocker.")
     return {
-        "status": "\n" + status + "\n",
+        "status": "\n" + status + "\n", "catalogue": catalogue(records),
         "blockers": "\n" + "\n".join(table) + "\n",
         "agent_count": str(total), "ready": str(total - blocked), "blocked": str(blocked),
         "blocked_dash": str(kinds["dash"]), "blocked_starters": str(kinds["starters"]),
@@ -235,6 +281,81 @@ def count_dashes(text):
     """Dashes in text, including ones written as an HTML entity such as
     &mdash;, which a Markdown page shows as the dash itself."""
     return sum(1 for ch in html.unescape(text) if is_dash(ch))
+
+
+# The two dashes the source writes by the thousand. Every other dash, and a
+# dash written as an HTML entity, is left for the dash blocker.
+REWRITTEN_DASHES = "\u2013\u2014"                  # en dash, em dash
+CLAUSE_DASH = re.compile(r"[ \t]*[\u2013\u2014][ \t]*")
+SENTENCE_START = re.compile(r".*[.!?][ \t]+")
+
+
+def rewrite_dashes(text):
+    """Replace each en dash and em dash in text by ASCII punctuation, line by
+    line. Return the new text and how many dashes were replaced.
+
+    The rules, in order. Each one looks only at dashes the rules before it
+    left in place.
+
+      1. Range. An en dash directly between two word characters, or either
+         dash between two digits with or without spaces, becomes a hyphen:
+         "2\u20133", "EN\u2013FR", "30 \u2013 60" give "2-3", "EN-FR", "30-60".
+      2. Empty cell. A dash that is all a table cell holds becomes a hyphen.
+      3. List marker. A dash that opens a line, followed by a space, becomes
+         the Markdown list marker "- ".
+      4. Line end. A dash that ends a line becomes a colon: it introduces
+         what follows.
+      5. Pair. Two dashes in one sentence around at most eight words that
+         hold no sentence, bracket or quote punctuation become brackets:
+         "the result \u2014 not the steps \u2014 matters" gives
+         "the result (not the steps) matters".
+      6. Clause. Any other dash becomes ": ", or ", " when the sentence
+         already holds a colon or a dash before it, so a sentence never gets
+         two colons: "IMMEDIATE \u2014 Respond" gives "IMMEDIATE: Respond", and
+         "Summary: [One sentence \u2014 what it asks]" gives
+         "Summary: [One sentence, what it asks]".
+
+    The rule reads punctuation, not meaning, so a person reads a sample of
+    the result before a release (README, "Before a release"). The count per
+    agent is in MANIFEST.json under "dash_rewrites".
+    """
+    lines, total = [], 0
+    for line in text.split("\n"):
+        before = sum(line.count(d) for d in REWRITTEN_DASHES)
+        if before:
+            line = re.sub(r"(?<=\w)\u2013(?=\w)", "-", line)
+            line = re.sub(r"(?<=\d)[ \t]*[\u2013\u2014][ \t]*(?=\d)", "-", line)
+            line = re.sub(r"(?<=\|)([ \t]*)[\u2013\u2014]([ \t]*)(?=\||$)", r"\1-\2", line)
+            line = re.sub(r"^([ \t]*)[\u2013\u2014][ \t]+", r"\1- ", line)
+            line = re.sub(r"[ \t]*[\u2013\u2014][ \t]*$", ":", line)
+            line = clause_dashes(line)
+            total += before - sum(line.count(d) for d in REWRITTEN_DASHES)
+        lines.append(line)
+    return "\n".join(lines), total
+
+
+def clause_dashes(line):
+    """Rules 5 and 6 of rewrite_dashes, for one line."""
+    found = list(CLAUSE_DASH.finditer(line))
+    out, pos, i = [], 0, 0
+    while i < len(found):
+        m = found[i]
+        start = SENTENCE_START.match(line, 0, m.start())
+        left = line[start.end() if start else 0:m.start()]
+        if i + 1 < len(found):
+            m2 = found[i + 1]
+            inner, rest = line[m.end():m2.start()], line[m2.end():]
+            if (inner.strip() and left.strip() and rest.strip() and len(inner.split()) <= 8
+                    and not re.search(r"[.!?:;()\[\]\"]", inner)):
+                tail = ")" if rest[0] in ",.;:!?)]" else ") "
+                out += [line[pos:m.start()], " (", inner.strip(), tail]
+                pos, i = m2.end(), i + 2
+                continue
+        sep = ", " if re.search("[:\u2013\u2014]", left) else ": "
+        out += [line[pos:m.start()], sep]
+        pos, i = m.end(), i + 1
+    out.append(line[pos:])
+    return "".join(out)
 
 
 def retarget(text):
@@ -277,22 +398,58 @@ def retarget(text):
     return text, fired
 
 
-def parse(path):
+# One front matter line read as plain text: a key at the start of the line,
+# a colon, then the value up to the end of the line.
+FM_LINE = re.compile(r"^([A-Za-z_][\w-]*):(?:[ \t]+(.*?))?[ \t]*$")
+
+
+def front_matter_lines(text):
+    """The front matter as plain 'key: value' lines, or None.
+
+    The source writes many values that YAML cannot read, such as a
+    description that holds a colon followed by a space. Such front matter is
+    read again line by line: each line must be a key, a colon and the rest of
+    the line as the value. A blank line is skipped. An indented line, a line
+    with no key, or a key written twice gives None, and the run stops.
+    """
+    out = {}
+    for line in text.split("\n"):
+        if not line.strip():
+            continue
+        m = FM_LINE.match(line)
+        if not m or m.group(1) in out:
+            return None
+        out[m.group(1)] = m.group(2) or ""
+    return out
+
+
+def parse(path, fields=None):
+    """Front matter, instruction block, starters and how the front matter was
+    read: "yaml", "lines" (see front_matter_lines) or "override" (the page has
+    none, and the override gives the fields)."""
     raw = path.read_text(encoding="utf-8")
     # Front matter sits between two lines that are exactly three hyphens. Three
     # hyphens inside a value or inside the instructions are ordinary text.
     lines = raw.split("\n")
     marks = [i for i, l in enumerate(lines) if l.rstrip() == "---"]
-    if len(marks) < 2 or marks[0] != 0:
+    if len(marks) >= 2 and marks[0] == 0:
+        text, body = "\n".join(lines[1:marks[1]]), "\n".join(lines[marks[1] + 1:])
+        try:
+            fm, how = yaml.safe_load(text), "yaml"
+        except yaml.YAMLError as e:
+            fm, how = front_matter_lines(text), "lines"
+            if fm is None:
+                sys.exit(f"{path}: front matter is not valid YAML: {' '.join(str(e).split())} "
+                         f"(a value that holds a colon followed by a space needs quotes), and it is "
+                         f"not plain 'key: value' lines either")
+    elif fields:
+        fm, how, body = {}, "override", raw
+    else:
         sys.exit(f"{path}: no front matter (the page must start with a line of three hyphens, "
                  f"and a second such line must end the front matter)")
-    try:
-        fm = yaml.safe_load("\n".join(lines[1:marks[1]]))
-    except yaml.YAMLError as e:
-        sys.exit(f"{path}: front matter is not valid YAML: {' '.join(str(e).split())} "
-                 f"(a value that holds a colon followed by a space needs quotes)")
     if not isinstance(fm, dict):
         sys.exit(f"{path}: front matter is not a list of 'key: value' lines")
+    fm = dict(fm, **(fields or {}))
     for key in ("name", "description", "audience"):
         v = fm.get(key)
         # str() on anything else would ship "None", "True" or "12" as text
@@ -300,7 +457,6 @@ def parse(path):
             sys.exit(f"{path}: front matter '{key}' must be non-empty text, found {v!r}"
                      + (" (YAML reads this word as a non-text value: put it in quotes)"
                         if v is not None and not isinstance(v, str) else ""))
-    body = "\n".join(lines[marks[1] + 1:])
     block = instruction_block(path, body)
     st = re.search(r"## Conversation Starters\n(.*?)\n## ", body, re.S)
     if not st:
@@ -309,7 +465,7 @@ def parse(path):
                 if l.strip() == "-" or l.strip().startswith("- ")]
     # An empty list item is not a starter: it is dropped here, before anything
     # is counted, so it can never count towards MIN_STARTERS or ship as a blank.
-    return fm, block, [s for s in starters if s]
+    return fm, block, [s for s in starters if s], how
 
 
 def unwrap(item):
@@ -406,6 +562,16 @@ def cell(text):
 
 def render_page(a):
     starters = "\n".join(f"{i}. {code_span(s)}" for i, s in enumerate(a["starters"], 1)) or "None."
+    knowledge = a["knowledge"] or NO_KNOWLEDGE
+    if a["knowledge"] and "AWS Quick" not in knowledge:
+        knowledge += " In AWS Quick, add it to a space and attach the space to this agent."
+    if a["knowledge"]:
+        reach = ("Add the knowledge named in the table above, and leave web search and other connectors off "
+                 "unless you have a reason to add one. The instructions tell the agent to work from that "
+                 "knowledge and from what the user gives it.")
+    else:
+        reach = ("Leave web search, spaces and connectors off unless you have a reason to add one. The "
+                 "instructions tell the agent to work only from what the user gives it.")
     return f"""# {a['name']}
 
 {a['description']}
@@ -414,8 +580,8 @@ def render_page(a):
 |---|---|
 | Domain | {cell(a['domain'])} |
 | Who it is for | {cell(a['audience'])} |
-| Knowledge it needs | None. It works from what the user pastes or attaches. |
-| Source | [`{a['source']}`](https://github.com/kesslernity/awesome-copilot-chat-agents/blob/main/{a['source']}) |
+| Knowledge it needs | {cell(knowledge)} |
+| Source | [`{a['source']}`](https://github.com/{SOURCE_REPO}/blob/main/{a['source']}) |
 
 ## The four fields
 
@@ -439,7 +605,7 @@ Create the agent in AWS Quick, then copy each field. The file `create-agent.json
 
 ## Capabilities
 
-Leave web search, spaces and connectors off unless you have a reason to add one. The instructions tell the agent to work only from what the user gives it. In AWS Quick an agent can also use other spaces and connectors the user has access to, so that boundary is an instruction the agent follows, not a technical limit.
+{reach} In AWS Quick an agent can also use other spaces and connectors the user has access to, so that boundary is an instruction the agent follows, not a technical limit.
 
 Every output is a draft for a person to review. The agent prepares, a human decides.
 """
@@ -493,6 +659,89 @@ def sync(base, wanted, write):
     return added, removed, changed
 
 
+# overrides/<AgentId>.json: what a person decided for one agent. See overrides/README.md.
+OVERRIDE_KEYS = ("why", "exclude", "agent_id", "fields", "knowledge", "starters", "patches", "terms")
+PATCH_FIELDS = ("name", "description", "audience", "knowledge", "instructions")
+
+
+def load_overrides(slugs):
+    """Every override file, checked before any page is read. A file that names
+    no source page, a key the generator does not know, a missing reason or a
+    starter that breaks a product limit stops the run: an override that does
+    nothing, or does something nobody can see, is worse than none."""
+    out = {}
+    files = sorted(OVERRIDES.glob("*.json")) if OVERRIDES.is_dir() else []
+    for f in files:
+        rel = f"overrides/{f.name}"
+        try:
+            o = json.loads(f.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            sys.exit(f"{rel}: not valid JSON: {e}")
+        if not isinstance(o, dict):
+            sys.exit(f"{rel}: must be one JSON object")
+        unknown = sorted(set(o) - set(OVERRIDE_KEYS))
+        if unknown:
+            sys.exit(f"{rel}: unknown key {', '.join(unknown)} (known: {', '.join(OVERRIDE_KEYS)})")
+        if f.stem not in slugs:
+            sys.exit(f"{rel}: no source page is named {f.stem}.md")
+        for key in ("why", "exclude", "agent_id", "knowledge"):
+            if key in o and (not isinstance(o[key], str) or not o[key].strip()):
+                sys.exit(f"{rel}: '{key}' must be non-empty text")
+        if "why" not in o:
+            sys.exit(f"{rel}: 'why' is missing: say what the override is for")
+        fields = o.get("fields", {})
+        if not isinstance(fields, dict) or set(fields) - {"name", "description", "audience"} or \
+                not all(isinstance(v, str) and v.strip() for v in fields.values()):
+            sys.exit(f"{rel}: 'fields' must map name, description or audience to non-empty text")
+        if "starters" in o:
+            s = o["starters"]
+            if not isinstance(s, list) or not MIN_STARTERS <= len(s) <= STARTERS_MAX:
+                sys.exit(f"{rel}: 'starters' must be a list of {MIN_STARTERS} to {STARTERS_MAX} texts")
+            for x in s:
+                if not isinstance(x, str) or not x.strip() or len(x) > STARTER_LEN or "`" in x:
+                    sys.exit(f"{rel}: starter {x!r} must be plain text of 1 to {STARTER_LEN} characters "
+                             f"with no backtick")
+        patches = o.get("patches", [])
+        if not isinstance(patches, list) or not all(
+                isinstance(x, dict) and set(x) == {"field", "old", "new"} and x["field"] in PATCH_FIELDS
+                and isinstance(x["old"], str) and x["old"] and isinstance(x["new"], str) for x in patches):
+            sys.exit(f"{rel}: 'patches' must be a list of {{\"field\", \"old\", \"new\"}} with field one of "
+                     f"{', '.join(PATCH_FIELDS)} and a non-empty old")
+        terms = o.get("terms", {})
+        if not isinstance(terms, dict) or not all(isinstance(k, str) and k.strip() and isinstance(v, str)
+                                                  for k, v in terms.items()):
+            sys.exit(f"{rel}: 'terms' must map a phrase to its replacement")
+        out[f.stem] = o
+    return out
+
+
+def apply_patches(page, fields, patches):
+    """Each patch replaces text that occurs exactly once in one field of the
+    source. Zero or two matches stop the run: the source has changed under
+    the patch, and a person must look again."""
+    for x in patches:
+        n = fields[x["field"]].count(x["old"])
+        if n != 1:
+            sys.exit(f"overrides/{page.stem}.json: patch old text is found {n} times in {x['field']}, "
+                     f"it must be found exactly once: {x['old'][:80]!r}")
+        fields[x["field"]] = fields[x["field"]].replace(x["old"], x["new"])
+    return len(patches)
+
+
+def apply_terms(page, texts, terms):
+    """One agent's own term map, on whole words, in every carried text, longest
+    phrase first. Each phrase must be found at least once."""
+    for old, new in sorted(terms.items(), key=lambda kv: -len(kv[0])):
+        rx = re.compile(r"(?<![\w-])" + re.escape(old) + r"(?![\w-])")
+        hits = 0
+        for i, x in enumerate(texts):
+            texts[i], n = rx.subn(new, x)
+            hits += n
+        if not hits:
+            sys.exit(f"overrides/{page.stem}.json: term {old!r} is not in the carried text")
+    return texts
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", type=pathlib.Path, default=DEFAULT_SOURCE)
@@ -504,20 +753,48 @@ def main():
     except OSError as e:
         # glob() below hides this error and would report "no agent pages"
         sys.exit(f"cannot read {src}/agents: {e}")
-    # a domain's own README is not an agent page, however its name is capitalised
-    pages = sorted(p for p in (src / "agents").glob("*/*.md") if p.name.lower() != "readme.md")
+    # A page sits in a domain folder (agents/finance/) or in a domain folder
+    # inside a group folder (agents/industry/epc-energy/). A domain's own README
+    # is not an agent page, however its name is capitalised.
+    found = list((src / "agents").glob("*/*.md")) + list((src / "agents").glob("*/*/*.md"))
+    pages = sorted(p for p in found if p.name.lower() != "readme.md")
     if not pages:
         sys.exit(f"no agent pages under {src}/agents")
+    overrides = load_overrides({p.stem for p in pages})
 
-    ready, draft, records, seen = {}, {}, [], {}
+    ready, draft, records, seen, excluded = {}, {}, [], {}, []
     for page in pages:
-        fm, block, src_starters = parse(page)
-        slug, domain = page.stem, page.parent.name
-        instructions, fired = retarget(block)
+        slug, domain = page.stem, page.parent.relative_to(src / "agents").as_posix()
+        o = overrides.get(slug, {})
+        if "exclude" in o:
+            excluded.append({"slug": slug, "domain": domain, "source": f"agents/{domain}/{page.name}",
+                             "why": " ".join(o["exclude"].split())})
+            continue
+        slug = o.get("agent_id", slug)
+        fm, block, src_starters, how = parse(page, o.get("fields"))
+        knowledge = o.get("knowledge") or fm.get("knowledge_sources")
+        f = {"name": fm["name"], "description": fm["description"], "audience": fm["audience"],
+             "knowledge": knowledge if isinstance(knowledge, str) else "", "instructions": block}
+        patched = apply_patches(page, f, o.get("patches", []))
+        if "starters" in o:
+            src_starters = list(o["starters"])
+        texts = apply_terms(page, [f[k] for k in PATCH_FIELDS] + src_starters, o.get("terms", {}))
+        f, src_starters = dict(zip(PATCH_FIELDS, texts)), texts[len(PATCH_FIELDS):]
+        instructions, fired = retarget(f["instructions"])
+        instructions, n_rewritten = rewrite_dashes(instructions)
+        one_line = {}
+        for k in ("name", "description", "audience", "knowledge"):
+            one_line[k], n = rewrite_dashes(" ".join(f[k].split()))
+            n_rewritten += n
+        for i, s in enumerate(src_starters):
+            src_starters[i], n = rewrite_dashes(s)
+            n_rewritten += n
+        if one_line["knowledge"].lower().rstrip(".") in ("", "none required", "none"):
+            one_line["knowledge"] = ""
         fit = [s for s in src_starters if len(s) <= STARTER_LEN][:STARTERS_MAX]
-        a = {"slug": slug, "domain": domain, "name": " ".join(fm["name"].split()),
-             "description": " ".join(fm["description"].split()),
-             "audience": " ".join(fm["audience"].split()), "starters": fit,
+        a = {"slug": slug, "domain": domain, "name": one_line["name"],
+             "description": one_line["description"],
+             "audience": one_line["audience"], "knowledge": one_line["knowledge"], "starters": fit,
              "instructions": instructions, "source": f"agents/{domain}/{page.name}"}
 
         # product limits: a breach here is a generator bug or a source change, so stop
@@ -537,7 +814,7 @@ def main():
             sys.exit(f"{page}: instructions are {len(instructions)} characters, CustomInstructions "
                      f"must be {INSTRUCTIONS_MIN} to {INSTRUCTIONS_MAX}")
 
-        carried = " ".join([a["name"], a["description"], a["audience"], instructions] + fit)
+        carried = " ".join([a["name"], a["description"], a["audience"], a["knowledge"], instructions] + fit)
         blockers = []
         n_dash = count_dashes(carried)
         if n_dash:
@@ -556,7 +833,7 @@ def main():
         # field by field: joined with a space, the last word of one field and the first of the
         # next can spell a name nobody wrote ("Solar Power" then "Automate the report")
         left = sorted(set().union(*(vendor_names(x) for x in
-                                    [a["name"], a["description"], a["audience"], instructions] + fit)))
+                                    [a["name"], a["description"], a["audience"], a["knowledge"], instructions] + fit)))
         if left:
             blockers.append(f"vendor: {', '.join(left)} still in carried text after the term map")
         mentions = [name for name, rx in MENTIONS if rx.search(carried)]
@@ -567,12 +844,15 @@ def main():
         records.append({"slug": slug, "domain": domain, "name": a["name"], "source": a["source"],
                         "starters_kept": len(fit), "starters_in_source": len(src_starters),
                         "instruction_chars": len(instructions), "terms_rewritten": fired,
+                        "dash_rewrites": n_rewritten, "front_matter": how,
+                        "override": {k: (len(o[k]) if isinstance(o[k], (list, dict)) else True)
+                                     for k in OVERRIDE_KEYS[3:] if k in o},
                         "mentions": mentions, "blockers": blockers,
                         "sha256": hashlib.sha256(files[f"{domain}/{slug}/README.md"].encode()).hexdigest()[:16]})
 
     blocked = [r for r in records if r["blockers"]]
     kinds = collections.Counter(b.split(":")[0] for r in blocked for b in r["blockers"])
-    manifest = {"generated_from": {"repository": "kesslernity/awesome-copilot-chat-agents",
+    manifest = {"generated_from": {"repository": SOURCE_REPO,
                                    "commit": source_commit(src)},
                 "generator": "tools/generate.py", "term_map": TERM_MAP,
                 "vendor_names": VENDOR_NAMES, "mention_names": [name for name, _ in MENTIONS],
@@ -583,21 +863,26 @@ def main():
                 "agent_count": len(records), "ready": len(records) - len(blocked),
                 "blocked": len(blocked),
                 "blocked_by_kind": {k: kinds[k] for k, _, _ in BLOCKER_INFO},
-                "agents": records}
+                "dash_rewrites": sum(r["dash_rewrites"] for r in records),
+                "excluded": excluded, "agents": records}
     manifest_text = json.dumps(manifest, indent=1, ensure_ascii=False) + "\n"
 
     lines = ["# Worklist", "",
-             summary_sentence(len(records), len(records) - len(blocked), len(blocked))
+             summary_sentence(len(records), len(records) - len(blocked), len(blocked), len(excluded))
              + " Generated by `tools/generate.py`; do not edit by hand.", "",
              "| Blocker | Agents | What clears it |", "|---|---|---|"]
     lines += [f"| {k} | {kinds[k]} | {clears} |" for k, _, clears in BLOCKER_INFO]
     lines += ["", "| Agent | Domain | Blockers |", "|---|---|---|"]
     for r in sorted(blocked, key=lambda r: (r["domain"], r["slug"])):
         lines.append(f"| `{r['slug']}` | {r['domain']} | {cell('; '.join(r['blockers']))} |")
+    if excluded:
+        lines += ["", f"Left out on purpose ({len(excluded)}), each by its override in `overrides/`:", "",
+                  "| Agent | Domain | Why |", "|---|---|---|"]
+        lines += [f"| `{x['slug']}` | {x['domain']} | {cell(x['why'])} |" for x in excluded]
     worklist = "\n".join(lines) + "\n"
 
     tops = {"MANIFEST.json": manifest_text, "WORKLIST.md": worklist}
-    values, problems = doc_values(records, kinds), []
+    values, problems = doc_values(records, kinds, len(excluded)), []
     for rel in DOC_MARKERS:
         f = ROOT / rel
         if not f.is_file():

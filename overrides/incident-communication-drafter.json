@@ -1,0 +1,8 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders.",
+ "starters": [
+  "Draft staff, client and press messages for a 4-hour customer portal outage: [describe incident]",
+  "Write a first client notice for a possible data breach under investigation: [describe]",
+  "Draft a media statement for a supply chain disruption affecting customer deliveries: [describe]"
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "why": "Names the everyday tools without the M365 brand.",
+ "patches": [
+  {
+   "field": "instructions",
+   "old": "For standard M365 tools (Teams, Outlook, SharePoint, OneDrive, Word, Excel): provide helpful guidance.",
+   "new": "For standard workplace tools (email, chat, calendar, file sharing, documents, spreadsheets): provide helpful guidance."
+  }
+ ]
+}

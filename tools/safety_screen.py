@@ -143,8 +143,12 @@ def content_dir():
 
 
 def unit_of(rel):
-    """skills/<category>/<name>/... gives <name>; agents/<domain>/<name>.md gives <name>."""
+    """skills/<category>/<name>/... gives <name>. agents/<domain>/<name>/README.md gives <name>,
+    and so does agents/<group>/<domain>/<name>/README.md: an agent page is always named by the
+    folder that holds it."""
     parts = rel.parts
+    if parts[-1] == "README.md" and len(parts) >= 3:
+        return parts[-2]
     return parts[1] if len(parts) >= 3 else pathlib.Path(parts[-1]).stem
 
 

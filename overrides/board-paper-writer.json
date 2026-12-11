@@ -1,0 +1,8 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders.",
+ "starters": [
+  "Build a board paper to approve a new strategic partnership with [Company]: [provide details]",
+  "Draft a board paper asking approval to proceed with the acquisition of [Target]: [paste analysis]",
+  "Structure this analysis into a formal board paper for the Audit and Risk Committee: [paste analysis]"
+ ]
+}

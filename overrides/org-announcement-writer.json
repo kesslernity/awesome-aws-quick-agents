@@ -1,0 +1,8 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders.",
+ "starters": [
+  "Write an internal announcement for a promotion to Head of Finance: [provide name, date, details]",
+  "Draft an announcement for a new VP of Engineering joining on 15 April: [describe background]",
+  "Draft a restructure announcement merging IT and Digital under a new Director: [describe change]"
+ ]
+}

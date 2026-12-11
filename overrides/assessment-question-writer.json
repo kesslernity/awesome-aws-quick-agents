@@ -1,0 +1,8 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders.",
+ "starters": [
+  "Write 5 scenario questions on giving feedback for first-time managers, Bloom's Level 4",
+  "Review these multiple choice questions for my GDPR course and flag weak ones: [paste questions]",
+  "Write 3 MCQs and 2 short answer questions for this project risk objective: [paste objective]"
+ ]
+}

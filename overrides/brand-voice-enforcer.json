@@ -1,0 +1,8 @@
+{
+ "why": "The source page has no front matter. Name and description are its title and its Description section; the audience is written here.",
+ "fields": {
+  "name": "Brand Voice Enforcer",
+  "description": "Reviews written content against a brand voice guide provided by the user. For each deviation, identifies the type (tone, vocabulary, structure, formatting, prohibited phrases), cites the specific brand guide rule it violates, and provides a corrected version of the passage. Returns the full corrected content and a set of style notes for the writer to apply in future drafts. Distinct from the Tone Calibrator: this agent enforces a specific, defined brand standard rather than adjusting tone generically.",
+  "audience": "Marketing / Communications / Content Writers"
+ }
+}

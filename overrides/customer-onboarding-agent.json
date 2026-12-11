@@ -1,0 +1,4 @@
+{
+ "why": "Left out until the source page is fixed.",
+ "exclude": "The source page has no front matter and no fenced instruction block (it uses an 'Instruction Block' section in plain text). Fix the page in the source repository, then delete this override."
+}

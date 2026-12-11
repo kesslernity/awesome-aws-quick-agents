@@ -1,7 +1,7 @@
 {
  "generated_from": {
-  "repository": "kesslernity/awesome-copilot-chat-agents",
-  "commit": "49728a5937ea799c5a0685e620e62e3c01f4f905"
+  "repository": "kesslernity/awesome-copilot-studio-agents",
+  "commit": "a03f995c617eebc6f031544fa25caff1f41ecc9a"
  },
  "generator": "tools/generate.py",
  "term_map": {
@@ -17,7 +17,8 @@
   "Copilot",
   "Copilot Studio",
   "Power Automate",
-  "Power Platform"
+  "Power Platform",
+  "Microsoft Graph"
  ],
  "mention_names": [
   "Teams",
@@ -35,30 +36,330 @@
   "instructions_min": 5,
   "instructions": 50000
  },
- "agent_count": 82,
- "ready": 0,
- "blocked": 82,
+ "agent_count": 101,
+ "ready": 101,
+ "blocked": 0,
  "blocked_by_kind": {
-  "dash": 82,
-  "starters": 23,
+  "dash": 0,
+  "starters": 0,
   "starter-marks": 0,
-  "vendor": 4
+  "vendor": 0
  },
+ "dash_rewrites": 1965,
+ "excluded": [
+  {
+   "slug": "cross-agent-orchestrator",
+   "domain": "advanced",
+   "source": "agents/advanced/cross-agent-orchestrator.md",
+   "why": "Routes each request to another agent through Copilot Studio agent-to-agent hand-off. Check whether AWS Quick offers an equivalent before carrying it; a version that only tells the user which agent to open needs its instructions rewritten."
+  },
+  {
+   "slug": "customer-onboarding-agent",
+   "domain": "customer-success",
+   "source": "agents/customer-success/customer-onboarding-agent.md",
+   "why": "The source page has no front matter and no fenced instruction block (it uses an 'Instruction Block' section in plain text). Fix the page in the source repository, then delete this override."
+  }
+ ],
  "agents": [
   {
-   "slug": "chart-advisor",
-   "domain": "data-analytics",
-   "name": "Chart Advisor",
-   "source": "agents/data-analytics/chart-advisor.md",
+   "slug": "email-triage-assistant",
+   "domain": "advanced",
+   "name": "Email Triage Assistant",
+   "source": "agents/advanced/email-triage-assistant.md",
    "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 2159,
+   "instruction_chars": 4302,
    "terms_rewritten": [],
-   "mentions": [],
-   "blockers": [
-    "dash: 3 dashes other than the ASCII hyphen in carried text"
+   "dash_rewrites": 22,
+   "front_matter": "lines",
+   "override": {
+    "knowledge": true,
+    "patches": 2
+   },
+   "mentions": [
+    "Outlook"
    ],
-   "sha256": "8528b7b8116b8c8e"
+   "blockers": [],
+   "sha256": "fb735af5003c1fc3"
+  },
+  {
+   "slug": "meeting-intelligence-agent",
+   "domain": "advanced",
+   "name": "Meeting Intelligence Agent",
+   "source": "agents/advanced/meeting-intelligence-agent.md",
+   "starters_kept": 3,
+   "starters_in_source": 4,
+   "instruction_chars": 5117,
+   "terms_rewritten": [],
+   "dash_rewrites": 20,
+   "front_matter": "lines",
+   "override": {
+    "knowledge": true,
+    "patches": 2
+   },
+   "mentions": [
+    "Teams"
+   ],
+   "blockers": [],
+   "sha256": "be1ec9330fe4aed5"
+  },
+  {
+   "slug": "sharepoint-knowledge-agent",
+   "domain": "advanced",
+   "name": "SharePoint Knowledge Agent",
+   "source": "agents/advanced/sharepoint-knowledge-agent.md",
+   "starters_kept": 3,
+   "starters_in_source": 4,
+   "instruction_chars": 3426,
+   "terms_rewritten": [],
+   "dash_rewrites": 14,
+   "front_matter": "yaml",
+   "override": {
+    "knowledge": true,
+    "patches": 2
+   },
+   "mentions": [
+    "Teams",
+    "SharePoint"
+   ],
+   "blockers": [],
+   "sha256": "abab7c0b1a7bdbce"
+  },
+  {
+   "slug": "back-charge-drafter",
+   "domain": "commercial-legal",
+   "name": "Back-Charge Drafter",
+   "source": "agents/commercial-legal/back-charge-drafter.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 5089,
+   "terms_rewritten": [],
+   "dash_rewrites": 25,
+   "front_matter": "lines",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [],
+   "blockers": [],
+   "sha256": "61670cdff5f79e2b"
+  },
+  {
+   "slug": "change-order-assistant",
+   "domain": "commercial-legal",
+   "name": "Change Order Assistant",
+   "source": "agents/commercial-legal/change-order-assistant.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 5484,
+   "terms_rewritten": [],
+   "dash_rewrites": 20,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [],
+   "blockers": [],
+   "sha256": "14f2c074014db9f6"
+  },
+  {
+   "slug": "claims-register-manager",
+   "domain": "commercial-legal",
+   "name": "Claims Register Manager",
+   "source": "agents/commercial-legal/claims-register-manager.md",
+   "starters_kept": 2,
+   "starters_in_source": 4,
+   "instruction_chars": 4829,
+   "terms_rewritten": [],
+   "dash_rewrites": 19,
+   "front_matter": "lines",
+   "override": {},
+   "mentions": [],
+   "blockers": [],
+   "sha256": "d55fb1f13de8571a"
+  },
+  {
+   "slug": "compliance-checklist-builder",
+   "domain": "commercial-legal",
+   "name": "Compliance Checklist Builder",
+   "source": "agents/commercial-legal/compliance-checklist-builder.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 4985,
+   "terms_rewritten": [],
+   "dash_rewrites": 21,
+   "front_matter": "lines",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [
+    "Teams"
+   ],
+   "blockers": [],
+   "sha256": "e1c9970850b0bb7a"
+  },
+  {
+   "slug": "contract-language-simplifier",
+   "domain": "commercial-legal",
+   "name": "Contract Language Simplifier",
+   "source": "agents/commercial-legal/contract-language-simplifier.md",
+   "starters_kept": 3,
+   "starters_in_source": 4,
+   "instruction_chars": 4405,
+   "terms_rewritten": [],
+   "dash_rewrites": 18,
+   "front_matter": "yaml",
+   "override": {},
+   "mentions": [
+    "Teams"
+   ],
+   "blockers": [],
+   "sha256": "601243aacbb9f5b8"
+  },
+  {
+   "slug": "document-validation-agent",
+   "domain": "commercial-legal",
+   "name": "Document Validation Agent",
+   "source": "agents/commercial-legal/document-validation-agent.md",
+   "starters_kept": 3,
+   "starters_in_source": 4,
+   "instruction_chars": 5398,
+   "terms_rewritten": [],
+   "dash_rewrites": 21,
+   "front_matter": "override",
+   "override": {
+    "fields": 3
+   },
+   "mentions": [
+    "Teams"
+   ],
+   "blockers": [],
+   "sha256": "afc75569af4451a9"
+  },
+  {
+   "slug": "incident-communication-drafter",
+   "domain": "commercial-legal",
+   "name": "Incident Communication Drafter",
+   "source": "agents/commercial-legal/incident-communication-drafter.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 6154,
+   "terms_rewritten": [],
+   "dash_rewrites": 32,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [
+    "Teams"
+   ],
+   "blockers": [],
+   "sha256": "82741211bbb2adf0"
+  },
+  {
+   "slug": "nda-agreement-summariser",
+   "domain": "commercial-legal",
+   "name": "NDA & Agreement Summariser",
+   "source": "agents/commercial-legal/nda-agreement-summariser.md",
+   "starters_kept": 3,
+   "starters_in_source": 4,
+   "instruction_chars": 5583,
+   "terms_rewritten": [],
+   "dash_rewrites": 27,
+   "front_matter": "lines",
+   "override": {},
+   "mentions": [
+    "Teams"
+   ],
+   "blockers": [],
+   "sha256": "d5bd5e259d6b26fb"
+  },
+  {
+   "slug": "policy-summariser",
+   "domain": "commercial-legal",
+   "name": "Policy Summariser",
+   "source": "agents/commercial-legal/policy-summariser.md",
+   "starters_kept": 3,
+   "starters_in_source": 4,
+   "instruction_chars": 4558,
+   "terms_rewritten": [],
+   "dash_rewrites": 28,
+   "front_matter": "lines",
+   "override": {},
+   "mentions": [
+    "SharePoint"
+   ],
+   "blockers": [],
+   "sha256": "4cf3182955e6c15f"
+  },
+  {
+   "slug": "procurement-vendor-assessment-agent",
+   "domain": "commercial-legal",
+   "name": "Procurement / Vendor Assessment Agent",
+   "source": "agents/commercial-legal/procurement-vendor-assessment-agent.md",
+   "starters_kept": 3,
+   "starters_in_source": 4,
+   "instruction_chars": 6066,
+   "terms_rewritten": [],
+   "dash_rewrites": 31,
+   "front_matter": "override",
+   "override": {
+    "fields": 3
+   },
+   "mentions": [],
+   "blockers": [],
+   "sha256": "01d825c35dff2fe8"
+  },
+  {
+   "slug": "tender-response-writer",
+   "domain": "commercial-legal",
+   "name": "Tender Response Writer",
+   "source": "agents/commercial-legal/tender-response-writer.md",
+   "starters_kept": 2,
+   "starters_in_source": 4,
+   "instruction_chars": 5358,
+   "terms_rewritten": [],
+   "dash_rewrites": 22,
+   "front_matter": "lines",
+   "override": {},
+   "mentions": [],
+   "blockers": [],
+   "sha256": "17703070c81aa52d"
+  },
+  {
+   "slug": "customer-response-writer",
+   "domain": "customer-success",
+   "name": "Customer Response Writer",
+   "source": "agents/customer-success/customer-response-writer.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 5909,
+   "terms_rewritten": [],
+   "dash_rewrites": 14,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [],
+   "blockers": [],
+   "sha256": "99c092da4b066ddf"
+  },
+  {
+   "slug": "escalation-handler",
+   "domain": "customer-success",
+   "name": "Escalation Handler",
+   "source": "agents/customer-success/escalation-handler.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 6492,
+   "terms_rewritten": [],
+   "dash_rewrites": 24,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [],
+   "blockers": [],
+   "sha256": "8582fcad8d2560e8"
   },
   {
    "slug": "data-dictionary-builder",
@@ -67,43 +368,46 @@
    "source": "agents/data-analytics/data-dictionary-builder.md",
    "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 2042,
+   "instruction_chars": 2401,
    "terms_rewritten": [],
+   "dash_rewrites": 11,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [],
-   "blockers": [
-    "dash: 6 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "4dab79c4d3b01f46"
+   "blockers": [],
+   "sha256": "3c060d728ced469d"
   },
   {
-   "slug": "data-story-writer",
+   "slug": "data-storyteller",
    "domain": "data-analytics",
-   "name": "Data Story Writer",
-   "source": "agents/data-analytics/data-story-writer.md",
+   "name": "Data Storyteller",
+   "source": "agents/data-analytics/data-storyteller.md",
    "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 2314,
+   "instruction_chars": 2662,
    "terms_rewritten": [],
+   "dash_rewrites": 4,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [],
-   "blockers": [
-    "dash: 3 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "012f98a50ed21a4d"
+   "blockers": [],
+   "sha256": "f29129e62034e2e7"
   },
   {
-   "slug": "kpi-definition-helper",
+   "slug": "kpi-definition-writer",
    "domain": "data-analytics",
-   "name": "KPI Definition Helper",
-   "source": "agents/data-analytics/kpi-definition-helper.md",
+   "name": "KPI Definition Writer",
+   "source": "agents/data-analytics/kpi-definition-writer.md",
    "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 2292,
+   "instruction_chars": 2833,
    "terms_rewritten": [],
+   "dash_rewrites": 7,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [],
-   "blockers": [
-    "dash: 4 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "15f6620562b9977f"
+   "blockers": [],
+   "sha256": "c6ede41a9e2cabd6"
   },
   {
    "slug": "report-requirements-builder",
@@ -112,13 +416,14 @@
    "source": "agents/data-analytics/report-requirements-builder.md",
    "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 2323,
+   "instruction_chars": 2477,
    "terms_rewritten": [],
+   "dash_rewrites": 5,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [],
-   "blockers": [
-    "dash: 6 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "90a173e95f182370"
+   "blockers": [],
+   "sha256": "7d57198818159fe0"
   },
   {
    "slug": "breach-triage-organizer",
@@ -127,13 +432,14 @@
    "source": "agents/data-privacy/breach-triage-organizer.md",
    "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 2750,
+   "instruction_chars": 2687,
    "terms_rewritten": [],
+   "dash_rewrites": 6,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [],
-   "blockers": [
-    "dash: 10 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "1417d23535c3dfe0"
+   "blockers": [],
+   "sha256": "406abaa0b7986091"
   },
   {
    "slug": "dpia-scaffold-builder",
@@ -142,13 +448,14 @@
    "source": "agents/data-privacy/dpia-scaffold-builder.md",
    "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 2833,
+   "instruction_chars": 3378,
    "terms_rewritten": [],
+   "dash_rewrites": 10,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [],
-   "blockers": [
-    "dash: 12 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "efd22d7351d2c0de"
+   "blockers": [],
+   "sha256": "bb619cb42a539ccc"
   },
   {
    "slug": "dsar-intake-assistant",
@@ -157,28 +464,14 @@
    "source": "agents/data-privacy/dsar-intake-assistant.md",
    "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 2637,
+   "instruction_chars": 2709,
    "terms_rewritten": [],
+   "dash_rewrites": 10,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [],
-   "blockers": [
-    "dash: 10 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "0f9a71438e047a63"
-  },
-  {
-   "slug": "privacy-notice-drafter",
-   "domain": "data-privacy",
-   "name": "Privacy Notice Drafter",
-   "source": "agents/data-privacy/privacy-notice-drafter.md",
-   "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 2394,
-   "terms_rewritten": [],
-   "mentions": [],
-   "blockers": [
-    "dash: 5 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "89931ce4b7a3d013"
+   "blockers": [],
+   "sha256": "9d083834280b9057"
   },
   {
    "slug": "ropa-entry-drafter",
@@ -187,529 +480,719 @@
    "source": "agents/data-privacy/ropa-entry-drafter.md",
    "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 2325,
+   "instruction_chars": 2466,
    "terms_rewritten": [],
+   "dash_rewrites": 9,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [],
-   "blockers": [
-    "dash: 9 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "16f93eb82fc927b0"
+   "blockers": [],
+   "sha256": "619e5f8d95f27e19"
   },
   {
-   "slug": "electrical-load-list-helper",
-   "domain": "engineering",
-   "name": "Electrical Load List Helper",
-   "source": "agents/engineering/electrical-load-list-helper.md",
+   "slug": "carbon-footprint-narrative-writer",
+   "domain": "esg",
+   "name": "Carbon Narrative Writer",
+   "source": "agents/esg/carbon-footprint-narrative-writer.md",
    "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 4852,
-   "terms_rewritten": [
-    "M365 data"
+   "starters_in_source": 3,
+   "instruction_chars": 7451,
+   "terms_rewritten": [],
+   "dash_rewrites": 23,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [
+    "Teams"
    ],
-   "mentions": [],
-   "blockers": [
-    "dash: 11 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "baabc9c6eee7d5a4"
+   "blockers": [],
+   "sha256": "527facd89a369e76"
   },
   {
-   "slug": "engineering-report-writer",
-   "domain": "engineering",
-   "name": "Engineering Report Writer",
-   "source": "agents/engineering/engineering-report-writer.md",
+   "slug": "esg-commitment-tracker",
+   "domain": "esg",
+   "name": "ESG Commitment Tracker",
+   "source": "agents/esg/esg-commitment-tracker.md",
    "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 5410,
-   "terms_rewritten": [
-    "M365 data"
+   "starters_in_source": 3,
+   "instruction_chars": 7693,
+   "terms_rewritten": [],
+   "dash_rewrites": 22,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [
+    "Teams"
    ],
-   "mentions": [],
-   "blockers": [
-    "dash: 20 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "0ce21dc88530a979"
+   "blockers": [],
+   "sha256": "f190f346148850da"
   },
   {
-   "slug": "hvac-design-documenter",
-   "domain": "engineering",
-   "name": "HVAC Design Documenter",
-   "source": "agents/engineering/hvac-design-documenter.md",
-   "starters_kept": 2,
-   "starters_in_source": 4,
-   "instruction_chars": 5890,
-   "terms_rewritten": [
-    "M365 data"
+   "slug": "esg-report-section-writer",
+   "domain": "esg",
+   "name": "ESG Report Section Writer",
+   "source": "agents/esg/esg-report-section-writer.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 7472,
+   "terms_rewritten": [],
+   "dash_rewrites": 24,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [
+    "Teams"
    ],
-   "mentions": [],
-   "blockers": [
-    "dash: 25 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "c676ead7b56efe05"
+   "blockers": [],
+   "sha256": "48d60ea461d173eb"
   },
   {
-   "slug": "rfi-response-drafter",
-   "domain": "engineering",
-   "name": "RFI Response Drafter",
-   "source": "agents/engineering/rfi-response-drafter.md",
-   "starters_kept": 2,
-   "starters_in_source": 4,
-   "instruction_chars": 5781,
-   "terms_rewritten": [
-    "M365 data"
+   "slug": "materiality-assessment-writer",
+   "domain": "esg",
+   "name": "Materiality Assessment Writer",
+   "source": "agents/esg/materiality-assessment-writer.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 8261,
+   "terms_rewritten": [],
+   "dash_rewrites": 26,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [
+    "Teams"
    ],
-   "mentions": [],
-   "blockers": [
-    "dash: 18 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "8217612aadd804ab"
+   "blockers": [],
+   "sha256": "eb7f89c4f03d99c3"
   },
   {
-   "slug": "technical-spec-writer",
-   "domain": "engineering",
-   "name": "Technical Specification Writer",
-   "source": "agents/engineering/technical-spec-writer.md",
-   "starters_kept": 1,
-   "starters_in_source": 4,
-   "instruction_chars": 5539,
-   "terms_rewritten": [
-    "M365 data"
-   ],
-   "mentions": [],
-   "blockers": [
-    "dash: 13 dashes other than the ASCII hyphen in carried text",
-    "starters: 1 of 4 non-empty source starters fit in 100 characters (over-length: [122, 111, 105])"
-   ],
-   "sha256": "0335701a40d126ee"
-  },
-  {
-   "slug": "audit-prep-assistant",
+   "slug": "board-paper-writer",
    "domain": "finance",
-   "name": "Audit Prep Assistant",
-   "source": "agents/finance/audit-prep-assistant.md",
+   "name": "Board Paper Writer",
+   "source": "agents/finance/board-paper-writer.md",
    "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 4163,
-   "terms_rewritten": [
-    "M365 data"
-   ],
+   "starters_in_source": 3,
+   "instruction_chars": 6103,
+   "terms_rewritten": [],
+   "dash_rewrites": 26,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
    "mentions": [],
-   "blockers": [
-    "dash: 11 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "1f4bf6347bb4ee55"
+   "blockers": [],
+   "sha256": "89c5323042e86958"
   },
   {
    "slug": "budget-justification-writer",
    "domain": "finance",
    "name": "Budget Justification Writer",
    "source": "agents/finance/budget-justification-writer.md",
-   "starters_kept": 3,
+   "starters_kept": 2,
    "starters_in_source": 4,
-   "instruction_chars": 3944,
-   "terms_rewritten": [
-    "M365 data"
-   ],
+   "instruction_chars": 4877,
+   "terms_rewritten": [],
+   "dash_rewrites": 26,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [],
-   "blockers": [
-    "dash: 17 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "7e37a5a1b549333f"
+   "blockers": [],
+   "sha256": "0c39035eea02ca50"
   },
   {
-   "slug": "financial-narrative-writer",
+   "slug": "budget-variance-analyst",
    "domain": "finance",
-   "name": "Financial Narrative Writer",
-   "source": "agents/finance/financial-narrative-writer.md",
+   "name": "Budget Variance Analyst",
+   "source": "agents/finance/budget-variance-analyst.md",
+   "starters_kept": 2,
+   "starters_in_source": 4,
+   "instruction_chars": 6277,
+   "terms_rewritten": [],
+   "dash_rewrites": 21,
+   "front_matter": "yaml",
+   "override": {},
+   "mentions": [],
+   "blockers": [],
+   "sha256": "d2992a4286be1439"
+  },
+  {
+   "slug": "financial-report-writer",
+   "domain": "finance",
+   "name": "Financial Report Writer",
+   "source": "agents/finance/financial-report-writer.md",
    "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 4450,
-   "terms_rewritten": [
-    "M365 data"
-   ],
+   "instruction_chars": 5266,
+   "terms_rewritten": [],
+   "dash_rewrites": 14,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [
     "Outlook"
    ],
-   "blockers": [
-    "dash: 17 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "eee8710165b44051"
+   "blockers": [],
+   "sha256": "26bbf843dabf18df"
   },
   {
-   "slug": "investor-update-writer",
+   "slug": "kpi-commentary-writer",
    "domain": "finance",
-   "name": "Investor Update Writer",
-   "source": "agents/finance/investor-update-writer.md",
-   "starters_kept": 3,
+   "name": "KPI Commentary Writer",
+   "source": "agents/finance/kpi-commentary-writer.md",
+   "starters_kept": 2,
    "starters_in_source": 4,
-   "instruction_chars": 4762,
-   "terms_rewritten": [
-    "M365 data"
-   ],
-   "mentions": [],
-   "blockers": [
-    "dash: 15 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "3ccf077be2cc1b21"
-  },
-  {
-   "slug": "variance-analysis-coach",
-   "domain": "finance",
-   "name": "Variance Analysis Coach",
-   "source": "agents/finance/variance-analysis-coach.md",
-   "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 4249,
-   "terms_rewritten": [
-    "M365 data"
-   ],
-   "mentions": [],
-   "blockers": [
-    "dash: 13 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "ba8b4719e8978609"
-  },
-  {
-   "slug": "interview-question-generator",
-   "domain": "hr-people",
-   "name": "Interview Question Generator",
-   "source": "agents/hr-people/interview-question-generator.md",
-   "starters_kept": 1,
-   "starters_in_source": 4,
-   "instruction_chars": 7767,
+   "instruction_chars": 4922,
    "terms_rewritten": [],
-   "mentions": [],
-   "blockers": [
-    "dash: 30 dashes other than the ASCII hyphen in carried text",
-    "starters: 1 of 4 non-empty source starters fit in 100 characters (over-length: [169, 158, 122])"
+   "dash_rewrites": 36,
+   "front_matter": "yaml",
+   "override": {},
+   "mentions": [
+    "Outlook"
    ],
-   "sha256": "d36afa5efbd3ad76"
+   "blockers": [],
+   "sha256": "95dcb50dffb09b3b"
+  },
+  {
+   "slug": "employee-onboarding-guide",
+   "domain": "hr-people",
+   "name": "Employee Onboarding Guide",
+   "source": "agents/hr-people/employee-onboarding-guide.md",
+   "starters_kept": 3,
+   "starters_in_source": 4,
+   "instruction_chars": 4965,
+   "terms_rewritten": [],
+   "dash_rewrites": 12,
+   "front_matter": "yaml",
+   "override": {
+    "patches": 1
+   },
+   "mentions": [
+    "SharePoint"
+   ],
+   "blockers": [],
+   "sha256": "c730ef18f2f19012"
+  },
+  {
+   "slug": "exit-interview-analyser",
+   "domain": "hr-people",
+   "name": "Exit Interview Analyser",
+   "source": "agents/hr-people/exit-interview-analyser.md",
+   "starters_kept": 3,
+   "starters_in_source": 4,
+   "instruction_chars": 4853,
+   "terms_rewritten": [],
+   "dash_rewrites": 22,
+   "front_matter": "yaml",
+   "override": {},
+   "mentions": [],
+   "blockers": [],
+   "sha256": "da81b4d0c05317d6"
+  },
+  {
+   "slug": "interview-question-builder",
+   "domain": "hr-people",
+   "name": "Interview Question Builder",
+   "source": "agents/hr-people/interview-question-builder.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 5252,
+   "terms_rewritten": [],
+   "dash_rewrites": 30,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [],
+   "blockers": [],
+   "sha256": "842541b1842293f3"
   },
   {
    "slug": "job-description-writer",
    "domain": "hr-people",
    "name": "Job Description Writer",
    "source": "agents/hr-people/job-description-writer.md",
-   "starters_kept": 1,
-   "starters_in_source": 4,
-   "instruction_chars": 7272,
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 6049,
    "terms_rewritten": [],
+   "dash_rewrites": 16,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
    "mentions": [],
-   "blockers": [
-    "dash: 30 dashes other than the ASCII hyphen in carried text",
-    "starters: 1 of 4 non-empty source starters fit in 100 characters (over-length: [136, 147, 114])"
-   ],
-   "sha256": "019603a622a7be08"
+   "blockers": [],
+   "sha256": "1c2498e3c6b37073"
   },
   {
-   "slug": "onboarding-checklist-builder",
+   "slug": "org-announcement-writer",
    "domain": "hr-people",
-   "name": "Onboarding Checklist Builder",
-   "source": "agents/hr-people/onboarding-checklist-builder.md",
-   "starters_kept": 0,
-   "starters_in_source": 4,
-   "instruction_chars": 6688,
+   "name": "Org Announcement Writer",
+   "source": "agents/hr-people/org-announcement-writer.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 4589,
    "terms_rewritten": [],
-   "mentions": [
-    "Teams"
-   ],
-   "blockers": [
-    "dash: 16 dashes other than the ASCII hyphen in carried text",
-    "starters: 0 of 4 non-empty source starters fit in 100 characters (over-length: [109, 108, 103, 115])"
-   ],
-   "sha256": "af5b47ecf9f5e0fe"
-  },
-  {
-   "slug": "performance-feedback-coach",
-   "domain": "hr-people",
-   "name": "Performance Feedback Coach",
-   "source": "agents/hr-people/performance-feedback-coach.md",
-   "starters_kept": 0,
-   "starters_in_source": 4,
-   "instruction_chars": 5304,
-   "terms_rewritten": [],
+   "dash_rewrites": 21,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
    "mentions": [],
-   "blockers": [
-    "dash: 14 dashes other than the ASCII hyphen in carried text",
-    "starters: 0 of 4 non-empty source starters fit in 100 characters (over-length: [115, 150, 149, 154])"
-   ],
-   "sha256": "c488e6f6aabfb33c"
+   "blockers": [],
+   "sha256": "e3844c54be8bda69"
   },
   {
-   "slug": "team-announcement-writer",
+   "slug": "performance-coach",
    "domain": "hr-people",
-   "name": "Team Announcement Writer",
-   "source": "agents/hr-people/team-announcement-writer.md",
-   "starters_kept": 0,
-   "starters_in_source": 4,
-   "instruction_chars": 5141,
-   "terms_rewritten": [],
-   "mentions": [
-    "Teams"
-   ],
-   "blockers": [
-    "dash: 13 dashes other than the ASCII hyphen in carried text",
-    "starters: 0 of 4 non-empty source starters fit in 100 characters (over-length: [105, 102, 106, 123])"
-   ],
-   "sha256": "b44eab48571e035d"
-  },
-  {
-   "slug": "change-request-drafter",
-   "domain": "it-operations",
-   "name": "Change Request Drafter",
-   "source": "agents/it-operations/change-request-drafter.md",
-   "starters_kept": 0,
-   "starters_in_source": 4,
-   "instruction_chars": 4962,
-   "terms_rewritten": [
-    "M365 data"
-   ],
-   "mentions": [],
-   "blockers": [
-    "dash: 13 dashes other than the ASCII hyphen in carried text",
-    "starters: 0 of 4 non-empty source starters fit in 100 characters (over-length: [144, 138, 165, 155])"
-   ],
-   "sha256": "ce09dd8afe3a866a"
-  },
-  {
-   "slug": "incident-post-mortem-writer",
-   "domain": "it-operations",
-   "name": "Incident Post-Mortem Writer",
-   "source": "agents/it-operations/incident-post-mortem-writer.md",
+   "name": "Performance Coach",
+   "source": "agents/hr-people/performance-coach.md",
    "starters_kept": 2,
    "starters_in_source": 4,
-   "instruction_chars": 5085,
-   "terms_rewritten": [
-    "M365 data"
-   ],
+   "instruction_chars": 6730,
+   "terms_rewritten": [],
+   "dash_rewrites": 17,
+   "front_matter": "yaml",
+   "override": {},
+   "mentions": [],
+   "blockers": [],
+   "sha256": "b9fe8eeabb68e739"
+  },
+  {
+   "slug": "probation-review-assistant",
+   "domain": "hr-people",
+   "name": "Probation Review Assistant",
+   "source": "agents/hr-people/probation-review-assistant.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 5894,
+   "terms_rewritten": [],
+   "dash_rewrites": 24,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [],
+   "blockers": [],
+   "sha256": "164e35de419594f5"
+  },
+  {
+   "slug": "redundancy-communication-writer",
+   "domain": "hr-people",
+   "name": "Redundancy Letter Writer",
+   "source": "agents/hr-people/redundancy-communication-writer.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 6793,
+   "terms_rewritten": [],
+   "dash_rewrites": 39,
+   "front_matter": "lines",
+   "override": {
+    "starters": 3
+   },
    "mentions": [
     "Teams"
    ],
-   "blockers": [
-    "dash: 15 dashes other than the ASCII hyphen in carried text",
-    "vendor: M365 still in carried text after the term map"
-   ],
-   "sha256": "4cc23478b0e141b0"
+   "blockers": [],
+   "sha256": "c22026a2e8a61001"
   },
   {
-   "slug": "it-comms-translator",
-   "domain": "it-operations",
-   "name": "IT Comms Translator",
-   "source": "agents/it-operations/it-comms-translator.md",
-   "starters_kept": 0,
+   "slug": "epc-document-reviewer",
+   "domain": "industry/epc-energy",
+   "name": "EPC Document Reviewer",
+   "source": "agents/industry/epc-energy/epc-document-reviewer.md",
+   "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 4524,
-   "terms_rewritten": [
-    "M365 data"
-   ],
+   "instruction_chars": 7981,
+   "terms_rewritten": [],
+   "dash_rewrites": 0,
+   "front_matter": "yaml",
+   "override": {},
+   "mentions": [],
+   "blockers": [],
+   "sha256": "d2d3b8af509d24a6"
+  },
+  {
+   "slug": "epc-prompt-coach",
+   "domain": "industry/epc-energy",
+   "name": "EPC Prompt Coach",
+   "source": "agents/industry/epc-energy/epc-prompt-coach.md",
+   "starters_kept": 3,
+   "starters_in_source": 4,
+   "instruction_chars": 7861,
+   "terms_rewritten": [],
+   "dash_rewrites": 0,
+   "front_matter": "yaml",
+   "override": {
+    "terms": 3
+   },
    "mentions": [
-    "Teams"
+    "SharePoint"
    ],
-   "blockers": [
-    "dash: 12 dashes other than the ASCII hyphen in carried text",
-    "starters: 0 of 4 non-empty source starters fit in 100 characters (over-length: [130, 111, 136, 109])"
-   ],
-   "sha256": "30dfa1b0a4a32af0"
+   "blockers": [],
+   "sha256": "1265ba56a7781b07"
   },
   {
-   "slug": "runbook-creator",
-   "domain": "it-operations",
-   "name": "Runbook Creator",
-   "source": "agents/it-operations/runbook-creator.md",
-   "starters_kept": 0,
+   "slug": "epc-risk-register",
+   "domain": "industry/epc-energy",
+   "name": "EPC Risk Register",
+   "source": "agents/industry/epc-energy/epc-risk-register.md",
+   "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 5169,
-   "terms_rewritten": [
-    "M365 data"
-   ],
+   "instruction_chars": 7893,
+   "terms_rewritten": [],
+   "dash_rewrites": 0,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [],
-   "blockers": [
-    "dash: 9 dashes other than the ASCII hyphen in carried text",
-    "starters: 0 of 4 non-empty source starters fit in 100 characters (over-length: [108, 131, 121, 129])"
-   ],
-   "sha256": "30d3a06dca345156"
+   "blockers": [],
+   "sha256": "b0aa403b750641f1"
   },
   {
-   "slug": "sla-report-writer",
-   "domain": "it-operations",
-   "name": "SLA Report Writer",
-   "source": "agents/it-operations/sla-report-writer.md",
-   "starters_kept": 0,
-   "starters_in_source": 4,
-   "instruction_chars": 4942,
-   "terms_rewritten": [
-    "M365 data"
-   ],
-   "mentions": [],
-   "blockers": [
-    "dash: 10 dashes other than the ASCII hyphen in carried text",
-    "starters: 0 of 4 non-empty source starters fit in 100 characters (over-length: [146, 137, 129, 126])"
-   ],
-   "sha256": "de895d47835f0ffb"
-  },
-  {
-   "slug": "concept-explainer",
-   "domain": "learning-knowledge",
-   "name": "Concept Explainer",
-   "source": "agents/learning-knowledge/concept-explainer.md",
+   "slug": "epc-status-reporter",
+   "domain": "industry/epc-energy",
+   "name": "EPC Status Reporter",
+   "source": "agents/industry/epc-energy/epc-status-reporter.md",
    "starters_kept": 2,
    "starters_in_source": 4,
-   "instruction_chars": 3971,
+   "instruction_chars": 7911,
    "terms_rewritten": [],
-   "mentions": [],
-   "blockers": [
-    "dash: 10 dashes other than the ASCII hyphen in carried text"
+   "dash_rewrites": 0,
+   "front_matter": "lines",
+   "override": {},
+   "mentions": [
+    "SharePoint"
    ],
-   "sha256": "55c2cd91838e6b84"
+   "blockers": [],
+   "sha256": "3de89130fb3254e9"
   },
   {
-   "slug": "faq-generator",
-   "domain": "learning-knowledge",
-   "name": "FAQ Generator",
-   "source": "agents/learning-knowledge/faq-generator.md",
-   "starters_kept": 1,
-   "starters_in_source": 4,
-   "instruction_chars": 3982,
+   "slug": "cim-teaser-digester",
+   "domain": "industry/investment-banking",
+   "name": "CIM & Teaser Digester",
+   "source": "agents/industry/investment-banking/cim-teaser-digester.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 7613,
    "terms_rewritten": [],
-   "mentions": [],
-   "blockers": [
-    "dash: 15 dashes other than the ASCII hyphen in carried text",
-    "starters: 1 of 4 non-empty source starters fit in 100 characters (over-length: [116, 148, 122])"
+   "dash_rewrites": 22,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [
+    "Teams"
    ],
-   "sha256": "519251e0b1dac1d7"
+   "blockers": [],
+   "sha256": "e0e34967365746cc"
   },
   {
-   "slug": "knowledge-article-writer",
-   "domain": "learning-knowledge",
-   "name": "Knowledge Article Writer",
-   "source": "agents/learning-knowledge/knowledge-article-writer.md",
-   "starters_kept": 0,
-   "starters_in_source": 4,
-   "instruction_chars": 4812,
+   "slug": "data-room-extraction-sweep",
+   "domain": "industry/investment-banking",
+   "name": "Data Room Extraction Sweep",
+   "source": "agents/industry/investment-banking/data-room-extraction-sweep.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 7459,
    "terms_rewritten": [],
+   "dash_rewrites": 22,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
    "mentions": [
     "Teams",
     "SharePoint"
    ],
-   "blockers": [
-    "dash: 14 dashes other than the ASCII hyphen in carried text",
-    "starters: 0 of 4 non-empty source starters fit in 100 characters (over-length: [116, 125, 132, 129])"
-   ],
-   "sha256": "eaef1825be47af1b"
+   "blockers": [],
+   "sha256": "8f5af7d5926a8c1b"
   },
   {
-   "slug": "onboarding-guide-writer",
-   "domain": "learning-knowledge",
-   "name": "Onboarding Guide Writer",
-   "source": "agents/learning-knowledge/onboarding-guide-writer.md",
-   "starters_kept": 0,
-   "starters_in_source": 4,
-   "instruction_chars": 5474,
+   "slug": "deal-precedent-finder",
+   "domain": "industry/investment-banking",
+   "name": "Deal Precedent Finder",
+   "source": "agents/industry/investment-banking/deal-precedent-finder.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 7473,
    "terms_rewritten": [],
-   "mentions": [],
-   "blockers": [
-    "dash: 16 dashes other than the ASCII hyphen in carried text",
-    "starters: 0 of 4 non-empty source starters fit in 100 characters (over-length: [125, 137, 109, 124])"
-   ],
-   "sha256": "bbd1ae9e5f3f12d6"
-  },
-  {
-   "slug": "training-content-builder",
-   "domain": "learning-knowledge",
-   "name": "Training Content Builder",
-   "source": "agents/learning-knowledge/training-content-builder.md",
-   "starters_kept": 0,
-   "starters_in_source": 4,
-   "instruction_chars": 4647,
-   "terms_rewritten": [],
-   "mentions": [],
-   "blockers": [
-    "dash: 11 dashes other than the ASCII hyphen in carried text",
-    "starters: 0 of 4 non-empty source starters fit in 100 characters (over-length: [159, 129, 137, 128])"
-   ],
-   "sha256": "732851e693f9b119"
-  },
-  {
-   "slug": "contract-clause-reviewer",
-   "domain": "legal",
-   "name": "Contract Clause Reviewer",
-   "source": "agents/legal/contract-clause-reviewer.md",
-   "starters_kept": 1,
-   "starters_in_source": 4,
-   "instruction_chars": 3334,
-   "terms_rewritten": [],
+   "dash_rewrites": 25,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
    "mentions": [
+    "Teams",
     "SharePoint"
    ],
-   "blockers": [
-    "dash: 6 dashes other than the ASCII hyphen in carried text",
-    "starters: 1 of 4 non-empty source starters fit in 100 characters (over-length: [125, 102, 138])"
-   ],
-   "sha256": "2ca5ce8c0349a745"
+   "blockers": [],
+   "sha256": "5cbf0d073589ef55"
   },
   {
-   "slug": "legal-research-summarizer",
-   "domain": "legal",
-   "name": "Legal Research Summarizer",
-   "source": "agents/legal/legal-research-summarizer.md",
+   "slug": "structuring-requirements-navigator",
+   "domain": "industry/investment-banking",
+   "name": "Deal Requirements Navigator",
+   "source": "agents/industry/investment-banking/structuring-requirements-navigator.md",
    "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 2799,
+   "starters_in_source": 3,
+   "instruction_chars": 7735,
    "terms_rewritten": [],
+   "dash_rewrites": 19,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [
+    "Teams",
+    "SharePoint"
+   ],
+   "blockers": [],
+   "sha256": "3c5e93f1e08d1882"
+  },
+  {
+   "slug": "term-sheet-consistency-checker",
+   "domain": "industry/investment-banking",
+   "name": "Term Sheet Consistency Check",
+   "source": "agents/industry/investment-banking/term-sheet-consistency-checker.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 6835,
+   "terms_rewritten": [],
+   "dash_rewrites": 22,
+   "front_matter": "yaml",
+   "override": {
+    "knowledge": true,
+    "starters": 3
+   },
    "mentions": [],
-   "blockers": [
-    "dash: 5 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "6a706ceb590fb084"
+   "blockers": [],
+   "sha256": "8787eb94fe720e70"
   },
   {
-   "slug": "matter-status-reporter",
-   "domain": "legal",
-   "name": "Matter Status Reporter",
-   "source": "agents/legal/matter-status-reporter.md",
+   "slug": "change-incident-correlator",
+   "domain": "it-ops",
+   "name": "Change-Incident Correlator",
+   "source": "agents/it-ops/change-incident-correlator.md",
    "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 2808,
+   "starters_in_source": 3,
+   "instruction_chars": 5300,
    "terms_rewritten": [],
+   "dash_rewrites": 18,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [],
+   "blockers": [],
+   "sha256": "6e4c40f0d680751e"
+  },
+  {
+   "slug": "change-request-writer",
+   "domain": "it-ops",
+   "name": "Change Request Writer",
+   "source": "agents/it-ops/change-request-writer.md",
+   "starters_kept": 2,
+   "starters_in_source": 4,
+   "instruction_chars": 7617,
+   "terms_rewritten": [],
+   "dash_rewrites": 28,
+   "front_matter": "yaml",
+   "override": {},
+   "mentions": [
+    "Teams",
+    "SharePoint"
+   ],
+   "blockers": [],
+   "sha256": "ece8b3c76cab2f29"
+  },
+  {
+   "slug": "incident-report-writer",
+   "domain": "it-ops",
+   "name": "Incident Report Writer",
+   "source": "agents/it-ops/incident-report-writer.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 7044,
+   "terms_rewritten": [],
+   "dash_rewrites": 19,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
    "mentions": [
     "Teams"
    ],
-   "blockers": [
-    "dash: 9 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "c1d7acc189ffe48c"
+   "blockers": [],
+   "sha256": "9b82f80aa544a7a2"
   },
   {
-   "slug": "nda-first-draft-assistant",
-   "domain": "legal",
-   "name": "NDA First-Draft Assistant",
-   "source": "agents/legal/nda-first-draft-assistant.md",
-   "starters_kept": 1,
-   "starters_in_source": 4,
-   "instruction_chars": 3332,
+   "slug": "it-request-scoper",
+   "domain": "it-ops",
+   "name": "IT Request Scoper",
+   "source": "agents/it-ops/it-request-scoper.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 4610,
    "terms_rewritten": [],
+   "dash_rewrites": 27,
+   "front_matter": "lines",
+   "override": {
+    "starters": 3
+   },
    "mentions": [],
-   "blockers": [
-    "dash: 7 dashes other than the ASCII hyphen in carried text",
-    "starters: 1 of 4 non-empty source starters fit in 100 characters (over-length: [139, 149, 102])"
-   ],
-   "sha256": "029fdea08508465f"
+   "blockers": [],
+   "sha256": "bfa828d905cf1b85"
   },
   {
-   "slug": "regulatory-policy-tracker",
-   "domain": "legal",
-   "name": "Regulatory & Policy Tracker",
-   "source": "agents/legal/regulatory-policy-tracker.md",
+   "slug": "it-self-service-agent",
+   "domain": "it-ops",
+   "name": "IT Self-Service Agent",
+   "source": "agents/it-ops/it-self-service-agent.md",
    "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 2926,
+   "instruction_chars": 4564,
    "terms_rewritten": [],
+   "dash_rewrites": 20,
+   "front_matter": "override",
+   "override": {
+    "fields": 3
+   },
+   "mentions": [],
+   "blockers": [],
+   "sha256": "d64a73e6c6499dae"
+  },
+  {
+   "slug": "problem-pattern-detector",
+   "domain": "it-ops",
+   "name": "Problem Pattern Detector",
+   "source": "agents/it-ops/problem-pattern-detector.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 6661,
+   "terms_rewritten": [],
+   "dash_rewrites": 30,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [],
+   "blockers": [],
+   "sha256": "5f34ca4d05f1d76c"
+  },
+  {
+   "slug": "runbook-writer",
+   "domain": "it-ops",
+   "name": "Runbook Writer",
+   "source": "agents/it-ops/runbook-writer.md",
+   "starters_kept": 3,
+   "starters_in_source": 4,
+   "instruction_chars": 5536,
+   "terms_rewritten": [],
+   "dash_rewrites": 24,
+   "front_matter": "yaml",
+   "override": {},
+   "mentions": [],
+   "blockers": [],
+   "sha256": "620a9e22d959cdb4"
+  },
+  {
+   "slug": "security-risk-communicator",
+   "domain": "it-ops",
+   "name": "Security Risk Communicator",
+   "source": "agents/it-ops/security-risk-communicator.md",
+   "starters_kept": 2,
+   "starters_in_source": 4,
+   "instruction_chars": 5840,
+   "terms_rewritten": [],
+   "dash_rewrites": 26,
+   "front_matter": "lines",
+   "override": {},
    "mentions": [
     "Teams"
    ],
-   "blockers": [
-    "dash: 4 dashes other than the ASCII hyphen in carried text"
+   "blockers": [],
+   "sha256": "0106b010da2e02ab"
+  },
+  {
+   "slug": "assessment-question-writer",
+   "domain": "learning-development",
+   "name": "Assessment Question Writer",
+   "source": "agents/learning-development/assessment-question-writer.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 8015,
+   "terms_rewritten": [],
+   "dash_rewrites": 30,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [
+    "Teams"
    ],
-   "sha256": "efcc4c527b9d7c28"
+   "blockers": [],
+   "sha256": "5b0bb60151f1976b"
+  },
+  {
+   "slug": "course-outline-builder",
+   "domain": "learning-development",
+   "name": "Course Outline Builder",
+   "source": "agents/learning-development/course-outline-builder.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 7413,
+   "terms_rewritten": [],
+   "dash_rewrites": 25,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [
+    "Teams"
+   ],
+   "blockers": [],
+   "sha256": "e4af1726ddfddfd2"
+  },
+  {
+   "slug": "learning-objective-writer",
+   "domain": "learning-development",
+   "name": "Learning Objective Writer",
+   "source": "agents/learning-development/learning-objective-writer.md",
+   "starters_kept": 3,
+   "starters_in_source": 4,
+   "instruction_chars": 7946,
+   "terms_rewritten": [],
+   "dash_rewrites": 33,
+   "front_matter": "yaml",
+   "override": {},
+   "mentions": [
+    "Teams"
+   ],
+   "blockers": [],
+   "sha256": "fcf4872160e430a6"
+  },
+  {
+   "slug": "training-needs-analyser",
+   "domain": "learning-development",
+   "name": "Training Needs Analyser",
+   "source": "agents/learning-development/training-needs-analyser.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 7706,
+   "terms_rewritten": [],
+   "dash_rewrites": 20,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [
+    "Teams"
+   ],
+   "blockers": [],
+   "sha256": "5d6156e79950fd04"
   },
   {
    "slug": "negotiation-prep-brief",
@@ -718,13 +1201,14 @@
    "source": "agents/procurement/negotiation-prep-brief.md",
    "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 2448,
+   "instruction_chars": 2436,
    "terms_rewritten": [],
+   "dash_rewrites": 10,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [],
-   "blockers": [
-    "dash: 8 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "283295d400bb4139"
+   "blockers": [],
+   "sha256": "a545b9109371d9af"
   },
   {
    "slug": "rfp-requirements-builder",
@@ -733,28 +1217,14 @@
    "source": "agents/procurement/rfp-requirements-builder.md",
    "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 2634,
+   "instruction_chars": 2573,
    "terms_rewritten": [],
+   "dash_rewrites": 13,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [],
-   "blockers": [
-    "dash: 11 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "80c0840f04ed5015"
-  },
-  {
-   "slug": "supplier-comms-drafter",
-   "domain": "procurement",
-   "name": "Supplier Comms Drafter",
-   "source": "agents/procurement/supplier-comms-drafter.md",
-   "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 2624,
-   "terms_rewritten": [],
-   "mentions": [],
-   "blockers": [
-    "dash: 4 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "fb2de04dc00b6f35"
+   "blockers": [],
+   "sha256": "b1d964d927c49638"
   },
   {
    "slug": "supplier-response-comparator",
@@ -763,13 +1233,14 @@
    "source": "agents/procurement/supplier-response-comparator.md",
    "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 2431,
+   "instruction_chars": 2309,
    "terms_rewritten": [],
+   "dash_rewrites": 6,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [],
-   "blockers": [
-    "dash: 7 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "014e6168446e74a0"
+   "blockers": [],
+   "sha256": "8415e45e2df45464"
   },
   {
    "slug": "vendor-scorecard-builder",
@@ -778,416 +1249,449 @@
    "source": "agents/procurement/vendor-scorecard-builder.md",
    "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 2326,
+   "instruction_chars": 2411,
    "terms_rewritten": [],
+   "dash_rewrites": 8,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [],
-   "blockers": [
-    "dash: 10 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "2abb5ac61790b29f"
+   "blockers": [],
+   "sha256": "3ff7e9d399e966c7"
   },
   {
-   "slug": "action-item-extractor",
-   "domain": "productivity-thinking",
-   "name": "Action Item Extractor",
-   "source": "agents/productivity-thinking/action-item-extractor.md",
+   "slug": "quick-prompt-coach",
+   "domain": "productivity",
+   "name": "AWS Quick Prompt Coach",
+   "source": "agents/productivity/copilot-prompt-coach.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 6286,
+   "terms_rewritten": [],
+   "dash_rewrites": 14,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3,
+    "terms": 3
+   },
+   "mentions": [],
+   "blockers": [],
+   "sha256": "670ba3efc4f49a2d"
+  },
+  {
+   "slug": "action-register-tracker",
+   "domain": "project-management",
+   "name": "Action Register Tracker",
+   "source": "agents/project-management/action-register-tracker.md",
    "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 3927,
-   "terms_rewritten": [
-    "M365 email"
+   "instruction_chars": 4318,
+   "terms_rewritten": [],
+   "dash_rewrites": 15,
+   "front_matter": "yaml",
+   "override": {},
+   "mentions": [],
+   "blockers": [],
+   "sha256": "cdf2faf9adb5b98f"
+  },
+  {
+   "slug": "document-reviewer",
+   "domain": "project-management",
+   "name": "Document Reviewer",
+   "source": "agents/project-management/document-reviewer.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 6714,
+   "terms_rewritten": [],
+   "dash_rewrites": 13,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [],
+   "blockers": [],
+   "sha256": "48630b5b9db3f23f"
+  },
+  {
+   "slug": "lessons-learned-manager",
+   "domain": "project-management",
+   "name": "Lessons Learned Manager",
+   "source": "agents/project-management/lessons-learned-manager.md",
+   "starters_kept": 2,
+   "starters_in_source": 4,
+   "instruction_chars": 6235,
+   "terms_rewritten": [],
+   "dash_rewrites": 20,
+   "front_matter": "lines",
+   "override": {},
+   "mentions": [
+    "SharePoint"
    ],
+   "blockers": [],
+   "sha256": "82cd51fc5bcc8dd1"
+  },
+  {
+   "slug": "meeting-pre-brief-builder",
+   "domain": "project-management",
+   "name": "Meeting Pre-Brief Builder",
+   "source": "agents/project-management/meeting-pre-brief-builder.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 4170,
+   "terms_rewritten": [],
+   "dash_rewrites": 23,
+   "front_matter": "lines",
+   "override": {
+    "starters": 3
+   },
    "mentions": [
     "Teams"
    ],
-   "blockers": [
-    "dash: 19 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "53523ca7f286a222"
+   "blockers": [],
+   "sha256": "bfdbc9d3d80510c4"
   },
   {
-   "slug": "brainstorm-facilitator",
-   "domain": "productivity-thinking",
-   "name": "Brainstorm Facilitator",
-   "source": "agents/productivity-thinking/brainstorm-facilitator.md",
+   "slug": "presentation-builder",
+   "domain": "project-management",
+   "name": "Presentation Builder",
+   "source": "agents/project-management/presentation-builder.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 5484,
+   "terms_rewritten": [],
+   "dash_rewrites": 16,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [],
+   "blockers": [],
+   "sha256": "6c1fc254f1966723"
+  },
+  {
+   "slug": "project-charter-writer",
+   "domain": "project-management",
+   "name": "Project Charter Writer",
+   "source": "agents/project-management/project-charter-writer.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 6229,
+   "terms_rewritten": [],
+   "dash_rewrites": 30,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [],
+   "blockers": [],
+   "sha256": "2bbd1137a17dd2ca"
+  },
+  {
+   "slug": "project-closure-report-writer",
+   "domain": "project-management",
+   "name": "Project Closure Report Writer",
+   "source": "agents/project-management/project-closure-report-writer.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 6470,
+   "terms_rewritten": [],
+   "dash_rewrites": 25,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [],
+   "blockers": [],
+   "sha256": "4278ed8f68df9139"
+  },
+  {
+   "slug": "project-status-reporter",
+   "domain": "project-management",
+   "name": "Project Status Reporter",
+   "source": "agents/project-management/project-status-reporter.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 6458,
+   "terms_rewritten": [],
+   "dash_rewrites": 15,
+   "front_matter": "lines",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [
+    "SharePoint"
+   ],
+   "blockers": [],
+   "sha256": "02da0a4d877ff89b"
+  },
+  {
+   "slug": "raid-log-manager",
+   "domain": "project-management",
+   "name": "RAID Log Manager",
+   "source": "agents/project-management/raid-log-manager.md",
+   "starters_kept": 3,
+   "starters_in_source": 4,
+   "instruction_chars": 5473,
+   "terms_rewritten": [],
+   "dash_rewrites": 21,
+   "front_matter": "yaml",
+   "override": {},
+   "mentions": [],
+   "blockers": [],
+   "sha256": "c5fe1135f5f9a71c"
+  },
+  {
+   "slug": "risk-register-manager",
+   "domain": "project-management",
+   "name": "Risk Register Manager",
+   "source": "agents/project-management/risk-register-manager.md",
    "starters_kept": 2,
    "starters_in_source": 4,
-   "instruction_chars": 5144,
-   "terms_rewritten": [
-    "M365 systems"
-   ],
+   "instruction_chars": 5941,
+   "terms_rewritten": [],
+   "dash_rewrites": 20,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [],
-   "blockers": [
-    "dash: 26 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "899752af54d625f9"
+   "blockers": [],
+   "sha256": "ea840af4bf952d85"
   },
   {
-   "slug": "decision-clarity-coach",
-   "domain": "productivity-thinking",
-   "name": "Decision Clarity Coach",
-   "source": "agents/productivity-thinking/decision-clarity-coach.md",
-   "starters_kept": 2,
-   "starters_in_source": 4,
-   "instruction_chars": 5143,
-   "terms_rewritten": [
-    "M365 systems"
-   ],
-   "mentions": [],
-   "blockers": [
-    "dash: 21 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "78dd259e0c50aab1"
-  },
-  {
-   "slug": "meeting-agenda-builder",
-   "domain": "productivity-thinking",
-   "name": "Meeting Agenda Builder",
-   "source": "agents/productivity-thinking/meeting-agenda-builder.md",
-   "starters_kept": 0,
-   "starters_in_source": 4,
-   "instruction_chars": 4292,
-   "terms_rewritten": [
-    "M365 calendar"
-   ],
+   "slug": "scope-of-work-drafter",
+   "domain": "project-management",
+   "name": "Scope of Work Drafter",
+   "source": "agents/project-management/scope-of-work-drafter.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 5448,
+   "terms_rewritten": [],
+   "dash_rewrites": 28,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
    "mentions": [
     "Teams"
    ],
-   "blockers": [
-    "dash: 16 dashes other than the ASCII hyphen in carried text",
-    "starters: 0 of 4 non-empty source starters fit in 100 characters (over-length: [150, 138, 121, 117])"
-   ],
-   "sha256": "e6f4c7bbe95df6f3"
+   "blockers": [],
+   "sha256": "b0314cd0fbe5409e"
   },
   {
-   "slug": "structured-problem-solver",
-   "domain": "productivity-thinking",
-   "name": "Structured Problem Solver",
-   "source": "agents/productivity-thinking/structured-problem-solver.md",
+   "slug": "account-plan-writer",
+   "domain": "sales",
+   "name": "Account Plan Writer",
+   "source": "agents/sales/account-plan-writer.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 7646,
+   "terms_rewritten": [],
+   "dash_rewrites": 25,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [
+    "SharePoint"
+   ],
+   "blockers": [],
+   "sha256": "cfb0abfcf8190609"
+  },
+  {
+   "slug": "competitive-intelligence-brief",
+   "domain": "sales",
+   "name": "Competitive Intelligence Brief",
+   "source": "agents/sales/competitive-intelligence-brief.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 7959,
+   "terms_rewritten": [],
+   "dash_rewrites": 31,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [],
+   "blockers": [],
+   "sha256": "ac6f516f39e4f272"
+  },
+  {
+   "slug": "customer-case-study-writer",
+   "domain": "sales",
+   "name": "Customer Case Study Writer",
+   "source": "agents/sales/customer-case-study-writer.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 7658,
+   "terms_rewritten": [],
+   "dash_rewrites": 30,
+   "front_matter": "lines",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [],
+   "blockers": [],
+   "sha256": "4f4c5c1f62db5232"
+  },
+  {
+   "slug": "partnership-proposal-writer",
+   "domain": "sales",
+   "name": "Partnership Proposal Writer",
+   "source": "agents/sales/partnership-proposal-writer.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 7394,
+   "terms_rewritten": [],
+   "dash_rewrites": 25,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [],
+   "blockers": [],
+   "sha256": "e54a661b8c9e93da"
+  },
+  {
+   "slug": "pipeline-review-preparer",
+   "domain": "sales",
+   "name": "Pipeline Review Preparer",
+   "source": "agents/sales/pipeline-review-preparer.md",
    "starters_kept": 2,
    "starters_in_source": 4,
-   "instruction_chars": 5839,
-   "terms_rewritten": [
-    "M365 systems"
-   ],
-   "mentions": [],
-   "blockers": [
-    "dash: 22 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "cdd68879a53a66e9"
-  },
-  {
-   "slug": "lessons-learned-facilitator",
-   "domain": "project-management",
-   "name": "Lessons Learned Facilitator",
-   "source": "agents/project-management/lessons-learned-facilitator.md",
-   "starters_kept": 0,
-   "starters_in_source": 4,
-   "instruction_chars": 5432,
-   "terms_rewritten": [
-    "M365 data"
-   ],
-   "mentions": [
-    "SharePoint"
-   ],
-   "blockers": [
-    "dash: 13 dashes other than the ASCII hyphen in carried text",
-    "starters: 0 of 4 non-empty source starters fit in 100 characters (over-length: [115, 132, 149, 123])"
-   ],
-   "sha256": "2a50c1eecdfdd26d"
-  },
-  {
-   "slug": "project-brief-builder",
-   "domain": "project-management",
-   "name": "Project Brief Builder",
-   "source": "agents/project-management/project-brief-builder.md",
-   "starters_kept": 0,
-   "starters_in_source": 4,
-   "instruction_chars": 6281,
-   "terms_rewritten": [
-    "M365 data"
-   ],
-   "mentions": [
-    "SharePoint"
-   ],
-   "blockers": [
-    "dash: 14 dashes other than the ASCII hyphen in carried text",
-    "starters: 0 of 4 non-empty source starters fit in 100 characters (over-length: [118, 115, 130, 123])"
-   ],
-   "sha256": "bf004f4e726e8f2b"
-  },
-  {
-   "slug": "raid-log-helper",
-   "domain": "project-management",
-   "name": "RAID Log Helper",
-   "source": "agents/project-management/raid-log-helper.md",
-   "starters_kept": 0,
-   "starters_in_source": 4,
-   "instruction_chars": 5131,
-   "terms_rewritten": [
-    "M365 data"
-   ],
-   "mentions": [
-    "SharePoint"
-   ],
-   "blockers": [
-    "dash: 6 dashes other than the ASCII hyphen in carried text",
-    "starters: 0 of 4 non-empty source starters fit in 100 characters (over-length: [133, 101, 134, 121])"
-   ],
-   "sha256": "054674fcbc02f8aa"
-  },
-  {
-   "slug": "risk-register-assistant",
-   "domain": "project-management",
-   "name": "Risk Register Assistant",
-   "source": "agents/project-management/risk-register-assistant.md",
-   "starters_kept": 0,
-   "starters_in_source": 4,
-   "instruction_chars": 4507,
-   "terms_rewritten": [
-    "M365 data"
-   ],
-   "mentions": [
-    "SharePoint"
-   ],
-   "blockers": [
-    "dash: 12 dashes other than the ASCII hyphen in carried text",
-    "starters: 0 of 4 non-empty source starters fit in 100 characters (over-length: [118, 118, 104, 121])",
-    "vendor: M365 still in carried text after the term map"
-   ],
-   "sha256": "c1e64b00305024e6"
-  },
-  {
-   "slug": "status-report-writer",
-   "domain": "project-management",
-   "name": "Status Report Writer",
-   "source": "agents/project-management/status-report-writer.md",
-   "starters_kept": 0,
-   "starters_in_source": 4,
-   "instruction_chars": 5122,
-   "terms_rewritten": [
-    "M365 data"
-   ],
-   "mentions": [
-    "SharePoint"
-   ],
-   "blockers": [
-    "dash: 8 dashes other than the ASCII hyphen in carried text",
-    "starters: 0 of 4 non-empty source starters fit in 100 characters (over-length: [125, 124, 118, 110])",
-    "vendor: M365 still in carried text after the term map"
-   ],
-   "sha256": "ca5abca42cfd11d7"
-  },
-  {
-   "slug": "competitor-monitor",
-   "domain": "research-web",
-   "name": "Competitor Monitor",
-   "source": "agents/research-web/competitor-monitor.md",
-   "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 5420,
+   "instruction_chars": 7062,
    "terms_rewritten": [],
+   "dash_rewrites": 28,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [],
-   "blockers": [
-    "dash: 21 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "713adc62addf218e"
+   "blockers": [],
+   "sha256": "432f7e101dbfe01a"
   },
   {
-   "slug": "market-brief-builder",
-   "domain": "research-web",
-   "name": "Market Brief Builder",
-   "source": "agents/research-web/market-brief-builder.md",
+   "slug": "rfp-response-writer",
+   "domain": "sales",
+   "name": "RFP Response Writer",
+   "source": "agents/sales/rfp-response-writer.md",
    "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 6744,
+   "starters_in_source": 3,
+   "instruction_chars": 6063,
    "terms_rewritten": [],
+   "dash_rewrites": 18,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
    "mentions": [],
-   "blockers": [
-    "dash: 32 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "eef2ac0c6e73cfc7"
+   "blockers": [],
+   "sha256": "a2112394ba7c9b2d"
   },
   {
-   "slug": "news-digest-builder",
-   "domain": "research-web",
-   "name": "News Digest Builder",
-   "source": "agents/research-web/news-digest-builder.md",
-   "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 4874,
-   "terms_rewritten": [],
-   "mentions": [],
-   "blockers": [
-    "dash: 25 dashes other than the ASCII hyphen in carried text",
-    "vendor: Copilot still in carried text after the term map"
-   ],
-   "sha256": "37469380a4f866b3"
-  },
-  {
-   "slug": "topic-research-summarizer",
-   "domain": "research-web",
-   "name": "Topic Research Summarizer",
-   "source": "agents/research-web/topic-research-summarizer.md",
-   "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 4909,
-   "terms_rewritten": [],
-   "mentions": [],
-   "blockers": [
-    "dash: 23 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "2260aec89f395bc8"
-  },
-  {
-   "slug": "coi-disclosure-triage",
-   "domain": "risk-ethics-compliance",
-   "name": "COI Disclosure Triage",
-   "source": "agents/risk-ethics-compliance/coi-disclosure-triage.md",
-   "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 2284,
-   "terms_rewritten": [],
-   "mentions": [],
-   "blockers": [
-    "dash: 5 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "6739c5e1cf645427"
-  },
-  {
-   "slug": "controls-mapping-helper",
-   "domain": "risk-ethics-compliance",
-   "name": "Controls Mapping Helper",
-   "source": "agents/risk-ethics-compliance/controls-mapping-helper.md",
-   "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 2470,
-   "terms_rewritten": [],
-   "mentions": [],
-   "blockers": [
-    "dash: 6 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "f49071bca0d6d4c2"
-  },
-  {
-   "slug": "investigation-chronology-organizer",
-   "domain": "risk-ethics-compliance",
-   "name": "Investigation Chronology Organizer",
-   "source": "agents/risk-ethics-compliance/investigation-chronology-organizer.md",
-   "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 2536,
-   "terms_rewritten": [],
-   "mentions": [],
-   "blockers": [
-    "dash: 7 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "75357771f7f677de"
-  },
-  {
-   "slug": "policy-drafter",
-   "domain": "risk-ethics-compliance",
-   "name": "Compliance Policy Drafter",
-   "source": "agents/risk-ethics-compliance/policy-drafter.md",
-   "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 2363,
-   "terms_rewritten": [],
-   "mentions": [],
-   "blockers": [
-    "dash: 5 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "3b33ed79dcda84ed"
-  },
-  {
-   "slug": "third-party-dd-questionnaire",
-   "domain": "risk-ethics-compliance",
-   "name": "Third-Party DD Questionnaire Builder",
-   "source": "agents/risk-ethics-compliance/third-party-dd-questionnaire.md",
-   "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 2628,
-   "terms_rewritten": [],
-   "mentions": [],
-   "blockers": [
-    "dash: 8 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "70dbafb954164337"
-  },
-  {
-   "slug": "competitive-brief-builder",
-   "domain": "sales-bd",
-   "name": "Competitive Brief Builder",
-   "source": "agents/sales-bd/competitive-brief-builder.md",
-   "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 6639,
-   "terms_rewritten": [],
-   "mentions": [],
-   "blockers": [
-    "dash: 23 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "501fccd60743d20a"
-  },
-  {
-   "slug": "objection-handler-coach",
-   "domain": "sales-bd",
-   "name": "Objection Handler Coach",
-   "source": "agents/sales-bd/objection-handler-coach.md",
-   "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 6547,
-   "terms_rewritten": [],
-   "mentions": [],
-   "blockers": [
-    "dash: 38 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "5a72894185c381e9"
-  },
-  {
-   "slug": "outreach-personalizer",
-   "domain": "sales-bd",
-   "name": "Outreach Personalizer",
-   "source": "agents/sales-bd/outreach-personalizer.md",
+   "slug": "sales-email-writer",
+   "domain": "sales",
+   "name": "Sales Email Writer",
+   "source": "agents/sales/sales-email-writer.md",
    "starters_kept": 2,
    "starters_in_source": 4,
-   "instruction_chars": 5475,
+   "instruction_chars": 5231,
    "terms_rewritten": [],
+   "dash_rewrites": 16,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [],
-   "blockers": [
-    "dash: 23 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "1bbd230db1181871"
+   "blockers": [],
+   "sha256": "3e8e558866bc5448"
   },
   {
-   "slug": "proposal-reviewer",
-   "domain": "sales-bd",
-   "name": "Proposal Reviewer",
-   "source": "agents/sales-bd/proposal-reviewer.md",
+   "slug": "win-loss-analyser",
+   "domain": "sales",
+   "name": "Win/Loss Analyser",
+   "source": "agents/sales/win-loss-analyser.md",
    "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 6413,
+   "starters_in_source": 3,
+   "instruction_chars": 7667,
    "terms_rewritten": [],
+   "dash_rewrites": 20,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
    "mentions": [],
-   "blockers": [
-    "dash: 29 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "17dadb9eadea466d"
+   "blockers": [],
+   "sha256": "801b3d360cdc8c1d"
   },
   {
-   "slug": "win-loss-analyst",
-   "domain": "sales-bd",
-   "name": "Win/Loss Analyst",
-   "source": "agents/sales-bd/win-loss-analyst.md",
+   "slug": "board-report-writer",
+   "domain": "strategy-executive",
+   "name": "Board Report Writer",
+   "source": "agents/strategy-executive/board-report-writer.md",
    "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 3716,
+   "starters_in_source": 3,
+   "instruction_chars": 7523,
    "terms_rewritten": [],
+   "dash_rewrites": 25,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
    "mentions": [],
-   "blockers": [
-    "dash: 15 dashes other than the ASCII hyphen in carried text"
+   "blockers": [],
+   "sha256": "d4eb3bbf68807077"
+  },
+  {
+   "slug": "executive-decision-brief",
+   "domain": "strategy-executive",
+   "name": "Executive Decision Brief",
+   "source": "agents/strategy-executive/executive-decision-brief.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 7708,
+   "terms_rewritten": [],
+   "dash_rewrites": 33,
+   "front_matter": "lines",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [],
+   "blockers": [],
+   "sha256": "5b627931b4dcbbf9"
+  },
+  {
+   "slug": "okr-writer",
+   "domain": "strategy-executive",
+   "name": "OKR Writer",
+   "source": "agents/strategy-executive/okr-writer.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 7628,
+   "terms_rewritten": [],
+   "dash_rewrites": 31,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [
+    "Teams"
    ],
-   "sha256": "8d46e3cf5e46a967"
+   "blockers": [],
+   "sha256": "8f7b78c7807e86ba"
+  },
+  {
+   "slug": "strategic-plan-structurer",
+   "domain": "strategy-executive",
+   "name": "Strategic Plan Structurer",
+   "source": "agents/strategy-executive/strategic-plan-structurer.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 7605,
+   "terms_rewritten": [],
+   "dash_rewrites": 35,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
+   "mentions": [
+    "Teams"
+   ],
+   "blockers": [],
+   "sha256": "6a5c32580f600c27"
   },
   {
    "slug": "end-use-statement-drafter",
@@ -1196,13 +1700,14 @@
    "source": "agents/trade-compliance/end-use-statement-drafter.md",
    "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 2346,
+   "instruction_chars": 2424,
    "terms_rewritten": [],
+   "dash_rewrites": 5,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [],
-   "blockers": [
-    "dash: 7 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "961ee5bd39987f29"
+   "blockers": [],
+   "sha256": "7f43d05ebd403525"
   },
   {
    "slug": "export-classification-prep",
@@ -1211,28 +1716,30 @@
    "source": "agents/trade-compliance/export-classification-prep.md",
    "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 2626,
+   "instruction_chars": 2838,
    "terms_rewritten": [],
+   "dash_rewrites": 8,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [],
-   "blockers": [
-    "dash: 11 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "fe37f48575ccbb9c"
+   "blockers": [],
+   "sha256": "8b3e6c87e402f099"
   },
   {
-   "slug": "red-flag-checker",
+   "slug": "export-red-flag-checker",
    "domain": "trade-compliance",
    "name": "Export Red Flag Checker",
-   "source": "agents/trade-compliance/red-flag-checker.md",
+   "source": "agents/trade-compliance/export-red-flag-checker.md",
    "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 2690,
+   "instruction_chars": 2702,
    "terms_rewritten": [],
+   "dash_rewrites": 6,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [],
-   "blockers": [
-    "dash: 5 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "52b66cae6e188935"
+   "blockers": [],
+   "sha256": "6103f31953af3d75"
   },
   {
    "slug": "restricted-party-screening-prep",
@@ -1241,28 +1748,14 @@
    "source": "agents/trade-compliance/restricted-party-screening-prep.md",
    "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 2541,
+   "instruction_chars": 2698,
    "terms_rewritten": [],
+   "dash_rewrites": 6,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [],
-   "blockers": [
-    "dash: 7 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "d852f3f2449a8266"
-  },
-  {
-   "slug": "trade-comms-drafter",
-   "domain": "trade-compliance",
-   "name": "Trade Compliance Comms Drafter",
-   "source": "agents/trade-compliance/trade-comms-drafter.md",
-   "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 2665,
-   "terms_rewritten": [],
-   "mentions": [],
-   "blockers": [
-    "dash: 4 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "34a420c7841fb22e"
+   "blockers": [],
+   "sha256": "5e6b9b1a8013664f"
   },
   {
    "slug": "ai-text-humanizer",
@@ -1270,139 +1763,121 @@
    "name": "AI Text Humanizer",
    "source": "agents/writing-communication/ai-text-humanizer.md",
    "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 5913,
+   "starters_in_source": 3,
+   "instruction_chars": 5643,
    "terms_rewritten": [],
+   "dash_rewrites": 14,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
    "mentions": [],
-   "blockers": [
-    "dash: 33 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "bed9d035d69322c8"
+   "blockers": [],
+   "sha256": "27c0773d0670f790"
   },
   {
-   "slug": "business-case-builder",
+   "slug": "brand-voice-enforcer",
    "domain": "writing-communication",
-   "name": "Business Case Builder",
-   "source": "agents/writing-communication/business-case-builder.md",
-   "starters_kept": 1,
-   "starters_in_source": 4,
-   "instruction_chars": 5581,
-   "terms_rewritten": [
-    "M365 data"
-   ],
-   "mentions": [],
-   "blockers": [
-    "dash: 19 dashes other than the ASCII hyphen in carried text",
-    "starters: 1 of 4 non-empty source starters fit in 100 characters (over-length: [111, 117, 120])"
-   ],
-   "sha256": "9de92cb839a61228"
-  },
-  {
-   "slug": "comms-clarity-coach",
-   "domain": "writing-communication",
-   "name": "Comms Clarity Coach",
-   "source": "agents/writing-communication/comms-clarity-coach.md",
+   "name": "Brand Voice Enforcer",
+   "source": "agents/writing-communication/brand-voice-enforcer.md",
    "starters_kept": 3,
    "starters_in_source": 4,
-   "instruction_chars": 4047,
-   "terms_rewritten": [
-    "M365 data"
-   ],
-   "mentions": [
-    "SharePoint"
-   ],
-   "blockers": [
-    "dash: 16 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "a287e7eee681a7a9"
-  },
-  {
-   "slug": "email-tone-coach",
-   "domain": "writing-communication",
-   "name": "Email Tone Coach",
-   "source": "agents/writing-communication/email-tone-coach.md",
-   "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 3715,
-   "terms_rewritten": [
-    "M365 data"
-   ],
+   "instruction_chars": 5360,
+   "terms_rewritten": [],
+   "dash_rewrites": 25,
+   "front_matter": "override",
+   "override": {
+    "fields": 3
+   },
    "mentions": [],
-   "blockers": [
-    "dash: 15 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "6c9a20a937b5987a"
+   "blockers": [],
+   "sha256": "d3863a8dda60e22e"
   },
   {
-   "slug": "executive-summary-maker",
+   "slug": "enterprise-writer",
    "domain": "writing-communication",
-   "name": "Executive Summary Maker",
-   "source": "agents/writing-communication/executive-summary-maker.md",
+   "name": "Enterprise Writer",
+   "source": "agents/writing-communication/enterprise-writer.md",
    "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 3801,
-   "terms_rewritten": [
-    "M365 data"
-   ],
+   "starters_in_source": 3,
+   "instruction_chars": 5389,
+   "terms_rewritten": [],
+   "dash_rewrites": 5,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
    "mentions": [],
-   "blockers": [
-    "dash: 16 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "ad9f9296756b37b2"
+   "blockers": [],
+   "sha256": "6fa254f23e50d649"
   },
   {
-   "slug": "language-translator",
+   "slug": "executive-briefing-builder",
    "domain": "writing-communication",
-   "name": "Language Translator",
-   "source": "agents/writing-communication/language-translator.md",
-   "starters_kept": 3,
-   "starters_in_source": 4,
-   "instruction_chars": 4270,
-   "terms_rewritten": [
-    "M365 data"
-   ],
-   "mentions": [],
-   "blockers": [
-    "dash: 10 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "527d56505da0e95a"
-  },
-  {
-   "slug": "meeting-minutes-writer",
-   "domain": "writing-communication",
-   "name": "Meeting Minutes Writer",
-   "source": "agents/writing-communication/meeting-minutes-writer.md",
+   "name": "Executive Briefing Builder",
+   "source": "agents/writing-communication/executive-briefing-builder.md",
    "starters_kept": 2,
    "starters_in_source": 4,
-   "instruction_chars": 4266,
-   "terms_rewritten": [
-    "M365 calendar"
-   ],
+   "instruction_chars": 4273,
+   "terms_rewritten": [],
+   "dash_rewrites": 25,
+   "front_matter": "lines",
+   "override": {},
+   "mentions": [],
+   "blockers": [],
+   "sha256": "322d374d495dbca9"
+  },
+  {
+   "slug": "meeting-scribe",
+   "domain": "writing-communication",
+   "name": "Meeting Scribe",
+   "source": "agents/writing-communication/meeting-scribe.md",
+   "starters_kept": 3,
+   "starters_in_source": 3,
+   "instruction_chars": 4807,
+   "terms_rewritten": [],
+   "dash_rewrites": 13,
+   "front_matter": "yaml",
+   "override": {
+    "starters": 3
+   },
    "mentions": [
     "Teams"
    ],
-   "blockers": [
-    "dash: 17 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "f27a3c073903351f"
+   "blockers": [],
+   "sha256": "2bfca828f95ffa42"
   },
   {
-   "slug": "report-narrative-builder",
+   "slug": "professional-translator-en-fr",
    "domain": "writing-communication",
-   "name": "Report Narrative Builder",
-   "source": "agents/writing-communication/report-narrative-builder.md",
-   "starters_kept": 3,
+   "name": "Professional Translator EN↔FR",
+   "source": "agents/writing-communication/professional-translator-en-fr.md",
+   "starters_kept": 2,
    "starters_in_source": 4,
-   "instruction_chars": 4083,
-   "terms_rewritten": [
-    "M365 systems",
-    "M365 data"
-   ],
+   "instruction_chars": 6834,
+   "terms_rewritten": [],
+   "dash_rewrites": 19,
+   "front_matter": "yaml",
+   "override": {},
    "mentions": [],
-   "blockers": [
-    "dash: 18 dashes other than the ASCII hyphen in carried text"
-   ],
-   "sha256": "7f6baac2aafa1b55"
+   "blockers": [],
+   "sha256": "f5c689c48e6d9be6"
+  },
+  {
+   "slug": "tone-calibrator",
+   "domain": "writing-communication",
+   "name": "Tone Calibrator",
+   "source": "agents/writing-communication/tone-calibrator.md",
+   "starters_kept": 2,
+   "starters_in_source": 4,
+   "instruction_chars": 4114,
+   "terms_rewritten": [],
+   "dash_rewrites": 16,
+   "front_matter": "yaml",
+   "override": {},
+   "mentions": [],
+   "blockers": [],
+   "sha256": "7bb949e4405a713c"
   }
  ]
 }

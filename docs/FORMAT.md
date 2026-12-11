@@ -31,7 +31,7 @@ Sources:
 | Reference documents | up to 10 files, 50 MB in total, 100,000 characters of extracted text | Guide: agents |
 | Maximum number of custom agents (installed and draft) | 100 | Guide: limits |
 
-Two numbers describe the instruction text: <!-- instructions_max:start -->50,000<!-- instructions_max:end --> characters in the user guide and <!-- prompt_field_max:start -->350,000<!-- prompt_field_max:end --> per field in the API reference. This repository holds every agent to the smaller one, and to the API minimum: `CustomInstructions` must be <!-- instructions_min:start -->5<!-- instructions_min:end --> to <!-- instructions_max:start -->50,000<!-- instructions_max:end --> characters, or the run stops. The longest instruction block the generator carries today is <!-- longest_instructions:start -->7,767<!-- longest_instructions:end --> characters.
+Two numbers describe the instruction text: <!-- instructions_max:start -->50,000<!-- instructions_max:end --> characters in the user guide and <!-- prompt_field_max:start -->350,000<!-- prompt_field_max:end --> per field in the API reference. This repository holds every agent to the smaller one, and to the API minimum: `CustomInstructions` must be <!-- instructions_min:start -->5<!-- instructions_min:end --> to <!-- instructions_max:start -->50,000<!-- instructions_max:end --> characters, or the run stops. The longest instruction block the generator carries today is <!-- longest_instructions:start -->8,261<!-- longest_instructions:end --> characters.
 
 ## Rules this repository adds
 
@@ -39,12 +39,16 @@ These are not product limits. The generator applies them, and they are listed he
 
 | Rule | Effect |
 |---|---|
-| `AgentId` is the source page's file name without `.md`, and must be unique across all domains | Two pages with the same file name stop the run, and both are named |
+| `AgentId` is the source page's file name without `.md`, unless its override gives `agent_id`, and must be unique across all domains | Two pages with the same file name stop the run, and both are named |
 | At least <!-- min_starters:start -->2<!-- min_starters:end --> non-empty source starter prompts must fit in <!-- starter_len:start -->100<!-- starter_len:end --> characters | Otherwise the agent is blocked (`starters`) |
 | No backtick in a source starter prompt once its one wrapping pair of backticks is removed. A starter is plain text in AWS Quick, and the generator does not guess what the author meant | Otherwise the agent is blocked (`starter-marks`) |
-| No dash other than the ASCII hyphen in carried text | Otherwise the agent is blocked (`dash`) |
+| Every en dash and em dash in carried text is rewritten to a hyphen, colon, comma or bracket by fixed rules (`rewrite_dashes`) | The count per agent is in `MANIFEST.json` under `dash_rewrites` |
+| No other dash, and no dash written as an HTML entity, in carried text | Otherwise the agent is blocked (`dash`) |
 | No name of the source platform in carried text. The text is read as the page shows it: HTML entities are unescaped, invisible characters (soft hyphen, zero-width space) are removed, a two-word name counts with its words joined (`Microsoft365`), and a plural s counts | Otherwise the agent is blocked (`vendor`) |
 | `name`, `description` and `audience` in the source front matter are non-empty text | Otherwise the run stops and the page is named |
+| Front matter YAML cannot read (a value with a colon and a space) is read again as plain `key: value` lines | An indented line or a key written twice stops the run. `MANIFEST.json` records how each page was read under `front_matter` |
+| `knowledge_sources` in the front matter, or `knowledge` in the override, is carried and shown on the page | "None required" is shown as no knowledge |
+| An override in `overrides/` must name a source page, say why, and still match the source | Otherwise the run stops and the file is named. See `overrides/README.md` |
 
 Teams, Outlook, SharePoint and OneDrive do not block an agent. `MANIFEST.json` lists them per agent under `mentions`. `mentions` is a word match, not a reading of the sentence, so it can list a common word used in its ordinary sense: Outlook in a heading about a forecast, Teams at the start of a sentence about groups of people.
 

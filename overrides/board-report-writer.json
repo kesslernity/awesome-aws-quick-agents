@@ -1,0 +1,8 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders.",
+ "starters": [
+  "Write the Q1 board report from this financial, KPI and risk data: [paste data]",
+  "Write a board paper recommending a £500K CRM investment: options and resolution: [describe]",
+  "Structure the decisions required section: the board must approve 3 items: [list items]"
+ ]
+}

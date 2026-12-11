@@ -1,0 +1,8 @@
+{
+ "why": "The source page has no front matter. Name and description are its title and its Description section; the audience is written here.",
+ "fields": {
+  "name": "Document Validation Agent",
+  "description": "Validates submitted documents against a defined standard, policy, checklist, or regulatory requirement provided by the user. For each finding, produces: the document section, the specific policy clause or requirement it violates, a severity rating (Critical / Major / Minor), and a recommended corrective action. Does not rewrite or edit the document. Validation and correction are separate jobs.",
+  "audience": "Quality / Compliance / Legal / Project Teams"
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "why": "Retargets the coach from Copilot to AWS Quick. The SCOPE framework and the source-first rule do not depend on the product.",
+ "terms": {
+  "Microsoft Copilot": "AWS Quick",
+  "Copilot": "AWS Quick",
+  "COPILOT": "AWS QUICK"
+ }
+}

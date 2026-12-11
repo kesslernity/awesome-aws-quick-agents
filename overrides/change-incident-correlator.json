@@ -1,0 +1,8 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders.",
+ "starters": [
+  "Which of these incidents from the last 30 days are likely change-induced? [paste both tables]",
+  "Correlate changes and incidents using a 72-hour window instead of 48 hours: [paste data]",
+  "Which of last week's emergency changes are likely linked to open incidents? [paste data]"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "why": "Says where the inbox comes from in AWS Quick terms instead of Copilot Studio and Microsoft Graph.",
+ "knowledge": "Required: the user's mailbox, through an email connector such as Outlook or Gmail in AWS Quick. Check that the connector can read the inbox before you rely on this agent.",
+ "patches": [
+  {
+   "field": "description",
+   "old": "Requires Outlook connected via Microsoft Graph API.",
+   "new": "Requires a connection to the user's mailbox."
+  },
+  {
+   "field": "instructions",
+   "old": "This agent requires Outlook connected via Microsoft Graph API in Copilot Studio.",
+   "new": "This agent requires a connection to the user's mailbox, through an email connector such as Outlook or Gmail."
+  }
+ ]
+}

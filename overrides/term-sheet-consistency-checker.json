@@ -1,0 +1,9 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders. The knowledge line names an AWS Quick space instead of a Copilot Notebook.",
+ "knowledge": "Optional: a space per deal holding the mandate letter, credit approval and prior drafts. The agent also works fully on attached documents.",
+ "starters": [
+  "Compare this draft term sheet with the credit approval and quote every deviation: [attach both]",
+  "What changed between draft 3 and draft 4 of this term sheet? Table with clauses: [attach both]",
+  "List every term where the counterparty's markup differs from our approved terms: [attach markup]"
+ ]
+}

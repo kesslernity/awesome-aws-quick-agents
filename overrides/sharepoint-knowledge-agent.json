@@ -1,0 +1,16 @@
+{
+ "why": "Says how the SharePoint site reaches the agent in AWS Quick (a space) instead of Copilot Studio and Microsoft Graph.",
+ "knowledge": "Required: the SharePoint site (or another document library) that holds the policies and procedures, added to an AWS Quick space attached to this agent.",
+ "patches": [
+  {
+   "field": "description",
+   "old": "Requires a SharePoint site connection via Microsoft Graph before deployment.",
+   "new": "Requires the SharePoint site to be added to a space attached to the agent."
+  },
+  {
+   "field": "instructions",
+   "old": "This agent requires a SharePoint site connected as a knowledge source in Copilot Studio before deployment.",
+   "new": "This agent requires a SharePoint site added to a space attached to this agent before it is shared."
+  }
+ ]
+}

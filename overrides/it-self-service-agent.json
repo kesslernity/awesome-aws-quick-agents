@@ -1,0 +1,8 @@
+{
+ "why": "The source page has no front matter. Name and description are its title and its Description section; the audience is written here.",
+ "fields": {
+  "name": "IT Self-Service Agent",
+  "description": "Acts as a first-line IT support resource for all employees. Provides step-by-step resolution guidance for common IT issues, answers questions about IT policies and approved tools, and generates pre-filled escalation summaries employees can submit directly to the helpdesk. Escalates clearly when an issue exceeds self-service scope, and never attempts to resolve issues that require admin access, physical intervention, or security investigation.",
+  "audience": "All Staff / IT Service Desk"
+ }
+}

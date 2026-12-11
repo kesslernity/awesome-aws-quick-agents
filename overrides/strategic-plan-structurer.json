@@ -1,0 +1,8 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders.",
+ "starters": [
+  "Structure a 3-year strategic plan from our offsite outputs and 4 priorities: [paste outputs]",
+  "Write the strategic pillars, each with what we will not do: [paste priority list]",
+  "Build the initiative roadmap section from these 8 programmes across 3 years: [paste initiative list]"
+ ]
+}

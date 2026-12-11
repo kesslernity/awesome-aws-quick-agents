@@ -1,0 +1,8 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders.",
+ "starters": [
+  "Build a pre-brief for tomorrow's steering committee from the agenda and pre-reads: [paste]",
+  "Create a pre-brief for our risk review: here are the current risk register and the agenda: [paste]",
+  "Brief me for the client kickoff meeting from the agenda and my notes: [paste]"
+ ]
+}

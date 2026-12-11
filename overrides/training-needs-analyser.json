@@ -1,0 +1,8 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders.",
+ "starters": [
+  "Run a TNA for our sales team as we move upmarket to enterprise: [paste manager feedback]",
+  "Find the top 3 capability gaps in these engineering review ratings: [paste ratings data]",
+  "Flag which of these gaps training cannot solve, as they are process or tool issues: [paste gaps]"
+ ]
+}

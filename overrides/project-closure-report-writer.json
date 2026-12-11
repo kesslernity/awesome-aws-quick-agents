@@ -1,0 +1,8 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders.",
+ "starters": [
+  "Write the closure report for our ERP rollout: £480K vs £450K budget, 3 weeks late: [describe]",
+  "Build a lessons learned section from these retrospective notes: [paste notes]",
+  "Draft the closure report for our infrastructure migration from this summary and data: [paste]"
+ ]
+}

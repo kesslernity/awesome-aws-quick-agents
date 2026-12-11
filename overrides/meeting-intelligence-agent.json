@@ -1,0 +1,16 @@
+{
+ "why": "Transcripts come from what the user pastes or attaches, or from a connected source, instead of Microsoft Graph.",
+ "knowledge": "Optional: a space that holds meeting transcripts. Users can also paste or attach a transcript.",
+ "patches": [
+  {
+   "field": "description",
+   "old": "Requires Teams transcripts connected via Microsoft Graph API.",
+   "new": "Works on a transcript the user pastes or attaches, or one from a connected source."
+  },
+  {
+   "field": "instructions",
+   "old": "This agent requires Microsoft Teams meeting transcripts connected via Microsoft Graph API. Without this connection, users can paste transcript text directly for processing.",
+   "new": "This agent works on meeting transcripts, for example from Microsoft Teams. Users paste or attach the transcript text, or it comes from a connected source."
+  }
+ ]
+}

@@ -47,12 +47,16 @@ DASH_POINTS = ("2010", "2011", "2012", "2013", "2014", "2015", "2E3A", "2E3B", "
 # Every one of them but the minus sign is in the category "dash punctuation".
 DASH_PUNCTUATION = tuple(cp for cp in DASH_POINTS if cp != "2212")
 DASH_PLACES = ("description", "starter", "instructions", "name", "audience")
+# The en dash and the em dash are rewritten to ASCII punctuation before the dash blocker looks
+# (rewrite_dashes). Written as characters they ship; written as HTML entities they still block.
+REWRITTEN = ("2013", "2014")
 # Characters that take no room on the page. The generator removes every format
 # character; the word joiner U+2060 is the one the old list of five let through.
 INVISIBLE_POINTS = ("00AD", "200B", "200C", "200D", "2060", "FEFF")
 VENDOR_PLAIN = (("m365", "M365"), ("microsoft-365", "Microsoft 365"), ("office-365", "Office 365"),
                 ("copilot", "Copilot"), ("copilot-studio", "Copilot Studio"),
-                ("power-automate", "Power Automate"), ("power-platform", "Power Platform"))
+                ("power-automate", "Power Automate"), ("power-platform", "Power Platform"),
+                ("microsoft-graph", "Microsoft Graph"))
 NBSP = chr(0xA0)
 # An invisible character written as an HTML entity: (name of the form, the entity as the source writes it).
 INVISIBLE_ENTITIES = (("shy", "&shy;"), ("173", "&#173;"), ("xAD", "&#xAD;"), ("ZeroWidthSpace", "&ZeroWidthSpace;"),
@@ -89,6 +93,22 @@ BOTH = (("dash-vendor", ("dash", "vendor")), ("starters-vendor", ("starters", "v
         ("marks-vendor", ("starter-marks", "vendor")), ("dash-starters", ("dash", "starters")),
         ("dash-marks", ("dash", "starter-marks")), ("starters-marks", ("starters", "starter-marks")),
         ("all-four", ("dash", "starters", "starter-marks", "vendor")))
+
+EN, EM = chr(0x2013), chr(0x2014)
+# One page per pattern of rewrite_dashes: (case name, instructions line, what ships, dashes rewritten).
+DASH_RULES = (
+    ("range-en", f"Use pages 2{EN}3 only.", "Use pages 2-3 only.", 1),
+    ("range-digits-spaced", f"Wait 30 {EM} 60 seconds.", "Wait 30-60 seconds.", 1),
+    ("word-en", f"Translate EN{EN}FR text.", "Translate EN-FR text.", 1),
+    ("table-cell", f"| Risk | {EM} |", "| Risk | - |", 1),
+    ("line-start", f"{EM} First item", "- First item", 1),
+    ("line-end", f"Use this layout {EM}", "Use this layout:", 1),
+    ("clause", f"IMMEDIATE {EM} Respond now.", "IMMEDIATE: Respond now.", 1),
+    ("clause-after-colon", f"Summary: [One sentence {EM} what it asks]", "Summary: [One sentence, what it asks]", 1),
+    ("pair", f"The result {EM} not the steps {EM} matters.", "The result (not the steps) matters.", 2),
+    ("pair-before-comma", f"Read it {EM} all of it {EM}, then act.", "Read it (all of it), then act.", 2),
+    ("quote-not-paired", f'Flag {EM} "Hold" {EM} and stop.', 'Flag: "Hold", and stop.', 2),
+)
 
 REGISTRY = (
     # a clean agent
@@ -170,8 +190,19 @@ REGISTRY = (
     "rerun-moved-domain-leaves-old-folder", "rerun-changed-page-is-rewritten",
     "rerun-every-page-blocked-empties-agents", "rerun-then-check-clean",
     "check-drift-stale-page-now-blocked", "check-drift-stale-page-removed-from-source",
+    # knowledge, the dash rewrite, front matter read as lines, overrides
+    "dash-in-knowledge", "vendor-in-knowledge", "knowledge-shown", "knowledge-none-required",
+    ) + tuple(f"dash-rule-{n}" for n, _, _, _ in DASH_RULES) + (
+    "dash-rule-starter-and-name", "source-grouped-domain-read",
+    "front-matter-yaml-recorded", "front-matter-lines-read", "front-matter-lines-indented-stops",
+    "front-matter-lines-duplicate-key-stops",
+    "override-starters-used", "override-starter-too-long-stops", "override-starter-backtick-stops",
+    "override-fields-for-page-without-front-matter", "override-patch-applied", "override-patch-not-found-stops",
+    "override-patch-twice-stops", "override-terms-applied", "override-term-unused-stops", "override-exclude-listed",
+    "override-unknown-page-stops", "override-unknown-key-stops", "override-why-missing-stops",
+    "override-knowledge-shown", "override-agent-id",
     # the numbers agree
-    "numbers-manifest-matches-fixture", "numbers-readme-status", "numbers-readme-blockers-table",
+    "numbers-manifest-matches-fixture", "numbers-readme-status", "numbers-readme-catalogue", "numbers-readme-blockers-table",
     "numbers-worklist", "numbers-readme-facts", "numbers-format-limits",
 )
 
@@ -221,11 +252,12 @@ agent("fence-agent", instructions=FENCE_INSTRUCTIONS, fence="`````")
 agent("pipe-agent", audience="Ops | Finance leads", domain="finance")
 for _cp in DASH_POINTS:
     _d = chr(int(_cp, 16))
-    agent(f"dash-{_cp}-description", ["dash"], description=f"Turns notes {_d} into actions.")
-    agent(f"dash-{_cp}-starter", ["dash"], starters=GOOD_STARTERS[:2] + (f"`Compare A {_d} B for me`",))
-    agent(f"dash-{_cp}-instructions", ["dash"], instructions=f"Work step by step {_d} never guess.")
-    agent(f"dash-{_cp}-name", ["dash"], name=f"Notes {_d} Helper")
-    agent(f"dash-{_cp}-audience", ["dash"], audience=f"Ops {_d} Finance leads")
+    _k = [] if _cp in REWRITTEN else ["dash"]
+    agent(f"dash-{_cp}-description", _k, description=f"Turns notes {_d} into actions.")
+    agent(f"dash-{_cp}-starter", _k, starters=GOOD_STARTERS[:2] + (f"`Compare A {_d} B for me`",))
+    agent(f"dash-{_cp}-instructions", _k, instructions=f"Work step by step {_d} never guess.")
+    agent(f"dash-{_cp}-name", _k, name=f"Notes {_d} Helper")
+    agent(f"dash-{_cp}-audience", _k, audience=f"Ops {_d} Finance leads")
 # The control: the ASCII hyphen is the one dash that may ship. One in every carried place.
 agent("dash-ascii-hyphen", name="Hand-Written Helper", description="Turns hand-written notes into a to-do list.",
       audience="Front-line leads", instructions="Work step-by-step - never guess.",
@@ -307,8 +339,14 @@ agent("name-50", name="N" * 50)
 agent("desc-1000", description="d" * 1000)
 agent("instr-5", instructions="Help.")
 agent("instr-50000", instructions="x" * 50000)
+# Knowledge is carried text, and it is shown on the page.
+_KN = 'name: "Plain Helper"\ndescription: "Turns pasted notes into a short summary."\naudience: "Ops"\nknowledge_sources: '
+agent("dash-in-knowledge", ["dash"], front=_KN + json.dumps(f"Policy pages {chr(0x2015)} shared drive", ensure_ascii=False))
+agent("vendor-in-knowledge", ["vendor"], front=_KN + '"The team site in Microsoft 365"')
+agent("knowledge-shown", front=_KN + '"Policy pages on the shared drive."')
+agent("knowledge-none-required", front=_KN + '"None required"')
 # Two or more blockers on one agent. Each part alone gives exactly one blocker of its kind.
-_EM = chr(0x2014)
+_EM = chr(0x2015)   # a dash the generator does not rewrite
 BOTH_PARTS = {"dash": {"description": f"Turns notes {_EM} into actions."},
               "vendor": {"instructions": "Use Copilot here to find the file."},
               "starters": {"starters": (GOOD_STARTERS[0], LONG_STARTER)},
@@ -330,6 +368,10 @@ agent("name-spaces", name="  Two   Spaces Helper ")
 agent("desc-two-lines", front='name: "Plain Helper"\ndescription: |\n  First line.\n  Second   line.\naudience: "Ops"')
 
 README_DOC = """# Fixture
+
+<!-- catalogue:start -->
+?
+<!-- catalogue:end -->
 
 <!-- status:start -->
 ?
@@ -550,8 +592,18 @@ def _(ctx):
 def dash_case(cp, place):
     @case(f"dash-{cp}-{place}")
     def _(ctx):
-        # One Unicode dash in one carried place blocks the agent.
-        expect_blocked(ctx, f"dash-{cp}-{place}", DASH)
+        slug = f"dash-{cp}-{place}"
+        if cp not in REWRITTEN:
+            # One Unicode dash in one carried place blocks the agent.
+            expect_blocked(ctx, slug, DASH)
+            return
+        # An en dash or an em dash is rewritten to ASCII punctuation: the agent ships with none.
+        sh, rec = expect_ready(ctx, slug)
+        need(rec["dash_rewrites"] == 1, f"{slug}: dash_rewrites is {rec['dash_rewrites']}, expected 1")
+        for name in ("README.md", "create-agent.json"):
+            text = (paths(sh, slug)[0] / name).read_text(encoding="utf-8")
+            need(chr(int(cp, 16)) not in text and f"\\u{cp.lower()}" not in text,
+                 f"{slug}: {name} still holds U+{cp}")
 
 
 for _cp in DASH_POINTS:
@@ -1130,7 +1182,7 @@ def _(ctx):
 
 STAYS = page()
 MOVES = page(name="Moving Helper")
-MOVES_BLOCKED = page(name="Moving Helper", description=f"Turns notes {chr(0x2014)} into actions.")
+MOVES_BLOCKED = page(name="Moving Helper", description=f"Turns notes {chr(0x2015)} into actions.")
 BOTH_FILES = ("README.md", "create-agent.json")
 
 
@@ -1377,6 +1429,19 @@ def _(ctx):
          f"README status disagrees with MANIFEST.json: {status.strip()[:160]}")
     by_kind = ", ".join(f"{k} {m['blocked_by_kind'][k]}" for k in KINDS)
     need(f"Blockers by kind: {by_kind}." in status, f"README status does not say 'Blockers by kind: {by_kind}.'")
+
+
+@case("numbers-readme-catalogue")
+def _(ctx):
+    # The README lists every ready agent once, linked to its folder, and no blocked one.
+    sh = ctx.shared()
+    text = marked(sh, "README.md")["catalogue"]
+    for r in sh["manifest"]["agents"]:
+        link = f"](agents/{r['domain']}/{r['slug']}/)"
+        want = 0 if r["blockers"] else 1
+        need(text.count(link) == want, f"README lists {r['slug']} {text.count(link)} times, expected {want}")
+    need("- **Finance (1):** [Plain Helper](agents/finance/pipe-agent/)" in text,
+         f"the finance line is not as expected: {text[:200]!r}")
 
 
 @case("numbers-readme-blockers-table")
@@ -1657,8 +1722,17 @@ def _(ctx):
 
 @case("source-deeper-page-not-read")
 def _(ctx):
-    # A .md file one folder below a domain folder is not a page either.
-    only_lone_page(ctx, "source-deeper", {"ops/archive/old-page.md": page(name="Old Helper")})
+    # A page sits in a domain folder, or in a domain folder inside a group folder
+    # (agents/industry/epc-energy/). A .md file one folder below that is not a page.
+    only_lone_page(ctx, "source-deeper", {"ops/archive/old/old-page.md": page(name="Old Helper")})
+
+
+@case("source-grouped-domain-read")
+def _(ctx):
+    # A domain folder inside a group folder is read, and its domain is the path below agents/.
+    _tgt, req, m = ships(ctx, "source-grouped", {"industry/epc-energy/lone-page.md": page()},
+                         domain="industry/epc-energy")
+    need([r["domain"] for r in m["agents"]] == ["industry/epc-energy"], f"domains: {[r['domain'] for r in m['agents']]}")
 
 
 @case("source-other-file-type-not-read")
@@ -1722,6 +1796,253 @@ def _(ctx):
     expect_drift(ctx, "check-readme-missing", lambda tgt: (tgt / "README.md").unlink(), "README.md: file is missing")
 
 
+# ---------------------------------------------------------------- cases: knowledge
+
+@case("dash-in-knowledge")
+def _(ctx):
+    # The knowledge line is carried text: a dash the generator does not rewrite blocks there too.
+    expect_blocked(ctx, "dash-in-knowledge", DASH)
+
+
+@case("vendor-in-knowledge")
+def _(ctx):
+    # A source platform name in the knowledge line blocks the agent.
+    expect_blocked(ctx, "vendor-in-knowledge", vendor("Microsoft 365"))
+
+
+@case("knowledge-shown")
+def _(ctx):
+    # The page says what knowledge the agent needs, and where it goes in AWS Quick.
+    sh, _rec = expect_ready(ctx, "knowledge-shown")
+    text = (paths(sh, "knowledge-shown")[0] / "README.md").read_text(encoding="utf-8")
+    need("| Knowledge it needs | Policy pages on the shared drive. In AWS Quick, add it to a space and "
+         "attach the space to this agent. |" in text, "the knowledge row is not as the source and the rule give it")
+
+
+@case("knowledge-none-required")
+def _(ctx):
+    # "None required" in the source means no knowledge: the page says the agent works from what it is given.
+    sh, _rec = expect_ready(ctx, "knowledge-none-required")
+    text = (paths(sh, "knowledge-none-required")[0] / "README.md").read_text(encoding="utf-8")
+    need("| Knowledge it needs | None. It works from what the user pastes or attaches. |" in text,
+         "a page whose source says 'None required' does not say it needs no knowledge")
+
+
+# ---------------------------------------------------------------- cases: dash rewriting
+
+def dash_rule_case(name, line, want, count):
+    @case(f"dash-rule-{name}")
+    def _(ctx):
+        # One en dash or em dash pattern, rewritten to ASCII punctuation the one way the rule says.
+        _tgt, req, m = ships(ctx, f"dash-rule-{name}", {"ops/lone-page.md": page(instructions=line)})
+        got = req["CustomPromptInput"]["NewPrompt"]["CustomInstructions"]
+        need(got == want, f"{line!r} shipped as {got!r}, expected {want!r}")
+        need(m["agents"][0]["dash_rewrites"] == count and m["dash_rewrites"] == count,
+             f"dash_rewrites is {m['agents'][0]['dash_rewrites']} (total {m['dash_rewrites']}), expected {count}")
+
+
+for _name, _line, _want, _count in DASH_RULES:
+    dash_rule_case(_name, _line, _want, _count)
+
+
+@case("dash-rule-starter-and-name")
+def _(ctx):
+    # The rule runs on every carried field, not only the instructions.
+    _tgt, req, m = ships(ctx, "dash-rule-fields", {"ops/lone-page.md": page(
+        name=f"Notes {EN} Helper", starters=GOOD_STARTERS[:2] + (f"`Compare A {EM} B for me`",))})
+    need(req["Name"] == "Notes: Helper", f"name shipped as {req['Name']!r}")
+    need(req["StarterPrompts"][2] == "Compare A: B for me", f"starter shipped as {req['StarterPrompts'][2]!r}")
+    need(m["agents"][0]["dash_rewrites"] == 2, f"dash_rewrites is {m['agents'][0]['dash_rewrites']}, expected 2")
+
+
+# ---------------------------------------------------------------- cases: front matter YAML cannot read
+
+LINES_FRONT = 'name: Plain Helper\ndescription: Reads notes: then sums them up.\naudience: Ops'
+
+
+@case("front-matter-yaml-recorded")
+def _(ctx):
+    # Front matter that YAML reads is recorded as read by YAML.
+    _sh, rec = expect_ready(ctx, "clean-agent")
+    need(rec["front_matter"] == "yaml", f"front_matter is {rec['front_matter']!r}")
+
+
+@case("front-matter-lines-read")
+def _(ctx):
+    # A value with a colon and a space is not YAML, but the lines are plain 'key: value': each is read whole.
+    _tgt, req, m = ships(ctx, "fm-lines", {"ops/lone-page.md": page(front=LINES_FRONT)})
+    need(req["Name"] == "Plain Helper" and req["Description"] == "Reads notes: then sums them up.",
+         f"read as {req['Name']!r} / {req['Description']!r}")
+    need(m["agents"][0]["front_matter"] == "lines", f"front_matter is {m['agents'][0]['front_matter']!r}")
+
+
+stop_case("front-matter-lines-indented-stops",
+          {"ops/indented.md": page(front=LINES_FRONT + "\n  and a second line")},
+          ["indented.md", "front matter is not valid YAML", "not plain 'key: value' lines either"])
+stop_case("front-matter-lines-duplicate-key-stops",
+          {"ops/twice.md": page(front="name: Other: Helper\n" + LINES_FRONT)},
+          ["twice.md", "front matter is not valid YAML", "not plain 'key: value' lines either"])
+
+
+# ---------------------------------------------------------------- cases: overrides
+
+def run_overrides(ctx, label, pages, overrides):
+    """A fresh source and target with the given overrides/<stem>.json files. Return (rc, out, err, target)."""
+    base = ctx.folder(label)
+    src, tgt = ctx.source(base, pages), ctx.target(base)
+    (tgt / "overrides").mkdir()
+    for stem, o in overrides.items():
+        (tgt / "overrides" / f"{stem}.json").write_text(json.dumps(o), encoding="utf-8")
+    rc, out, err = ctx.run(tgt, src)
+    return rc, out, err, tgt
+
+
+def override_ships(ctx, label, overrides, pages=None, slug="lone-page"):
+    pages = pages or {"ops/lone-page.md": page()}
+    rc, out, err, tgt = run_overrides(ctx, label, pages, overrides)
+    need(rc == 0, f"the run stopped: {(err or out).strip()[-300:]}")
+    f = tgt / "agents" / "ops" / slug / "create-agent.json"
+    need(f.is_file(), f"the run wrote no agents/ops/{slug}/create-agent.json")
+    return tgt, json.loads(f.read_text(encoding="utf-8")), json.loads((tgt / "MANIFEST.json").read_text(encoding="utf-8"))
+
+
+def override_stops(ctx, label, overrides, needles, pages=None):
+    pages = pages or {"ops/lone-page.md": page()}
+    rc, out, err, tgt = run_overrides(ctx, label, pages, overrides)
+    need(rc != 0, f"the run did not stop (exit 0): {out.strip()[-200:]}")
+    need("Traceback" not in err, f"the run crashed instead of stopping with a message: {err.strip()[-300:]}")
+    for needle in needles:
+        need(needle in err, f"the message does not say {needle!r}: {err.strip()[-300:]}")
+    for name in ("agents", "build", "MANIFEST.json", "WORKLIST.md"):
+        need(not (tgt / name).exists(), f"a stopped run wrote {name}")
+
+
+WHY = "Written for the test."
+
+
+@case("override-starters-used")
+def _(ctx):
+    # Starters written in an override replace the source's, and the manifest says so.
+    _tgt, req, m = override_ships(ctx, "ov-starters", {"lone-page": {"why": WHY, "starters": ["Plain one", "Plain two"]}})
+    need(req["StarterPrompts"] == ["Plain one", "Plain two"], f"starters shipped as {req['StarterPrompts']}")
+    need(m["agents"][0]["override"] == {"starters": 2}, f"override recorded as {m['agents'][0]['override']}")
+
+
+@case("override-starter-too-long-stops")
+def _(ctx):
+    # An override starter over 100 characters breaks the product limit: the run stops.
+    override_stops(ctx, "ov-long", {"lone-page": {"why": WHY, "starters": ["x" * 101, "Plain two"]}},
+                   ["overrides/lone-page.json", "must be plain text of 1 to 100 characters"])
+
+
+@case("override-starter-backtick-stops")
+def _(ctx):
+    # An override starter is plain text: a backtick stops the run.
+    override_stops(ctx, "ov-tick", {"lone-page": {"why": WHY, "starters": ["Run `ls` for me", "Plain two"]}},
+                   ["overrides/lone-page.json", "with no backtick"])
+
+
+@case("override-fields-for-page-without-front-matter")
+def _(ctx):
+    # A page with no front matter ships when its override gives the three fields.
+    text = page().split("---\n", 2)[2]
+    fields = {"name": "Given Helper", "description": "Given by the override.", "audience": "Ops"}
+    _tgt, req, m = override_ships(ctx, "ov-fields", {"lone-page": {"why": WHY, "fields": fields}},
+                                  pages={"ops/lone-page.md": text})
+    need(req["Name"] == "Given Helper" and req["Description"] == "Given by the override.", f"shipped {req['Name']!r}")
+    need(m["agents"][0]["front_matter"] == "override", f"front_matter is {m['agents'][0]['front_matter']!r}")
+
+
+@case("override-patch-applied")
+def _(ctx):
+    # A patch replaces its old text, found exactly once, with the new.
+    ov = {"why": WHY, "patches": [{"field": "instructions", "old": "careful helper", "new": "precise helper"}]}
+    _tgt, req, _m = override_ships(ctx, "ov-patch", {"lone-page": ov})
+    got = req["CustomPromptInput"]["NewPrompt"]["CustomInstructions"]
+    need(got == GOOD_INSTRUCTIONS.replace("careful helper", "precise helper"), f"instructions shipped as {got!r}")
+
+
+@case("override-patch-not-found-stops")
+def _(ctx):
+    # A patch whose old text is gone from the source stops the run: a person must look again.
+    ov = {"why": WHY, "patches": [{"field": "instructions", "old": "not in the page", "new": "x"}]}
+    override_stops(ctx, "ov-patch-gone", {"lone-page": ov}, ["overrides/lone-page.json", "is found 0 times"])
+
+
+@case("override-patch-twice-stops")
+def _(ctx):
+    # A patch whose old text is found twice stops the run: which one is meant is a guess.
+    ov = {"why": WHY, "patches": [{"field": "instructions", "old": "Read it", "new": "Open it"}]}
+    override_stops(ctx, "ov-patch-twice", {"lone-page": ov}, ["overrides/lone-page.json", "is found 2 times"],
+                   pages={"ops/lone-page.md": page(instructions="Read it. Read it again.")})
+
+
+@case("override-terms-applied")
+def _(ctx):
+    # An agent's own term map rewrites a phrase as a whole word only, and the agent ships.
+    ov = {"why": WHY, "terms": {"Copilot": "AWS Quick"}}
+    _tgt, req, _m = override_ships(ctx, "ov-terms", {"lone-page": ov}, pages={"ops/lone-page.md": page(
+        instructions="Ask Copilot first. The Copiloted flight stays.")})
+    got = req["CustomPromptInput"]["NewPrompt"]["CustomInstructions"]
+    need(got == "Ask AWS Quick first. The Copiloted flight stays.", f"instructions shipped as {got!r}")
+
+
+@case("override-term-unused-stops")
+def _(ctx):
+    # A term that is not in the carried text stops the run: the override does nothing.
+    override_stops(ctx, "ov-term-unused", {"lone-page": {"why": WHY, "terms": {"Gemini": "AWS Quick"}}},
+                   ["overrides/lone-page.json", "is not in the carried text"])
+
+
+@case("override-exclude-listed")
+def _(ctx):
+    # An excluded page ships nowhere and is listed, with its reason, in WORKLIST.md and the manifest.
+    pages = {"ops/lone-page.md": page(), "ops/gone-page.md": page(name="Gone Helper")}
+    tgt, _req, m = override_ships(ctx, "ov-exclude", {"gone-page": {"why": WHY, "exclude": "Hands work to another agent."}},
+                                  pages=pages)
+    need([r["slug"] for r in m["agents"]] == ["lone-page"], f"agents: {[r['slug'] for r in m['agents']]}")
+    need([x["slug"] for x in m["excluded"]] == ["gone-page"], f"excluded: {m['excluded']}")
+    need(not (tgt / "build").exists(), "an excluded page was written as a draft")
+    work = (tgt / "WORKLIST.md").read_text(encoding="utf-8")
+    need("| `gone-page` | ops | Hands work to another agent. |" in work, "WORKLIST.md does not list the excluded page")
+    need("plus 1 left out on purpose" in work, "WORKLIST.md's count does not say one was left out")
+
+
+@case("override-unknown-page-stops")
+def _(ctx):
+    # An override that names no source page stops the run.
+    override_stops(ctx, "ov-nobody", {"nobody": {"why": WHY, "starters": ["Plain one", "Plain two"]}},
+                   ["overrides/nobody.json", "no source page is named nobody.md"])
+
+
+@case("override-unknown-key-stops")
+def _(ctx):
+    # A key the generator does not know stops the run: it would do nothing.
+    override_stops(ctx, "ov-key", {"lone-page": {"why": WHY, "colour": "red"}}, ["overrides/lone-page.json", "unknown key colour"])
+
+
+@case("override-why-missing-stops")
+def _(ctx):
+    # Every override says why it is there.
+    override_stops(ctx, "ov-why", {"lone-page": {"starters": ["Plain one", "Plain two"]}},
+                   ["overrides/lone-page.json", "'why' is missing"])
+
+
+@case("override-knowledge-shown")
+def _(ctx):
+    # Knowledge written in an override is shown on the page.
+    tgt, _req, _m = override_ships(ctx, "ov-knowledge", {"lone-page": {"why": WHY, "knowledge": "The policy library."}})
+    text = (tgt / "agents" / "ops" / "lone-page" / "README.md").read_text(encoding="utf-8")
+    need("| Knowledge it needs | The policy library. In AWS Quick, add it to a space" in text, "the knowledge is not shown")
+
+
+@case("override-agent-id")
+def _(ctx):
+    # agent_id gives the agent another AgentId and folder than its file name.
+    _tgt, req, m = override_ships(ctx, "ov-id", {"lone-page": {"why": WHY, "agent_id": "new-id"}}, slug="new-id")
+    need(req["AgentId"] == "new-id" and m["agents"][0]["slug"] == "new-id", f"AgentId is {req['AgentId']!r}")
+
+
 # ---------------------------------------------------------------- mutations
 # (name, exact text in generate.py, replacement, cases of which at least one must fail)
 
@@ -1735,7 +2056,7 @@ OLD_DASH_LIST = ('return ch in "".join(chr(c) for c in list(range(0x2010, 0x2016
                  '+ [0x2212, 0xFE58, 0xFE63, 0xFF0D])')
 OLD_INVISIBLE_LIST = 'return re.sub("[\\u00ad\\u200b\\u200c\\u200d\\ufeff]", "", text)'
 VENDOR_LIST = ('VENDOR_NAMES = ["M365", "Microsoft 365", "Office 365", "Copilot", "Copilot Studio",\n'
-               '                "Power Automate", "Power Platform"]')
+               '                "Power Automate", "Power Platform", "Microsoft Graph"]')
 
 
 def without_invisible(what, cp):
@@ -1750,7 +2071,8 @@ def without_dash(cp):
     the character is excepted by name. The minus sign has a clause of its own: that is dropped."""
     new = ('return (unicodedata.category(ch) == "Pd" and ch != "-")' if cp == "2212" else
            f'return ch != "\\u{cp.lower()}" and ((unicodedata.category(ch) == "Pd" and ch != "-") or ch == "\\u2212")')
-    return (f"dash U+{cp} is not a dash", IS_DASH, new, [f"dash-{cp}-{place}" for place in DASH_PLACES])
+    catchers = ([f"dash-entity-hex-{cp}"] if cp in REWRITTEN else [f"dash-{cp}-{place}" for place in DASH_PLACES])
+    return (f"dash U+{cp} is not a dash", IS_DASH, new, catchers)
 
 
 def without_vendor(slug, name):
@@ -1776,19 +2098,20 @@ SYNC_DRAFT = "    sync(DRAFT, draft, write=True)\n"
 DRIFTED = 'drifted = [f"agents/{rel}" for part in a1 for rel in part] + top_changed + problems'
 STALE_CHECKS = ["check-drift-stale-page-now-blocked", "check-drift-stale-page-removed-from-source"]
 N_DASH = "        n_dash = count_dashes(carried)\n"
-CARRIED = 'carried = " ".join([a["name"], a["description"], a["audience"], instructions] + fit)'
+CARRIED = 'carried = " ".join([a["name"], a["description"], a["audience"], a["knowledge"], instructions] + fit)'
 SECTION_END = '            if line.startswith("## "):\n                break\n'
 FENCE_CLOSE_RX = 'FENCE_CLOSE = re.compile(r"^ {0,3}(`{3,})[ \\t]*$")'
 FENCE_OPEN_RX = 'FENCE_OPEN = re.compile(r"^ {0,3}(`{3,})[^`]*$")'
 AGENT_ID_RX = 'AGENT_ID = re.compile(r"^[0-9a-zA-Z\\-_.+]{1,%d}$" % AGENT_ID_MAX)'
 BAD_IDS = ["agent-id-space-stops", "agent-id-non-ascii-stops", "agent-id-other-mark-stops"]
 ALLOWED_ID = ["agent-id-all-allowed-characters-ok"]
-NAME_FIELD = '"name": " ".join(fm["name"].split()),'
-DESC_FIELD = '"description": " ".join(fm["description"].split()),'
-PAGES_GLOB = 'glob("*/*.md") if p.name.lower() != "readme.md")'
+# The name, description, audience and knowledge are collapsed to one line in one loop.
+ONE_LINE = 'one_line[k], n = rewrite_dashes(" ".join(f[k].split()))'
+PAGES_GLOB = 'pages = sorted(p for p in found if p.name.lower() != "readme.md")'
+FOUND = 'found = list((src / "agents").glob("*/*.md")) + list((src / "agents").glob("*/*/*.md"))'
 # Vendor names are looked for in each of these, one at a time. (The line above it in generate.py
 # joins the same fields for the dash count and the mentions: that one ends with one bracket.)
-VENDOR_FIELDS = '[a["name"], a["description"], a["audience"], instructions] + fit)))'
+VENDOR_FIELDS = '[a["name"], a["description"], a["audience"], a["knowledge"], instructions] + fit)))'
 VENDOR_LEFT = ('        left = sorted(set().union(*(vendor_names(x) for x in\n'
                '                                    ' + VENDOR_FIELDS + '\n')
 ACROSS = [f"vendor-not-across-{slug}" for slug, _, _ in ACROSS_FIELDS]
@@ -1796,19 +2119,23 @@ MISSING_DOC = ["document-missing-format-stops", "document-missing-readme-stops",
                "check-document-missing-format", "check-document-missing-readme"]
 
 MUTATIONS = [without_dash(cp) for cp in DASH_POINTS] + [
-    ("dash blocker off", "        if n_dash:\n", "        if False:\n", ["dash-2014-instructions"]),
+    ("dash blocker off", "        if n_dash:\n", "        if False:\n", ["dash-2015-instructions"]),
     ("dash entities not unescaped", COUNT_DASHES,
      "return sum(1 for ch in text if is_dash(ch))", ["dash-entity-named", "dash-entity-numeric"]),
-    ("description not in carried text", 'carried = " ".join([a["name"], a["description"], a["audience"], instructions] + fit)',
-     'carried = " ".join([a["name"], a["audience"], instructions] + fit)', ["dash-2013-description"]),
-    ("starters not in carried text", 'carried = " ".join([a["name"], a["description"], a["audience"], instructions] + fit)',
-     'carried = " ".join([a["name"], a["description"], a["audience"], instructions])', ["dash-2013-starter"]),
-    ("instructions not in carried text", 'carried = " ".join([a["name"], a["description"], a["audience"], instructions] + fit)',
-     'carried = " ".join([a["name"], a["description"], a["audience"]] + fit)', ["dash-2013-instructions"]),
+    ("description not in carried text", CARRIED,
+     'carried = " ".join([a["name"], a["audience"], a["knowledge"], instructions] + fit)', ["dash-2015-description"]),
+    ("starters not in carried text", CARRIED,
+     'carried = " ".join([a["name"], a["description"], a["audience"], a["knowledge"], instructions])', ["dash-2015-starter"]),
+    ("instructions not in carried text", CARRIED,
+     'carried = " ".join([a["name"], a["description"], a["audience"], a["knowledge"]] + fit)', ["dash-2015-instructions"]),
+    ("knowledge not in carried text", CARRIED,
+     'carried = " ".join([a["name"], a["description"], a["audience"], instructions] + fit)', ["dash-in-knowledge"]),
     ("name not looked at for vendor names", VENDOR_FIELDS,
-     '[a["description"], a["audience"], instructions] + fit)))', ["vendor-in-name"]),
+     '[a["description"], a["audience"], a["knowledge"], instructions] + fit)))', ["vendor-in-name"]),
     ("audience not looked at for vendor names", VENDOR_FIELDS,
-     '[a["name"], a["description"], instructions] + fit)))', ["vendor-in-audience"]),
+     '[a["name"], a["description"], a["knowledge"], instructions] + fit)))', ["vendor-in-audience"]),
+    ("knowledge not looked at for vendor names", VENDOR_FIELDS,
+     '[a["name"], a["description"], a["audience"], instructions] + fit)))', ["vendor-in-knowledge"]),
 
     ("starters blocker off", "        if len(fit) < MIN_STARTERS:\n", "        if False:\n", ["starters-too-few"]),
     ("one starter is enough", "MIN_STARTERS = 2 ", "MIN_STARTERS = 1 ", ["starters-too-few"]),
@@ -1871,7 +2198,8 @@ MUTATIONS = [without_dash(cp) for cp in DASH_POINTS] + [
     ("term 'M365 calendar' dropped", '    "M365 calendar": "calendar",\n', "", ["term-calendar"]),
     ("term 'M365 systems' dropped", '    "M365 systems": "connected systems",\n', "", ["term-systems"]),
     ("term 'M365 data' dropped", '    "M365 data": "connected data",\n', "", ["term-data"]),
-    ("term matches the start of a longer word", r're.escape(old) + r"(?![\w-])")', 're.escape(old))',
+    ("term matches the start of a longer word", r'(\s+))?(?<![\w-])" + re.escape(old) + r"(?![\w-])")',
+     r'(\s+))?(?<![\w-])" + re.escape(old))',
      ["term-not-inside-word"]),
     ("term matches after a hyphen", r'(\s+))?(?<![\w-])" + re.escape(old)', r'(\s+))?" + re.escape(old)',
      ["term-not-after-hyphen"]),
@@ -1885,8 +2213,8 @@ MUTATIONS = [without_dash(cp) for cp in DASH_POINTS] + [
     ("article never 'an'", 'art = "an" if new[0].lower() in "aeiou" else "a"', 'art = "a"',
      ["article-a-lower", "article-a-title"]),
     ("term rewrite not recorded", "            fired.append(old)\n", "            pass\n", ["term-email", "term-all-recorded"]),
-    ("term map applied to the description too", '"description": " ".join(fm["description"].split()),',
-     '"description": retarget(" ".join(fm["description"].split()))[0],', ["term-not-in-description"]),
+    ("term map applied to the description too", ONE_LINE,
+     'one_line[k], n = rewrite_dashes(retarget(" ".join(f[k].split()))[0])', ["term-not-in-description"]),
 
     ("a shorter inner fence closes the block", "if m and len(m.group(1)) >= width:", "if m:", ["inner-fence-stays-inside"]),
     ("a fence that never closes is accepted", "    if opened is not None:\n        sys.exit(", "    if False:\n        sys.exit(",
@@ -1898,7 +2226,7 @@ MUTATIONS = [without_dash(cp) for cp in DASH_POINTS] + [
     ("pipe not escaped in a table cell", r'return re.sub(r"(?<!\\)\|", r"\\|", " ".join(str(text).split()))',
      'return " ".join(str(text).split())', ["pipe-escaped-in-table"]),
     ("blocked agents written to agents/", "(draft if blockers else ready).update(files)", "ready.update(files)",
-     ["dash-2014-description", "starters-too-few", "vendor-name-m365"]),
+     ["dash-2015-description", "starters-too-few", "vendor-name-m365"]),
     ("drafts not written", "    sync(DRAFT, draft, write=True)\n", "", ["starter-marks-inner"]),
 
     ("name limit off", '        if not 1 <= len(a["name"]) <= NAME_MAX:\n', "        if False:\n", ["name-51-stops"]),
@@ -1964,12 +2292,12 @@ MUTATIONS = [without_dash(cp) for cp in DASH_POINTS] + [
 
     ("manifest blocked count off by one", '"blocked": len(blocked),', '"blocked": len(blocked) + 1,',
      ["numbers-manifest-matches-fixture"]),
-    ("README status ready count wrong", "{summary_sentence(total, total - blocked, blocked)} ",
-     "{summary_sentence(total, total, blocked)} ", ["numbers-readme-status"]),
+    ("README status ready count wrong", "{summary_sentence(total, total - blocked, blocked, left_out)} ",
+     "{summary_sentence(total, total, blocked, left_out)} ", ["numbers-readme-status"]),
     ("README blockers table off by one", 'table += [f"| {k} | {meaning} | {kinds[k]} | {clears} |"',
      'table += [f"| {k} | {meaning} | {kinds[k] + 1} | {clears} |"', ["numbers-readme-blockers-table"]),
-    ("WORKLIST count sentence wrong", "summary_sentence(len(records), len(records) - len(blocked), len(blocked))",
-     "summary_sentence(len(records), len(records), len(blocked))", ["numbers-worklist"]),
+    ("WORKLIST count sentence wrong", "summary_sentence(len(records), len(records) - len(blocked), len(blocked), len(excluded))",
+     "summary_sentence(len(records), len(records), len(blocked), len(excluded))", ["numbers-worklist"]),
     ("WORKLIST table off by one", 'lines += [f"| {k} | {kinds[k]} | {clears} |"', 'lines += [f"| {k} | {kinds[k] + 1} | {clears} |"',
      ["numbers-worklist"]),
     ("WORKLIST drops its last agent row", "    for r in sorted(blocked, key=lambda r: (r[\"domain\"], r[\"slug\"])):",
@@ -1991,11 +2319,11 @@ MUTATIONS = [without_dash(cp) for cp in DASH_POINTS] + [
      "        hits = list(rx.finditer(text))\n"
      "        text, n = (text[:hits[-1].start()] + rx.sub(swap, text[hits[-1].start():]), 1) if hits else (text, 0)\n",
      ["term-twice"]),
-    ("term map applied to the starters too", '"audience": " ".join(fm["audience"].split()), "starters": fit,',
-     '"audience": " ".join(fm["audience"].split()), "starters": [retarget(s)[0] for s in fit],',
+    ("term map applied to the starters too", '            src_starters[i], n = rewrite_dashes(s)\n',
+     '            src_starters[i], n = rewrite_dashes(retarget(s)[0])\n',
      ["term-not-in-starter"]),
-    ("term map applied to the starters too (twice in the block)", '"audience": " ".join(fm["audience"].split()), "starters": fit,',
-     '"audience": " ".join(fm["audience"].split()), "starters": [retarget(s)[0] for s in fit],',
+    ("term map applied to the starters too (twice in the block)", '            src_starters[i], n = rewrite_dashes(s)\n',
+     '            src_starters[i], n = rewrite_dashes(retarget(s)[0])\n',
      ["term-twice-and-outside-the-block"]),
     ("instruction_chars counts the source text", '"instruction_chars": len(instructions), "terms_rewritten": fired,',
      '"instruction_chars": len(block), "terms_rewritten": fired,', ["term-email"]),
@@ -2033,10 +2361,10 @@ MUTATIONS = [without_dash(cp) for cp in DASH_POINTS] + [
 
     # ---- round 5: each vendor name in each place, each dash as each entity
     ] + each("description not looked at for vendor names", VENDOR_FIELDS,
-             '[a["name"], a["audience"], instructions] + fit)))',
+             '[a["name"], a["audience"], a["knowledge"], instructions] + fit)))',
              [f"vendor-{slug}-in-description" for slug, _ in VENDOR_PLAIN]) + each(
         "starters not looked at for vendor names", VENDOR_FIELDS,
-        '[a["name"], a["description"], a["audience"], instructions])))',
+        '[a["name"], a["description"], a["audience"], a["knowledge"], instructions])))',
         [f"vendor-{slug}-in-starter" for slug, _ in VENDOR_PLAIN]) + each(
         "dash entities not unescaped (each entity)", COUNT_DASHES,
         "return sum(1 for ch in text if is_dash(ch))",
@@ -2077,20 +2405,20 @@ MUTATIONS = [without_dash(cp) for cp in DASH_POINTS] + [
     # ---- round 6: a dash in the name or the audience
     ] + each("a dash in the name or the audience does not block", N_DASH,
              '        n_dash = count_dashes(carried) - count_dashes(a["name"]) - count_dashes(a["audience"])\n',
-             [f"dash-{cp}-{place}" for cp in DASH_POINTS for place in ("name", "audience")]
+             [f"dash-{cp}-{place}" for cp in DASH_POINTS if cp not in REWRITTEN for place in ("name", "audience")]
              + ["dash-entity-in-name", "dash-entity-in-audience"]) + each(
         "a dash in the name does not block", N_DASH,
         '        n_dash = count_dashes(carried) - count_dashes(a["name"])\n',
-        ["dash-2014-name", "dash-2212-name", "dash-entity-in-name"]) + each(
+        ["dash-2015-name", "dash-2212-name", "dash-entity-in-name"]) + each(
         "a dash in the audience does not block", N_DASH,
         '        n_dash = count_dashes(carried) - count_dashes(a["audience"])\n',
-        ["dash-2013-audience", "dash-FF0D-audience", "dash-entity-in-audience"]) + each(
+        ["dash-2011-audience", "dash-FF0D-audience", "dash-entity-in-audience"]) + each(
         "dashes counted in description, instructions and starters only", N_DASH,
         '        n_dash = count_dashes(" ".join([a["description"], instructions] + fit))\n',
         ["dash-2010-name", "dash-2015-audience"]) + [
-    ("name not in carried text (dash)", CARRIED, 'carried = " ".join([a["description"], a["audience"], instructions] + fit)',
+    ("name not in carried text (dash)", CARRIED, 'carried = " ".join([a["description"], a["audience"], a["knowledge"], instructions] + fit)',
      ["dash-2011-name"]),
-    ("audience not in carried text (dash)", CARRIED, 'carried = " ".join([a["name"], a["description"], instructions] + fit)',
+    ("audience not in carried text (dash)", CARRIED, 'carried = " ".join([a["name"], a["description"], a["knowledge"], instructions] + fit)',
      ["dash-2012-audience"]),
 
     # ---- round 6: where the Instructions section ends
@@ -2140,12 +2468,15 @@ MUTATIONS = [without_dash(cp) for cp in DASH_POINTS] + [
     ("the AgentId pattern refuses a digit", AGENT_ID_RX, 'AGENT_ID = re.compile(r"^[a-zA-Z\\-_.+]{1,%d}$" % AGENT_ID_MAX)', ALLOWED_ID),
 
     # ---- round 6: white space in the name and the description
-    ] + each("the name ships as YAML hands it over", NAME_FIELD, '"name": fm["name"],',
+    ] + each("the name ships as YAML hands it over", ONE_LINE,
+             'one_line[k], n = rewrite_dashes(f[k] if k == "name" else " ".join(f[k].split()))',
              ["name-folded-is-one-line", "name-two-lines-is-one-line", "name-spaces-collapsed",
               "name-50-after-collapse-ok"]) + each(
-        "the name is trimmed at its ends only", NAME_FIELD, '"name": fm["name"].strip(),',
+        "the name is trimmed at its ends only", ONE_LINE,
+        'one_line[k], n = rewrite_dashes(f[k].strip() if k == "name" else " ".join(f[k].split()))',
         ["name-two-lines-is-one-line", "name-spaces-collapsed", "name-50-after-collapse-ok"]) + each(
-        "the description ships as YAML hands it over", DESC_FIELD, '"description": fm["description"],',
+        "the description ships as YAML hands it over", ONE_LINE,
+        'one_line[k], n = rewrite_dashes(f[k] if k == "description" else " ".join(f[k].split()))',
         ["desc-two-lines-is-one-line", "desc-1000-after-collapse-ok"]) + [
     ("the name limit is measured on the name as written", '        if not 1 <= len(a["name"]) <= NAME_MAX:\n',
      '        if not 1 <= len(fm["name"]) <= NAME_MAX:\n', ["name-50-after-collapse-ok"]),
@@ -2174,18 +2505,20 @@ MUTATIONS = [without_dash(cp) for cp in DASH_POINTS] + [
      "{cell(r['blockers'][0])} |", ["both-dash-vendor"]),
 
     # ---- round 6: which source files are pages
-    ] + each("a README.md in a domain folder is read as a page", PAGES_GLOB, 'glob("*/*.md"))',
+    ] + each("a README.md in a domain folder is read as a page", PAGES_GLOB, 'pages = sorted(found)',
              ["source-readme-without-front-matter-skipped", "source-readme-shaped-like-a-page-skipped",
               "source-with-only-a-readme-stops", "source-readme-lower-case-skipped",
               "source-readme-capitalised-skipped"]) + [
-    ("every .md file under agents/ is a page", PAGES_GLOB, 'rglob("*.md") if p.name.lower() != "readme.md")',
+    ("every .md file under agents/ is a page", FOUND, 'found = list((src / "agents").rglob("*.md"))',
      ["source-top-level-page-not-read"]),
-    ("every .md file under agents/ is a page (deeper folder)", PAGES_GLOB, 'rglob("*.md") if p.name.lower() != "readme.md")',
+    ("every .md file under agents/ is a page (deeper folder)", FOUND, 'found = list((src / "agents").rglob("*.md"))',
      ["source-deeper-page-not-read"]),
-    ("a page may sit two folders deep", PAGES_GLOB, 'glob("*/*.md") if p.name.lower() != "readme.md")\n'
-     '    pages = sorted(pages + [p for p in (src / "agents").glob("*/*/*.md")])',
+    ("a page may sit three folders deep", FOUND, FOUND + ' + list((src / "agents").glob("*/*/*/*.md"))',
      ["source-deeper-page-not-read"]),
-    ("every file in a domain folder is a page", PAGES_GLOB, 'glob("*/*") if p.name.lower() != "readme.md")',
+    ("a page in a group folder is not read", FOUND, 'found = list((src / "agents").glob("*/*.md"))',
+     ["source-grouped-domain-read"]),
+    ("every file in a domain folder is a page", FOUND,
+     'found = list((src / "agents").glob("*/*")) + list((src / "agents").glob("*/*/*.md"))',
      ["source-other-file-type-not-read"]),
     ("a source without pages is not reported", "    if not pages:\n", "    if False:\n", ["source-with-only-a-readme-stops"]),
     ("a missing source is reported as a source without pages", '        sys.exit(f"cannot read {src}/agents: {e}")\n',
@@ -2228,27 +2561,27 @@ MUTATIONS = [without_dash(cp) for cp in DASH_POINTS] + [
         [f"dash-{cp}-description" for cp in DASH_PUNCTUATION]) + [
     ("the ASCII hyphen is a dash", IS_DASH, 'return unicodedata.category(ch) == "Pd" or ch == "\\u2212"',
      ["dash-ascii-hyphen-does-not-block"]),
-    ("only the minus sign is a dash", IS_DASH, 'return ch == "\\u2212"', ["dash-2014-description"]),
+    ("only the minus sign is a dash", IS_DASH, 'return ch == "\\u2212"', ["dash-2015-description"]),
 
     # ---- round 7: vendor names are looked for field by field
     ] + each("vendor names are looked for in the joined fields", VENDOR_LEFT, "        left = vendor_names(carried)\n",
              ACROSS) + each(
         "vendor names are looked for in the fields joined with a line break", VENDOR_LEFT,
-        '        left = vendor_names("\\n".join([a["name"], a["description"], a["audience"], instructions] + fit))\n',
+        '        left = vendor_names("\\n".join([a["name"], a["description"], a["audience"], a["knowledge"], instructions] + fit))\n',
         ACROSS) + [
     ("vendor names are looked for in the starters joined together", VENDOR_FIELDS,
-     '[a["name"], a["description"], a["audience"], instructions, " ".join(fit)])))',
+     '[a["name"], a["description"], a["audience"], a["knowledge"], instructions, " ".join(fit)])))',
      ["vendor-not-across-starter-starter"]),
     ("vendor names are looked for in the front matter fields joined together", VENDOR_FIELDS,
-     '[" ".join([a["name"], a["description"], a["audience"]]), instructions] + fit)))',
+     '[" ".join([a["name"], a["description"], a["audience"]]), a["knowledge"], instructions] + fit)))',
      ["vendor-not-across-name-description"]),
     ("vendor names are looked for in the front matter fields joined together (description, audience)", VENDOR_FIELDS,
-     '[" ".join([a["name"], a["description"], a["audience"]]), instructions] + fit)))',
+     '[" ".join([a["name"], a["description"], a["audience"]]), a["knowledge"], instructions] + fit)))',
      ["vendor-not-across-description-audience"]),
     ("instructions not looked at for vendor names", VENDOR_FIELDS,
-     '[a["name"], a["description"], a["audience"]] + fit)))', ["vendor-name-copilot"]),
+     '[a["name"], a["description"], a["audience"], a["knowledge"]] + fit)))', ["vendor-name-copilot"]),
     ("a vendor name inside one field no longer blocks", VENDOR_FIELDS,
-     '[x for x in [a["name"], a["description"], a["audience"], instructions] + fit if " " not in x])))',
+     '[x for x in [a["name"], a["description"], a["audience"], a["knowledge"], instructions] + fit if " " not in x])))',
      ["vendor-inside-one-field-still-blocks"]),
 
     # ---- round 7: the whole file stem must match the AgentId pattern
@@ -2256,10 +2589,93 @@ MUTATIONS = [without_dash(cp) for cp in DASH_POINTS] + [
      ["agent-id-final-line-break-stops"]),
 
     # ---- round 7: a domain's README is skipped whatever its capital letters
-    ] + each("only README.md in capitals is skipped", PAGES_GLOB, 'glob("*/*.md") if p.name != "README.md")',
+    ] + each("only README.md in capitals is skipped", PAGES_GLOB, 'pages = sorted(p for p in found if p.name != "README.md")',
              ["source-readme-lower-case-skipped", "source-readme-capitalised-skipped"]) + [
-    ("only readme.md in lower case is skipped", PAGES_GLOB, 'glob("*/*.md") if p.name != "readme.md")',
+    ("only readme.md in lower case is skipped", PAGES_GLOB, 'pages = sorted(p for p in found if p.name != "readme.md")',
      ["source-readme-capitalised-skipped"]),
+]
+
+
+# ---- round 8: the dash rewrite, knowledge, front matter read as lines, overrides
+MUTATIONS += [
+    ("an en dash between words is not a hyphen", r'            line = re.sub(r"(?<=\w)\u2013(?=\w)", "-", line)' + "\n",
+     "", ["dash-rule-word-en"]),
+    ("a dash between digits is not a hyphen", r'            line = re.sub(r"(?<=\d)[ \t]*[\u2013\u2014][ \t]*(?=\d)", "-", line)' + "\n",
+     "", ["dash-rule-range-digits-spaced"]),
+    ("a dash alone in a table cell is not a hyphen",
+     r'            line = re.sub(r"(?<=\|)([ \t]*)[\u2013\u2014]([ \t]*)(?=\||$)", r"\1-\2", line)' + "\n", "",
+     ["dash-rule-table-cell"]),
+    ("a dash that opens a line is not a list marker", r'            line = re.sub(r"^([ \t]*)[\u2013\u2014][ \t]+", r"\1- ", line)' + "\n",
+     "", ["dash-rule-line-start"]),
+    ("a dash that ends a line is not a colon", r'            line = re.sub(r"[ \t]*[\u2013\u2014][ \t]*$", ":", line)' + "\n",
+     "", ["dash-rule-line-end"]),
+    ("two dashes are never a pair", "            if (inner.strip() and left.strip()",
+     "            if (False and inner.strip() and left.strip()", ["dash-rule-pair"]),
+    ("a quote may sit inside a pair", r'and not re.search(r"[.!?:;()\[\]\"]", inner)):',
+     r'and not re.search(r"[.!?:;()\[\]]", inner)):', ["dash-rule-quote-not-paired"]),
+    ("a pair before a comma keeps a space", 'tail = ")" if rest[0] in ",.;:!?)]" else ") "', 'tail = ") "',
+     ["dash-rule-pair-before-comma"]),
+    ("a clause dash after a colon is a second colon", r'sep = ", " if re.search("[:\u2013\u2014]", left) else ": "',
+     'sep = ": "', ["dash-rule-clause-after-colon"]),
+    ("a clause dash is a comma", r'sep = ", " if re.search("[:\u2013\u2014]", left) else ": "', 'sep = ", "',
+     ["dash-rule-clause"]),
+    ("dash rewrites are not counted", "            total += before - sum(line.count(d) for d in REWRITTEN_DASHES)\n",
+     "            pass\n", ["dash-rule-clause"]),
+    ("the instructions are not rewritten", "        instructions, n_rewritten = rewrite_dashes(instructions)\n",
+     "        n_rewritten = 0\n", ["dash-2014-instructions"]),
+    ("the one-line fields are not rewritten", ONE_LINE, 'one_line[k], n = " ".join(f[k].split()), 0',
+     ["dash-2013-name"]),
+    ("the starters are not rewritten", "            src_starters[i], n = rewrite_dashes(s)\n",
+     "            n = 0\n", ["dash-2014-starter"]),
+    ("the en dash is not rewritten", r'REWRITTEN_DASHES = "\u2013\u2014"', r'REWRITTEN_DASHES = "\u2014"',
+     ["dash-2013-instructions"]),
+    ("knowledge read from the source is dropped", 'knowledge = o.get("knowledge") or fm.get("knowledge_sources")',
+     'knowledge = o.get("knowledge")', ["knowledge-shown"]),
+    ("knowledge in an override is dropped", 'knowledge = o.get("knowledge") or fm.get("knowledge_sources")',
+     'knowledge = fm.get("knowledge_sources")', ["override-knowledge-shown"]),
+    ("'None required' is shown as knowledge",
+     'if one_line["knowledge"].lower().rstrip(".") in ("", "none required", "none"):',
+     'if not one_line["knowledge"]:', ["knowledge-none-required"]),
+    ("the page does not say where knowledge goes in AWS Quick", 'if a["knowledge"] and "AWS Quick" not in knowledge:',
+     'if False:', ["knowledge-shown"]),
+    ("front matter YAML cannot read stops the run", 'fm, how = front_matter_lines(text), "lines"',
+     'fm, how = None, "lines"', ["front-matter-lines-read"]),
+    ("front matter read by YAML is recorded as lines", 'fm, how = yaml.safe_load(text), "yaml"',
+     'fm, how = yaml.safe_load(text), "lines"', ["front-matter-yaml-recorded"]),
+    ("front matter lines skip a line they cannot read", "        if not m or m.group(1) in out:\n            return None\n",
+     "        if not m:\n            continue\n", ["front-matter-lines-indented-stops"]),
+    ("front matter lines take a key twice", "        if not m or m.group(1) in out:\n",
+     "        if not m:\n", ["front-matter-lines-duplicate-key-stops"]),
+    ("override starters are not used", '        if "starters" in o:\n            src_starters = list(o["starters"])\n',
+     '        if False:\n            src_starters = list(o["starters"])\n', ["override-starters-used"]),
+    ("an override starter may be over 100 characters", "len(x) > STARTER_LEN or ", "",
+     ["override-starter-too-long-stops"]),
+    ("an override starter may hold a backtick", ' or "`" in x:', ":", ["override-starter-backtick-stops"]),
+    ("override fields are not used for a page without front matter", "    elif fields:\n", "    elif False:\n",
+     ["override-fields-for-page-without-front-matter"]),
+    ("a patch is not applied", '        fields[x["field"]] = fields[x["field"]].replace(x["old"], x["new"])\n',
+     "        pass\n", ["override-patch-applied"]),
+    ("a patch whose text is gone is skipped", "        if n != 1:\n", "        if n > 1:\n",
+     ["override-patch-not-found-stops"]),
+    ("a patch whose text is found twice is applied twice", "        if n != 1:\n", "        if n < 1:\n",
+     ["override-patch-twice-stops"]),
+    ("override terms are not applied", "            texts[i], n = rx.subn(new, x)\n",
+     "            n = len(rx.findall(x))\n", ["override-terms-applied"]),
+    ("an override term matches inside a word", r'        rx = re.compile(r"(?<![\w-])" + re.escape(old) + r"(?![\w-])")',
+     r'        rx = re.compile(r"(?<![\w-])" + re.escape(old))', ["override-terms-applied"]),
+    ("an unused override term is accepted", "        if not hits:\n", "        if False:\n",
+     ["override-term-unused-stops"]),
+    ("an excluded page is shipped", '        if "exclude" in o:\n', '        if False:\n', ["override-exclude-listed"]),
+    ("excluded pages are not listed in WORKLIST.md", "    if excluded:\n", "    if False:\n", ["override-exclude-listed"]),
+    ("an override for no page is accepted", "        if f.stem not in slugs:\n", "        if False:\n",
+     ["override-unknown-page-stops"]),
+    ("an unknown override key is accepted", "        if unknown:\n", "        if False:\n", ["override-unknown-key-stops"]),
+    ("an override without a reason is accepted", '        if "why" not in o:\n', "        if False:\n",
+     ["override-why-missing-stops"]),
+    ("the README lists blocked agents too", "        if not r[\"blockers\"]:\n            by_domain[r[\"domain\"]].append(r)\n",
+     "        by_domain[r[\"domain\"]].append(r)\n", ["numbers-readme-catalogue"]),
+    ("the README list is not filled", '"catalogue": catalogue(records),', '"catalogue": "?",', ["numbers-readme-catalogue"]),
+    ("agent_id in an override is not used", '        slug = o.get("agent_id", slug)\n', "", ["override-agent-id"]),
 ]
 
 

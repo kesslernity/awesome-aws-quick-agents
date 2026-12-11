@@ -1,0 +1,8 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders.",
+ "starters": [
+  "Extract this CIM into the standard dataset and flag anything you interpreted: [attach CIM]",
+  "Pull revenue, EBITDA, ownership and sale process from this teaser, with pages: [paste teaser]",
+  "Compare customer concentration in this management deck and the CIM, with sources: [attach both]"
+ ]
+}

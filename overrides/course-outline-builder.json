@@ -1,0 +1,8 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders.",
+ "starters": [
+  "Build a course outline for a half-day workshop on unconscious bias for people managers",
+  "Build a modular 2-day outline for project management fundamentals from: [paste 5 objectives]",
+  "Turn these topics into a 30-minute e-learning outline for new joiners: [paste topics]"
+ ]
+}

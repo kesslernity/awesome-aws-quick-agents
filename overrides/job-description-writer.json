@@ -1,0 +1,8 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders.",
+ "starters": [
+  "Write a JD for a Senior Project Manager in London, hybrid, reporting to the Programme Director",
+  "Review this job description and flag exclusionary language or wish-list requirements: [paste JD]",
+  "Write a JD for a customer success manager, fully remote, 5-8 years experience in SaaS"
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders.",
+ "starters": [
+  "Write an RFP response for a 6-month IT managed services contract with a logistics firm: [paste]",
+  "We have an RFP response due Friday: here is the brief and our key credentials: [paste details]",
+  "Write the executive summary for our cloud migration proposal to a financial services firm"
+ ]
+}

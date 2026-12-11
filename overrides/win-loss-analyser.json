@@ -1,0 +1,8 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders.",
+ "starters": [
+  "Analyse this deal we lost to Vendor X on a £240K contract. Debrief notes: [paste notes]",
+  "Run a batch win/loss analysis on these 6 deals from Q1: [paste deal notes]",
+  "The customer chose the status quo after our proposal. Analyse what happened: [paste notes]"
+ ]
+}
