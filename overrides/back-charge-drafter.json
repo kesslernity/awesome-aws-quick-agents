@@ -1,0 +1,8 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders.",
+ "starters": [
+  "Draft a back-charge notice for civil works another contractor had to finish: [describe costs]",
+  "Write a back-charge for defective electrical work we paid to fix. Costs: [provide details]",
+  "Draft a back-charge letter for late equipment that cost us 2 weeks of programme: [describe]"
+ ]
+}

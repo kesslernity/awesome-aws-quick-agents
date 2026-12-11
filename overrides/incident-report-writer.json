@@ -1,0 +1,8 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders.",
+ "starters": [
+  "Write the incident report for a 2-hour payment service outage from these notes: [paste notes]",
+  "Turn this Slack thread into a structured post-mortem: [paste thread]",
+  "Write the executive summary of our P1 incident report for the CEO and leadership: [paste notes]"
+ ]
+}

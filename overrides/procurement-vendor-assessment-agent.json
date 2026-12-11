@@ -1,0 +1,8 @@
+{
+ "why": "The source page has no front matter. Name and description are its title and its Description section; the audience is written here.",
+ "fields": {
+  "name": "Procurement / Vendor Assessment Agent",
+  "description": "Evaluates vendor proposals and RFQ responses against defined assessment criteria provided by the user. For each vendor, produces a scored assessment against every criterion, a side-by-side comparison matrix, a risk summary, and a recommendation brief with stated rationale and open due diligence items. Does not make procurement decisions. It provides structured analysis to support the decision maker and surfaces trade-offs explicitly rather than presenting a single answer.",
+  "audience": "Procurement / Commercial Managers / Category Managers"
+ }
+}

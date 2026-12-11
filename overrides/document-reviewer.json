@@ -1,0 +1,8 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders.",
+ "starters": [
+  "Review this technical specification for structural quality and completeness: [paste document]",
+  "Check this proposal for internal consistency and flag every contradiction: [paste document]",
+  "Flag all [TBC] placeholders and actions with no owner in these minutes: [paste minutes]"
+ ]
+}

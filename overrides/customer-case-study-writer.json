@@ -1,0 +1,8 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders.",
+ "starters": [
+  "Write a case study for Acme Corp: 40% faster procurement cycle. Interview notes: [paste notes]",
+  "Write an anonymised case study for a customer who has not approved publication: [describe]",
+  "Generate the social snippet version of this case study for LinkedIn: [paste case study notes]"
+ ]
+}

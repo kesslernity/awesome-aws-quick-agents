@@ -1,0 +1,8 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders.",
+ "starters": [
+  "Write Q3 OKRs for Customer Success: churn is 8% and NRR is 104%, both need to improve",
+  "Flag activity-based or vanity Key Results in these OKRs and rewrite the weak ones: [paste OKRs]",
+  "Cascade 3 product team objectives from these company OKRs: [paste company OKRs]"
+ ]
+}

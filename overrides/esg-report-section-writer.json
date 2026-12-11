@@ -1,0 +1,8 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders.",
+ "starters": [
+  "Write the Climate section of our sustainability report, TCFD framework: [paste data]",
+  "Draft the Social section on employee wellbeing for our GRI report: [paste 2025 metrics]",
+  "Write ESRS E1 disclosure narrative for our carbon emissions from this data: [paste data]"
+ ]
+}

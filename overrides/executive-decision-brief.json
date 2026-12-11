@@ -1,0 +1,8 @@
+{
+ "why": "The source starters are longer than the 100 characters AWS Quick allows. These are shorter versions written by hand, keeping each one's task and placeholders.",
+ "starters": [
+  "Write a CEO decision brief: extend our data centre contract or move to cloud now? [describe options]",
+  "Build the options section for the acquisition: proceed, defer 6 months, or walk away: [describe]",
+  "Leadership is split on two go-to-market approaches. Write a decision brief: [paste both options]"
+ ]
+}

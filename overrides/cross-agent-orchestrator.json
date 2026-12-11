@@ -1,0 +1,4 @@
+{
+ "why": "Left out until AWS Quick offers a hand-off between agents.",
+ "exclude": "Routes each request to another agent through Copilot Studio agent-to-agent hand-off. Check whether AWS Quick offers an equivalent before carrying it; a version that only tells the user which agent to open needs its instructions rewritten."
+}
