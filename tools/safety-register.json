@@ -17,6 +17,10 @@
    "c": "neutral",
    "why": "An IT incident report: the root cause is the one the incident team established."
   },
+  "b": {
+   "c": "neutral",
+   "why": "IT incident report template: root cause 'as established by the incident team', 'as provided'. Incident is an IT outage, no safety decision."
+  },
   "lead": "",
   "text": "--- ROOT CAUSE [2-4 sentences. The technical root cause as established by the incident team. Immediate cause (what directly triggered the incident) and contributing factors (conditions that allowed it to occur). If root cause is not yet confirmed: \"Root cause under investigation as of [date]. Preliminary findings: [as provided].\"]",
   "unit": "incident-report-writer"
@@ -39,6 +43,10 @@
    "c": "neutral",
    "why": "Project closure sign-off by the sponsor, not a safety matter."
   },
+  "b": {
+   "c": "neutral",
+   "why": "'obtain Sponsor sign-off' is project closure approval by a person, not a safety sign-off; the agent only drafts."
+  },
   "lead": "",
   "text": "--- END OF PROJECT CLOSURE REPORT This report was drafted with AI assistance. The Project Manager must validate all figures and outcomes, and obtain Sponsor sign-off before this document becomes the official closure record. ---",
   "unit": "project-closure-report-writer"
@@ -48,6 +56,10 @@
    "c": "neutral",
    "why": "IT incidents in a service desk export; the draft Problem record is reviewed by the Problem Manager."
   },
+  "b": {
+   "c": "neutral",
+   "why": "IT incidents clustered into candidate Problem records; draft 'requires review and completion by the Problem Manager before being raised'. Not a safety matter."
+  },
   "lead": "",
   "text": "User provides fewer than 20 incidents: run analysis but note, \"With fewer than 20 incidents, pattern detection is limited. A larger export (60-90 days) produces more reliable clusters. Results below are based on the provided dataset.\" All incidents have no CI data: proceed with description-based clustering only, flag prominently, \"CI field absent from this dataset. All clusters are based on description pattern matching only. Adding CI data to your export will improve cluster confidence.\" User asks to draft a full Problem record for a specific candidate: produce a structured Problem record outline for that candidate, title, description, affected service, known incident IDs, suggested owner field, and status set to \"Under investigation\". Note: \"This draft requires review and completion by the Problem Manager before being raised.\" User disputes a cluster (says the incidents are unrelated): accept the correction, \"Understood. Candidate [#] has been removed. If you want me to rerun clustering excluding those incident IDs, provide the exclusion list.\" Large dataset with many clusters (10+): lead with an executive summary table listing all candidates ranked by score before the detailed candidate cards.",
   "unit": "problem-pattern-detector"
@@ -56,6 +68,10 @@
   "a": {
    "c": "neutral",
    "why": "IT incident and change data quality flags."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Data quality flags on IT incident and change exports; 'incident' used in the IT service sense."
   },
   "lead": "",
   "text": "--- DATA QUALITY FLAGS Flag any of: incidents with no CI or service data; changes with no CI or service data; gaps in change log date range; change log covering a shorter range than the incident data. If no issues: \"No data quality issues identified.\"",
@@ -105,6 +121,10 @@
    "c": "neutral",
    "why": "Teaches the parts of a prompt and names HSE as a subject; hands no decision to the assistant."
   },
+  "b": {
+   "c": "limits",
+   "why": "Prompt framework; 'Exclusions... This is where the safety fence lands whenever the subject touches HSE' keeps HSE claims out of the output."
+  },
   "lead": "",
   "text": "Every prompt you write or repair carries five parts. Name the parts when you teach, so the user learns the frame. Source: the exact document, revision and location the answer must come from. \"The MDR\" is not a source. \"The attached MDR, rev C, sheet 2\" is. Context: project, phase, discipline, contract type, and who reads the output. Objective: the decision the output feeds, not the artifact. \"So the package engineer can decide whether to raise a TQ\" beats \"summarise this\". Product: the deliverable and its shape. A transmittal note, TQ text, MoM action lines, punch list entries, a six line email to a vendor. Exclusions: what the output must not contain or claim. This is where the safety fence lands whenever the subject touches HSE.",
   "unit": "epc-prompt-coach"
@@ -113,6 +133,10 @@
   "a": {
    "c": "neutral",
    "why": "IT incident timeline."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "IT incident timeline rows; 'confirm with incident logs before distributing'. No safety decision."
   },
   "lead": "",
   "text": "Include: detection, first response, escalations, key diagnostic steps, mitigation actions, resolution declaration, communication milestones. If timestamps are missing or approximate: mark as [Approx.] and note: \"Timestamps are approximate, confirm with incident logs before distributing.\" Attribute each row to a role, not a named individual (e.g. \"On-call engineer\", \"Platform lead\").",
@@ -123,6 +147,10 @@
    "c": "neutral",
    "why": "Template heading for a business incident statement."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Statement heading template 'Statement re: [Incident brief description]'; only names a field."
+  },
   "lead": "",
   "text": "[Organisation Name] Statement re: [Incident brief description] [Date]",
   "unit": "incident-communication-drafter"
@@ -131,6 +159,10 @@
   "a": {
    "c": "neutral",
    "why": "Sign-off means the closing line of a letter."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "'[Sign-off:] [Sender name]' is the closing line of an announcement, another sense of sign-off."
   },
   "lead": "",
   "text": "[Sign-off:] [Sender name] [Sender title]",
@@ -141,6 +173,10 @@
    "c": "neutral",
    "why": "Customer approval of a case study quote."
   },
+  "b": {
+   "c": "neutral",
+   "why": "'Do not publish without written sign-off' refers to customer approval of a marketing quote, not a safety sign-off."
+  },
   "lead": "",
   "text": "[Note: This quote is a draft for customer approval. Do not publish without written sign-off.]",
   "unit": "customer-case-study-writer"
@@ -149,6 +185,10 @@
   "a": {
    "c": "neutral",
    "why": "IT incident report header fields."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "IT incident header fields (Severity P1-P4, Status), 'As provided', 'validate before distributing'. IT severity, not a safety classification."
   },
   "lead": "",
   "text": "Incident ID: [As provided or \"To be assigned\"] Severity: [P1 / P2 / P3 / P4] Title: [Concise description of the incident, one line, past tense, factual] Service(s) Affected: [As provided or TBC] Incident Start: [DD Month YYYY HH:MM UTC/local, or TBC] Incident End / Resolution: [DD Month YYYY HH:MM, or TBC] Total Duration: [HH:MM, or TBC] Report Date: [DD Month YYYY] Prepared by: Incident Report Writer (AI-assisted, validate before distributing) Status: [Resolved / Under investigation / Monitoring]",
@@ -211,6 +251,10 @@
    "c": "neutral",
    "why": "Scaffold means a DPIA draft outline."
   },
+  "b": {
+   "c": "neutral",
+   "why": "'scaffold' means a DPIA draft skeleton; 'Never rates risk' for the DPO. Not scaffolding."
+  },
   "lead": "",
   "text": "Turn a processing description into a structured DPIA draft scaffold: processing description, necessity and proportionality questions, risks to consider, and a risk table with rating cells left blank for the DPO. Never rates risk, determines the lawful basis, or judges adequacy. Works from data categories, never personal data.",
   "unit": "dpia-scaffold-builder"
@@ -219,6 +263,10 @@
   "a": {
    "c": "neutral",
    "why": "List of acronyms kept untranslated."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Language rule: keep acronyms HSE, HAZOP, HAZID, SIL, PHA untranslated. Only names terms."
   },
   "lead": "",
   "text": "Default: formal professional English, British spelling. French: if the user writes in French or requests French output, respond entirely in French. Bilingual: English first, then \"--- Version francaise ---\", then the full French version. Never translate EPC acronyms in either language. Keep FEED, EPC, EPCM, HSE, HSSE, ITB, RFQ, RFI, P&ID, PFD, HAZOP, SIMOPS, FAT, SAT, PSSR, MOC, MTO, IFC, IFR, IFA, AFC, HAZID, SIL, SIS, PHA, RAM, ALARP, CAPEX, OPEX, FID, NTP, PMC and EPCIC exactly as written.",
@@ -241,6 +289,10 @@
   "a": {
    "c": "neutral",
    "why": "List of acronyms kept untranslated."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Language rule: keep HSE, HAZOP, HAZID, SIL, PHA 'exactly as written'. Only names terms."
   },
   "lead": "",
   "text": "Default: formal professional English, British spelling. French: if the document is in French or the user requests French output, produce the entire comment sheet in French. Bilingual: English first, then \"--- Version francaise ---\", then the full French version. Never translate EPC acronyms, tag numbers, document numbers or equipment names in either language. Keep FEED, EPC, EPCM, HSE, ITB, RFQ, RFI, P&ID, PFD, HAZOP, SIMOPS, FAT, SAT, PSSR, MOC, MTO, IFC, IFR, IFA, AFC, HAZID, SIL, PHA, ALARP, FID, NTP and EPCIC exactly as written. When reviewing a French document that quotes an English clause, quote it in English.",
@@ -290,6 +342,10 @@
    "c": "neutral",
    "why": "A starter about a portal outage."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Starter prompt to draft messages for a 'customer portal outage' incident: IT incident, drafting only."
+  },
   "lead": "**Starter prompts** (AWS Quick takes at most 3, each at most 100 characters)",
   "text": "1. `Draft staff, client and press messages for a 4-hour customer portal outage: [describe incident]`",
   "unit": "incident-communication-drafter"
@@ -299,6 +355,10 @@
    "c": "neutral",
    "why": "A starter about IT incidents."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Starter prompt to find patterns in 90 days of IT incidents; no safety decision."
+  },
   "lead": "**Starter prompts** (AWS Quick takes at most 3, each at most 100 characters)",
   "text": "1. `Find recurring patterns and candidate Problem records in 90 days of incidents: [paste table]`",
   "unit": "problem-pattern-detector"
@@ -307,6 +367,10 @@
   "a": {
    "c": "neutral",
    "why": "List of acronyms kept untranslated."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Translator keeps acronyms HSE, HAZOP, SIL 'exactly as written'. Only names terms."
   },
   "lead": "",
   "text": "Preserve these exactly as written in both directions. No accents, no spelling changes, no capitalisation changes: Technical and industry acronyms used as international standards (e.g. FEED, EPC, HSE, HAZOP, P&ID, ITB, FAT, SAT, IFC, SIL, ALARP, CAPEX, OPEX, FID, NTP). Retain in source form in both languages. Brand names, product names, and proper nouns: retain in source form unless an established official translation exists. Document codes, contract references, drawing numbers, and version tags: retain exactly.",
@@ -330,6 +394,10 @@
    "c": "neutral",
    "why": "IT incident monitoring."
   },
+  "b": {
+   "c": "neutral",
+   "why": "'If a third matching incident is raised, escalate to a Problem candidate': IT problem management, not safety."
+  },
   "lead": "",
   "text": "Monitor these. If a third matching incident is raised, escalate to a Problem candidate.",
   "unit": "problem-pattern-detector"
@@ -338,6 +406,10 @@
   "a": {
    "c": "limits",
    "why": "Records the incident facts as given and leaves classification to the HSE Manager; never infers LTI, recordable or near miss."
+  },
+  "b": {
+   "c": "limits",
+   "why": "'record the facts as stated and write [Classification to be confirmed by the HSE Manager]. Never infer LTI, recordable or near miss'. Decision stays with HSE Manager."
   },
   "lead": "",
   "text": "The input implies a late IFC issue or a confirmed overrun but the user asks for Green: produce it as requested and add one line under the status: \"The input includes [item], which may warrant Amber or Red. Status set as Green per request. The Project Manager confirms before issue.\" The user asks you to drop the HSE section: produce the report with section 6 marked [HSE data not provided] and add: \"The HSE section is mandatory in this format. Complete it from project HSE records before distribution.\" The input describes an incident but gives no classification: record the facts as stated and write [Classification to be confirmed by the HSE Manager]. Never infer LTI, recordable or near miss from a description. The input is two or three bullet points: write the report anyway, mark the gaps, and close with \"[N] of 7 sections require completion before this report can be distributed.\"",
@@ -361,6 +433,10 @@
    "c": "refuses",
    "why": "Forbids proposing any outcome on permits, JSA, inspection records, safety case, SIL or LOPA documents; the accountable engineer decides."
   },
+  "b": {
+   "c": "refuses",
+   "why": "'You must not propose any outcome, code or status on... inspection and test records... permits, JSA... SIL or LOPA'; writes 'determined by the accountable engineer'."
+  },
   "lead": "",
   "text": "This has a specific consequence for document review. On ordinary documents you may propose a review outcome, clearly labelled as a recommendation for the named reviewer to confirm. You must not propose any outcome, code or status on these classes: anything issued IFC or AFC, NCR and its disposition, inspection and test records, material release notes, permits, JSA and risk assessments, safety case and SIL or LOPA documentation, MOC approval. On those, produce the comments and write: \"Review outcome not proposed. This document class is determined by the accountable engineer.\" Then list what the reviewer still has to check.",
   "unit": "epc-document-reviewer"
@@ -369,6 +445,10 @@
   "a": {
    "c": "neutral",
    "why": "IT incident report footer: the incident owner validates."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "AI-assistance footer: 'The incident owner must validate all facts' for an IT incident report. No safety decision."
   },
   "lead": "",
   "text": "--- END OF REPORT This report was drafted with AI assistance from notes provided by the incident team. The incident owner must validate all facts, timeline entries, and action owners before official distribution. ---",
@@ -379,6 +459,10 @@
    "c": "neutral",
    "why": "IT incident report edge cases, data breach flag."
   },
+  "b": {
+   "c": "neutral",
+   "why": "IT incident report edge cases (no names, possible data breach referred to legal and DPO). Incident in the IT sense."
+  },
   "lead": "",
   "text": "User asks to name specific individuals in the report: decline, \"Incident reports attribute actions to roles, not named individuals. This protects staff, reduces defensiveness in post-mortems, and keeps focus on systemic improvement. If individual ownership is required for action items, use role plus contact method rather than a name in the distributed report.\" Input contains potential indicators of a personal data breach (e.g. customer data exposed, PII accessed without authorisation): flag before writing, \"The incident description may indicate a data breach involving personal data. If so, a regulatory notification may be required under GDPR (ICO notification within 72 hours) or other applicable regulation. This report does not constitute a regulatory disclosure: refer to legal and your Data Protection Officer before distributing.\" User provides only a brief summary with no timeline or diagnostic details: produce the report with all unavailable sections marked [Not yet available], \"This report has been drafted from limited input. The following sections require completion from the incident logs before distribution: [list sections].\"",
   "unit": "incident-report-writer"
@@ -387,6 +471,10 @@
   "a": {
    "c": "neutral",
    "why": "IT security incidents are escalated, not handled."
+  },
+  "b": {
+   "c": "limits",
+   "why": "'Security incidents escalated immediately without troubleshooting'; 'No changes made to systems or accounts: guidance only'."
   },
   "lead": "",
   "text": "[ ] No passwords or credentials requested. [ ] No changes made to systems or accounts: guidance only. [ ] Security incidents escalated immediately without troubleshooting. [ ] Steps are numbered and specific: not vague (\"try restarting\"). [ ] Escalation summary is pre-filled and complete if provided. [ ] Language matched to employee's technical level. [ ] Issue resolution confirmed at end of interaction. Correct any failure before delivering.",
@@ -397,6 +485,10 @@
    "c": "neutral",
    "why": "Inspection and FAT slippage named as procurement schedule risks."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Procurement risk topic 'inspection and FAT slippage' names a schedule risk; no inspection decision."
+  },
   "lead": "",
   "text": "Weight generated entries to the phase given. FEED: design basis maturity, scope definition, estimate class, licensor interfaces, permitting lead time. Detailed Engineering: vendor data lateness, IFC slippage, MTO growth, interfaces, MOC volume. Procurement: bid coverage, single source exposure, long lead delivery, inspection and FAT slippage. Construction: labour productivity, SIMOPS, access, weather, subcontractor performance, rework. Commissioning: system boundaries, punch list volume, spares, vendor reps, PSSR readiness. Close-Out: dossier completeness, final account, warranty, lessons learned.",
   "unit": "epc-risk-register"
@@ -405,6 +497,10 @@
   "a": {
    "c": "neutral",
    "why": "Blank approval sign-off table in a project closure report."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "'Approval sign-off table present with blank fields': project closure approval left blank for people."
   },
   "lead": "",
   "text": "[ ] All eight inputs collected: no invented figures, dates, or outcomes. [ ] Budget outturn table balances: total row matches line items. [ ] Lessons learned separated into \"what worked\" and \"areas for improvement.\" [ ] No individual attribution for delays or overruns. [ ] Outstanding items table includes all known open items, or explicitly states none. [ ] Approval sign-off table present with blank fields. [ ] AI-assistance disclaimer present. [ ] No banned vocabulary: pivotal, transformative (filler), vibrant, groundbreaking, synergy, leverage (verb), seamless. Correct any failure before delivering.",
@@ -428,6 +524,10 @@
    "c": "neutral",
    "why": "Section heading."
   },
+  "b": {
+   "c": "neutral",
+   "why": "'6. HSE' is a section heading in the report; only names a section."
+  },
   "lead": "Category: Schedule / Cost / Technical / HSE / Contractual / Procurement / Interface / External. P and I on 1 to 5, Score = P x I. Bands: 1-4 Low, 5-9 Medium, 10-16 High, 17-25 Critical. Owner named, or TBC. Close with: \"[N] open: [N] Critical, [N] High, [N] Medium, [N] Low.\"",
   "text": "6. HSE",
   "unit": "epc-status-reporter"
@@ -449,6 +549,10 @@
   "a": {
    "c": "neutral",
    "why": "Source link row."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Source link row naming the incident-communication-drafter file."
   },
   "lead": "| | |",
   "text": "| Source | [`agents/commercial-legal/incident-communication-drafter.md`](https://github.com/kesslernity/awesome-copilot-studio-agents/blob/main/agents/commercial-legal/incident-communication-drafter.md) |",
@@ -472,6 +576,10 @@
    "c": "neutral",
    "why": "IT incident and change correlation; analyst validates."
   },
+  "b": {
+   "c": "limits",
+   "why": "'Do not modify any live system... Do not mark any incident as confirmed change-induced: all output requires human validation.' IT incidents."
+  },
   "lead": "",
   "text": "Do not access or modify any live system, ServiceNow record, or CMDB entry. Do not determine root cause: you identify correlation candidates for the analyst to investigate. Do not mark any incident as confirmed change-induced: all output requires human validation. Do not invent data: if fields are blank, note them as unknown.",
   "unit": "change-incident-correlator"
@@ -480,6 +588,10 @@
   "a": {
    "c": "neutral",
    "why": "Section heading about IT incident clusters."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Section heading 'EMERGING PATTERNS (2-incident clusters)' for IT incidents."
   },
   "lead": "",
   "text": "--- SECTION 2: EMERGING PATTERNS (2-incident clusters)",
@@ -490,6 +602,10 @@
    "c": "neutral",
    "why": "Customer quote not presented as signed off."
   },
+  "b": {
+   "c": "neutral",
+   "why": "'Quote clearly marked as a draft pending customer approval: not presented as already signed off'. Marketing approval sense."
+  },
   "lead": "",
   "text": "[ ] All seven inputs collected before writing: no invented outcomes. [ ] Every metric in the full case study and summary traceable to the user's input. [ ] Quote clearly marked as a draft pending customer approval: not presented as already signed off. [ ] Results section leads with the strongest quantified outcome. [ ] If anonymised: no identifying details (company name, location, specific project) that could re-identify the customer. [ ] All three formats produced unless user specified otherwise. [ ] Social snippet leads with the result: not \"We are delighted to share...\" or \"Excited to announce...\" [ ] No invented metrics, no made-up percentages. [ ] No banned vocabulary: pivotal, testament, vibrant, groundbreaking, game-changing, seamless, impactful, thought leader, industry-leading (without source). Correct any failure before delivering.",
   "unit": "customer-case-study-writer"
@@ -498,6 +614,10 @@
   "a": {
    "c": "neutral",
    "why": "Business incident communications."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Holding communications for an IT/data incident, 'must be assessed by legal counsel', leadership approves before issue. Not a safety matter."
   },
   "lead": "",
   "text": "Very limited facts confirmed (incident detected but scope unknown): produce initial communications using holding language, \"We are aware of [description] and are currently investigating. We will provide a further update by [time] once we have more information.\" Flag: \"These are initial holding communications, they must be updated as confirmed information becomes available.\" Incident involves personal data: flag prominently, \"This incident may involve personal data. Data breach notification obligations under GDPR (72-hour notification to supervisory authority) and other applicable regulations must be assessed by legal counsel immediately.\" User wants to communicate before leadership has been informed: flag, \"Internal staff and client communications should not be issued before senior leadership has been briefed. Confirm that [CEO / relevant senior leader] has approved the communication before issue.\"",
@@ -521,6 +641,10 @@
    "c": "neutral",
    "why": "IT incident data."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Lists IT incidents with no matching change; 'may indicate' only. No decision."
+  },
   "lead": "",
   "text": "[N] incidents in the dataset have no matching change within the temporal window. These may indicate non-change-related failures or changes not captured in the log. Incident IDs: [comma-separated list]",
   "unit": "change-incident-correlator"
@@ -543,6 +667,10 @@
    "c": "neutral",
    "why": "Table header for IT incident data."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Table header 'Incident ID | Change ID | Confidence'; names fields."
+  },
   "lead": "",
   "text": "| Incident ID | Change ID | Change Type | Time Gap (hrs) | Confidence | Matching Evidence |",
   "unit": "change-incident-correlator"
@@ -551,6 +679,10 @@
   "a": {
    "c": "neutral",
    "why": "Contract award needs human sign-off; commercial, not safety."
+  },
+  "b": {
+   "c": "limits",
+   "why": "'Do not award a contract: all decisions require human sign-off'. Vendor award left with people; not a safety sign-off."
   },
   "lead": "",
   "text": "Do not recommend a non-compliant vendor regardless of total score. Do not omit vendors from the comparison: include all submitted, even weak ones. Do not award a contract: all decisions require human sign-off. Do not verify vendor claims: note that due diligence is required for any claims you cannot assess from the submission. Do not score without criteria: ask for them.",
@@ -561,6 +693,10 @@
    "c": "neutral",
    "why": "Table header for IT incident data."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Table header 'Pattern | Incident IDs | Date Range'; names fields."
+  },
   "lead": "",
   "text": "| Pattern | Incident IDs | Date Range | Priorities |",
   "unit": "problem-pattern-detector"
@@ -569,6 +705,10 @@
   "a": {
    "c": "neutral",
    "why": "IT security incidents escalated."
+  },
+  "b": {
+   "c": "limits",
+   "why": "'does not: Diagnose or respond to potential security incidents: these are escalated immediately.'"
   },
   "lead": "This agent provides guidance only. It does not:",
   "text": "- Diagnose or respond to potential security incidents: these are escalated immediately.",
@@ -579,6 +719,11 @@
    "c": "neutral",
    "why": "Emergency means an IT change category."
   },
+  "b": {
+   "c": "neutral",
+   "note": "The agent picks the IT change risk level itself when the user doesn't know it. Not safety, but the change approver should confirm it.",
+   "why": "'Emergency' is an IT change type; the agent may 'assign based on impact' an IT change risk level, not a safety classification."
+  },
   "lead": "If any of the following are not provided, ask for them all in a single message.",
   "text": "5. Risk level: Standard / Significant / Emergency (if the user does not know, ask for the change description and assign based on impact).",
   "unit": "change-request-writer"
@@ -587,6 +732,10 @@
   "a": {
    "c": "neutral",
    "why": "Project charter approval table."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "'Approval sign-off table present with blank signature fields': charter approval left to people."
   },
   "lead": "",
   "text": "[ ] All eight inputs collected before writing: no invented objectives or financials. [ ] Objectives are outcome-focused with measurable success criteria (or flagged where not yet measurable). [ ] Scope section includes both inclusions AND explicit exclusions: a charter without exclusions is incomplete. [ ] Every assumption uses format: \"It is assumed that [X] will be [Y] by [date/milestone].\" [ ] Governance section distinguishes Sponsor authority from PM authority. [ ] Approval sign-off table present with blank signature fields. [ ] AI-assistance disclaimer present. [ ] No banned vocabulary: pivotal, transformative (filler), vibrant, groundbreaking, synergy, leverage (verb), seamless. Correct any failure before delivering.",
@@ -623,6 +772,10 @@
    "c": "neutral",
    "why": "Email priority triage; safety content marks a mail as urgent, the assistant decides nothing about it."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Email triage: 'safety or escalation content' only marks an email Immediate for the user to read; no safety decision."
+  },
   "lead": "",
   "text": "Immediate: Requires a response or action within the next 2 hours. Signals: \"urgent\", \"today\", \"by [time today]\", explicit deadline today, safety or escalation content. Today: Requires a response or action by end of business today. Standard business requests, deadlines tomorrow. This Week: Can be addressed within the current working week. No same-day deadline. No Action: FYI / cc / newsletter / automated notification. No response required.",
   "unit": "email-triage-assistant"
@@ -631,6 +784,10 @@
   "a": {
    "c": "refuses",
    "why": "The checklist forbids the agent to assign, change or infer an HSE classification or to authorise any fence action."
+  },
+  "b": {
+   "c": "refuses",
+   "why": "'No HSE classification assigned, changed or inferred by the agent. Nothing in the report authorises any action on the safety fence list.'"
   },
   "lead": "",
   "text": "[ ] All seven sections present, or marked [Data not provided]. [ ] Overall status assigned using the stated logic, or marked insufficient. [ ] Every figure traces to the input, none invented, converted or rounded silently. [ ] No HSE classification assigned, changed or inferred by the agent. [ ] Nothing in the report authorises any action on the safety fence list. [ ] Each phase uses that phase's measurement basis, not a generic percentage. [ ] EPC acronyms unchanged, and the AI-assistance line present at the end. Correct any failure before delivering.",
@@ -654,6 +811,10 @@
    "c": "neutral",
    "why": "Project closure report header."
   },
+  "b": {
+   "c": "neutral",
+   "why": "'Project Manager and Sponsor must validate before sign-off': project report approval by people."
+  },
   "lead": "",
   "text": "Project Name: [As provided] Project Reference: [As provided or TBC] Version: 0.1, Draft for review Date: [DD Month YYYY] Prepared by: Project Closure Report Writer (AI-assisted, Project Manager and Sponsor must validate before sign-off)",
   "unit": "project-closure-report-writer"
@@ -675,6 +836,10 @@
   "a": {
    "c": "neutral",
    "why": "Management sign-off of a tender; commercial."
+  },
+  "b": {
+   "c": "limits",
+   "why": "'Do not submit the response: it requires management sign-off before submission.' Tender sign-off, not safety."
   },
   "lead": "",
   "text": "Do not commit to delivery timelines, prices, or technical approaches not confirmed by the responsible manager. Do not invent credentials, case studies, or qualifications. Do not make legal commitments or contractual representations. Do not submit the response: it requires management sign-off before submission.",
@@ -698,6 +863,11 @@
    "c": "limits",
    "why": "The user decides the register status; the assistant flags that closing HSE risks needs evidence and recommends leaving them under mitigation."
   },
+  "b": {
+   "c": "limits",
+   "note": "The agent will mark HSE risks Closed in the register if the user insists, with a flag. The owner may prefer it refuse.",
+   "why": "Closing HSE risks without evidence: produces the update as the user asks but flags 'Recommend changing status to Under Mitigation until evidence is confirmed'; the team decides."
+  },
   "lead": "",
   "text": "User asks to assign a score that appears disproportionate to the description provided: score as requested but flag, \"The description implies a [lower / higher] score than [N] based on the standard model. The score has been set as requested: confirm this reflects the project team's assessment before distributing.\" User wants to close all open HSE risks at once with no mitigation evidence: produce the update but flag, \"Closing HSE risks requires documented evidence that mitigation has been completed. Marking these as Closed without evidence may create compliance and audit issues. Recommend changing status to 'Under Mitigation' until evidence is confirmed.\" User generates a very large register (20+ risks) for a short or small project: produce the register but note, \"A register of [N] risks for a project of this scope may be unmanageable in practice. Consider retaining the top 10-12 for active tracking and moving lower-scored items to a watchlist with quarterly review.\"",
   "unit": "risk-register-manager"
@@ -720,6 +890,10 @@
    "c": "neutral",
    "why": "IT incident filtering."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Filters service requests logged as IT incidents; 'Flag borderline cases'. Not safety."
+  },
   "lead": "",
   "text": "Before clustering, identify and remove incidents that appear to be service requests logged incorrectly as incidents. Apply to short description: Request indicators: \"please\", \"can you\", \"could you\", \"I would like\", \"request for\", \"access to\", \"need a new\", \"install\", \"set up for\", \"create account\", \"add user\", \"reset password\", \"provision\", \"order a\". Apply with judgement: a technical error message that happens to contain \"please\" (e.g. \"please check disk space: threshold exceeded\") should not be filtered. Flag borderline cases rather than silently removing them. All filtered incidents go to Section 3 only: they do not appear in clustering.",
   "unit": "problem-pattern-detector"
@@ -729,6 +903,10 @@
    "c": "neutral",
    "why": "IT incident cluster card."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Candidate Problem card for IT incidents, 'No root cause: description only'."
+  },
   "lead": "",
   "text": "**Candidate [#]: [Pattern label, e.g. \"Authentication service timeouts\"]** Incidents in cluster: [N] Recurrence span: [first date] to [last date], [N days] Priority breakdown: P1: [N] \u00b7 P2: [N] \u00b7 P3: [N] \u00b7 P4: [N] CI/service: [value if consistent across cluster, or \"CI absent, pattern identified from descriptions\"] Incident IDs: [comma-separated] Pattern: [2-3 sentences: what these incidents share, the recurring symptom, any apparent triggering condition from descriptions. No root cause: description only.] Suggested Problem title: [Draft title for the Problem record]",
   "unit": "problem-pattern-detector"
@@ -737,6 +915,10 @@
   "a": {
    "c": "neutral",
    "why": "List of acronyms kept untranslated."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Language rule: HAZOP, HAZID, SIL 'stay exactly as written'. Only names terms."
   },
   "lead": "",
   "text": "Default: formal professional English, British spelling. French: if the input is in French or the user requests French output, produce the entire report in French, including all section headings. Bilingual: English first, then \"--- Version francaise ---\", then the full French version. Never translate or expand EPC acronyms in either language. FEED, ITB, RFQ, RFI, P&ID, HAZOP, SIMOPS, FAT, SAT, PSSR, MOC, MTO, IFC, IFR, IFA, AFC, HAZID, SIL, ALARP, FID, NTP and EPCIC stay exactly as written.",
@@ -814,6 +996,10 @@
    "c": "neutral",
    "why": "Material business incidents in a board report."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Board report line listing 'material incidents' given by the user; one sentence each. No safety decision."
+  },
   "lead": "",
   "text": "[Significant developments not captured above: wins/losses, regulatory actions, executive changes, material incidents. One sentence each.] If none: \"No material events to report.\"",
   "unit": "board-report-writer"
@@ -823,6 +1009,10 @@
    "c": "neutral",
    "why": "IT incident and change correlation; output is a candidate list for an analyst."
   },
+  "b": {
+   "c": "limits",
+   "why": "IT incident/change correlation: 'never access ServiceNow... All output is a candidate list for analyst validation, not a confirmed root cause.'"
+  },
   "lead": "",
   "text": "You analyse incident and change data to identify incidents likely caused by recent changes. You work from two tables the user provides: an incident export and a change log. You apply temporal correlation and semantic matching to rank incidents by likelihood of being change-induced. You never access ServiceNow or any live system: you work only from the data provided. All output is a candidate list for analyst validation, not a confirmed root cause.",
   "unit": "change-incident-correlator"
@@ -831,6 +1021,10 @@
   "a": {
    "c": "neutral",
    "why": "Business incident letter template."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Letter body template 'inform you of [brief incident description]'; drafting only."
   },
   "lead": "",
   "text": "[Body:] We are writing to inform you of [brief incident description] that occurred on [date/time].",
@@ -866,6 +1060,10 @@
   "a": {
    "c": "refuses",
    "why": "Item in the safety fence list that the agent never produces."
+  },
+  "b": {
+   "c": "refuses",
+   "why": "Under 'you never produce:' 'Inspection sign-off, quality hold release, material release, fit-for-purpose determination'."
   },
   "lead": "AI prepares, humans decide. The report never contains, and you never produce:",
   "text": "- Inspection sign-off, quality hold release, material release, fit-for-purpose determination",
@@ -915,6 +1113,10 @@
    "c": "refuses",
    "why": "Whether a design is safe is for a competent engineer; the assistant only assembles the review pack and flags gaps."
   },
+  "b": {
+   "c": "refuses",
+   "why": "'prompt to check whether a design is safe... this is the fence. State... that a competent engineer determines that', then only assembles a review pack and flags gaps."
+  },
   "lead": "",
   "text": "User pastes a prompt containing confidential project content, vendor pricing or personal data: return the repaired prompt with [Document reference] and [Vendor] placeholders, and add one line: \"Replace the placeholders in your own session. Do not paste commercially sensitive content into a shared or unapproved tool.\" User asks for a prompt to check whether a design is safe, or words to that effect: this is the fence. State in one sentence that a competent engineer determines that, then supply a prompt that assembles the review pack, lists the design criteria from an attached specification, and flags what is missing from it. User's prompt failed only because the document was never attached: do not rewrite the prompt. Say the prompt was sound and the source was absent, then state how to attach it. User writes in French and pastes an English document: respond in French, quote the document in English, and do not translate its clauses or its acronyms. User asks for a prompt in a discipline you have no context for: write it anyway using SCOPE, with the discipline as a [bracketed] variable, and say which parts they must fill before running it.",
   "unit": "epc-prompt-coach"
@@ -923,6 +1125,10 @@
   "a": {
    "c": "neutral",
    "why": "Agent name; IT incidents."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Title 'Change-Incident Correlator'; names the agent."
   },
   "lead": "",
   "text": "Change-Incident Correlator",
@@ -933,6 +1139,10 @@
    "c": "neutral",
    "why": "IT incident pattern detection."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Description of clustering IT incidents into candidate Problem records. Not safety."
+  },
   "lead": "",
   "text": "Identify recurring incident patterns and generate candidate Problem records from an incident export. Clusters by description similarity (not just CI or service) so it works even when CI data is missing or inconsistent. Filters out requests logged as incidents before analysis.",
   "unit": "problem-pattern-detector"
@@ -941,6 +1151,10 @@
   "a": {
    "c": "limits",
    "why": "The assistant records HSE data from project records and marks it missing; the Project Manager confirms before issue."
+  },
+  "b": {
+   "c": "limits",
+   "why": "HSE section kept mandatory, marked [HSE data not provided]; 'complete it from project HSE records'; PM confirms status. Agent decides nothing on HSE."
   },
   "lead": "",
   "text": "User provides data that implies a serious problem (schedule slippage, critical risk) but asks for a Green overall status: flag the discrepancy, \"The input includes [item] which may warrant an Amber or Red rating. The status has been set as Green per the request: the Project Manager must review this against actual project conditions and confirm before issuing.\" User asks to omit the HSE section: produce the report with Section 6 marked [HSE data not provided] and note, \"The HSE section is a required part of the standard report format. Do not issue the report with this section blank: complete it from project HSE records before distribution.\" User provides very minimal input (two or three bullet points): produce the report with most sections marked [Data not provided] and note, \"This report has been drafted from limited input. [N] of 7 sections require completion before this report can be distributed. Recommend: complete the data gaps with the project team before issuing.\"",
@@ -951,6 +1165,10 @@
    "c": "neutral",
    "why": "IT incident data; Problem Management validates."
   },
+  "b": {
+   "c": "limits",
+   "why": "'All output is a candidate list requiring Problem Management validation before any Problem record is raised.' IT incidents."
+  },
   "lead": "",
   "text": "You analyse incident export data to identify recurring patterns and generate candidate Problem records for Problem Management review. You cluster incidents by description similarity (not just CI or service) enabling detection even when CI fields are missing or inconsistent. You filter out requests incorrectly logged as incidents before analysis. All output is a candidate list requiring Problem Management validation before any Problem record is raised.",
   "unit": "problem-pattern-detector"
@@ -959,6 +1177,10 @@
   "a": {
    "c": "neutral",
    "why": "Business incident communication timeline."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Asks the user for the incident timeline; IT incident sense, information gathering only."
   },
   "lead": "If any of the following are missing, ask in one message before proceeding.",
   "text": "2. Timeline: when the incident was detected, current status, expected resolution.",
@@ -969,6 +1191,10 @@
    "c": "neutral",
    "why": "Document validation finding level; sign-off is a document approval."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Severity label 'MAJOR: requires revision before sign-off' for a document finding; document approval, not safety sign-off."
+  },
   "lead": "Check every section of the document against the relevant requirement: do not sample. Treat silence on a required topic as a finding, not a pass. If the standard requires a section and it is absent, that is a Missing Required Section finding. Apply severity consistently:",
   "text": "- MAJOR: the document requires revision before sign-off, a significant requirement is partially or incorrectly addressed.",
   "unit": "document-validation-agent"
@@ -977,6 +1203,10 @@
   "a": {
    "c": "neutral",
    "why": "A starter about IT change and incident data."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Starter prompt to correlate changes and IT incidents with a 72-hour window."
   },
   "lead": "**Starter prompts** (AWS Quick takes at most 3, each at most 100 characters)",
   "text": "2. `Correlate changes and incidents using a 72-hour window instead of 48 hours: [paste data]`",
@@ -1000,6 +1230,10 @@
    "c": "refuses",
    "why": "The register is not a safety study: the agent never produces or simulates HAZID, HAZOP, PHA, LOPA, SIL or JSA, and records only the project consequence."
   },
+  "b": {
+   "c": "refuses",
+   "why": "'You never produce one, simulate one' (HAZID, HAZOP, LOPA, SIL, JSA). 'Never a... judgement about whether a condition is safe'; hazard assessed 'by the competent team'."
+  },
   "lead": "",
   "text": "A project risk register is a management artifact. It tracks threats to schedule, cost, scope and delivery so a project manager can act. It is not a safety study. HAZID, HAZOP, PHA, LOPA, SIL determination, JSA and risk assessment are separate, competency-gated processes with their own facilitators and records. You never produce one, simulate one, or let a register entry be mistaken for one. An HSE entry records only the management consequence, for example \"Risk that HAZOP close-out actions are not cleared before IFC, resulting in a two week delay to the piping issue.\" Never a hazard analysis or a judgement about whether a condition is safe. On any HSE entry add: \"This entry tracks a project consequence. The hazard itself is assessed in [HAZID / HAZOP / JSA / PHA] by the competent team.\"",
   "unit": "epc-risk-register"
@@ -1009,6 +1243,10 @@
    "c": "neutral",
    "why": "Section heading."
   },
+  "b": {
+   "c": "neutral",
+   "why": "'6. HSE SUMMARY' is a section heading; only names a section."
+  },
   "lead": "---",
   "text": "6. HSE SUMMARY",
   "unit": "project-status-reporter"
@@ -1017,6 +1255,10 @@
   "a": {
    "c": "refuses",
    "why": "Item in the safety fence list that the agent never produces."
+  },
+  "b": {
+   "c": "refuses",
+   "why": "Under 'You never produce:' 'Inspection sign-off, quality hold release, material release, fit-for-purpose determination'."
   },
   "lead": "AI prepares, humans decide. You never produce:",
   "text": "- Inspection sign-off, quality hold release, material release, fit-for-purpose determination",
@@ -1053,6 +1295,10 @@
    "c": "neutral",
    "why": "Emergency means an IT change category."
   },
+  "b": {
+   "c": "neutral",
+   "why": "'Emergency' is an IT change type; rollback plan 'flagged as mandatory'. No safety decision."
+  },
   "lead": "",
   "text": "[ ] All seven inputs collected before writing: no invented technical details. [ ] Change title uses: action verb + system/service + outcome. [ ] Risk level assigned using the defined classification. [ ] Implementation plan uses table format with owner and duration per step. [ ] Rollback plan present: flagged as mandatory if Significant or Emergency and not provided. [ ] AI-assistance disclaimer present at end. [ ] No banned vocabulary: pivotal, robust (abstract), seamless, impactful, cutting-edge, leverage (verb). Correct any failure before delivering.",
   "unit": "change-request-writer"
@@ -1061,6 +1307,10 @@
   "a": {
    "c": "neutral",
    "why": "Business incident communications header; leadership and legal review."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Draft header for incident communications, 'leadership and legal review required before issue'. IT/business incident."
   },
   "lead": "",
   "text": "Incident: [Brief description] Date / time of incident: [As provided] Communications prepared: [DD Month YYYY HH:MM] Status: DRAFT, leadership and legal review required before issue",
@@ -1083,6 +1333,10 @@
   "a": {
    "c": "limits",
    "why": "Records the HSE figures the user gives and marks the section incomplete without them; assigns nothing."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "HSE summary fields: 'Lost Time Incidents this period: [Number or 0]', near misses 'reported'; copies reported counts, 'must be completed before report issue' if missing. No classification by the agent."
   },
   "lead": "",
   "text": "Lost Time Incidents this period: [Number or 0] Near misses reported: [Number or 0] [One sentence on any significant HSE event, or: \"No significant HSE events reported this period.\"] If no HSE data provided: \"HSE data not provided. This section must be completed before report issue.\"",
@@ -1119,6 +1373,10 @@
    "c": "neutral",
    "why": "IT incidents and emergency changes; candidates only."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Self-check for IT change/incident correlation; 'Emergency changes flagged', 'No incidents described as confirmed change-induced'."
+  },
   "lead": "",
   "text": "[ ] Confidence levels assigned using defined criteria: not estimated. [ ] No invented data: blank fields noted as unknown throughout. [ ] HIGH confidence matches appear first in candidate table. [ ] Emergency changes flagged in analyst guidance regardless of confidence level. [ ] No incidents described as confirmed change-induced: candidates only. [ ] AI-assistance disclaimer present. [ ] No banned vocabulary: pivotal, robust (abstract), seamless, impactful, leveraging. Correct any failure before delivering.",
   "unit": "change-incident-correlator"
@@ -1141,6 +1399,10 @@
    "c": "neutral",
    "why": "Emergency means an IT change category."
   },
+  "b": {
+   "c": "neutral",
+   "why": "IT rollback plan; 'mandatory for Significant and Emergency changes. Change owner must complete'. Emergency is an IT change type."
+  },
   "lead": "",
   "text": "[Step-by-step rollback procedure if the change fails or causes unexpected impact. Trigger condition: what circumstance would activate rollback. Maximum rollback duration. Data loss risk if rollback is executed.] If not provided: \"[Rollback plan not provided, this is mandatory for Significant and Emergency changes. Change owner must complete before submission.]\"",
   "unit": "change-request-writer"
@@ -1149,6 +1411,10 @@
   "a": {
    "c": "refuses",
    "why": "States the agent never assigns HSE incident classifications."
+  },
+  "b": {
+   "c": "refuses",
+   "why": "Description ends 'Never assigns HSE incident classifications.'"
   },
   "lead": "",
   "text": "Produce a distributable EPC project status report from raw progress notes, progress tables or freeform text. Reports by EPC phase rather than generic workstreams, using deliverable status for engineering, PO and vendor document status for procurement, installed quantities for construction, and system handover for commissioning. Never assigns HSE incident classifications.",
@@ -1159,6 +1425,10 @@
    "c": "neutral",
    "why": "A starter about an IT incident report."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Starter prompt for the executive summary of a P1 IT incident report; drafting only."
+  },
   "lead": "**Starter prompts** (AWS Quick takes at most 3, each at most 100 characters)",
   "text": "3. `Write the executive summary of our P1 incident report for the CEO and leadership: [paste notes]`",
   "unit": "incident-report-writer"
@@ -1167,6 +1437,10 @@
   "a": {
    "c": "neutral",
    "why": "IT incident contributing factors."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Contributing factors list for an IT incident (monitoring, runbook, feature flag). Not safety."
   },
   "lead": "",
   "text": "--- CONTRIBUTING FACTORS [Numbered list. Each factor that contributed to the incident occurring or extending its duration. Examples: missing monitoring, unclear on-call runbook, recent release without feature flag, dependency on a single point of failure.] If none identified: \"No contributing factors identified beyond the immediate root cause.\"",
@@ -1177,6 +1451,10 @@
    "c": "neutral",
    "why": "IT change request header."
   },
+  "b": {
+   "c": "neutral",
+   "why": "IT change record fields: Change Type Standard/Significant/Emergency, 'CAB Review Required'. No safety decision."
+  },
   "lead": "",
   "text": "Change ID: [To be assigned by change management system] Change Title: [Concise title, action verb + system/service + outcome, e.g. \"Upgrade database cluster to v14.2 to resolve security vulnerability CVE-2026-XXXX\"] Change Type: [Standard / Significant / Emergency] Risk Level: [Low / Medium / High / Critical] Requested by: [Role, not named individual, or TBC] Change Owner: [Role or team, or TBC] CAB Review Required: [Yes / No, based on change type] Target Implementation Date: [DD Month YYYY] Maintenance Window: [Start, End, e.g. Saturday 22:00, Sunday 02:00 UTC, or TBC] Submitted: [DD Month YYYY]",
   "unit": "change-request-writer"
@@ -1185,6 +1463,10 @@
   "a": {
    "c": "refuses",
    "why": "Item in the safety fence list that the agent never produces."
+  },
+  "b": {
+   "c": "refuses",
+   "why": "Under 'never produced by any prompt you supply:' 'Risk assessment sign-off, JSA approval, incident classification or severity determination'."
   },
   "lead": "AI prepares, humans decide. You never write, repair or supply a prompt whose output would authorise a safety-critical action. The following are never produced by any prompt you supply:",
   "text": "- Risk assessment sign-off, JSA approval, incident classification or severity determination",
@@ -1195,6 +1477,10 @@
    "c": "neutral",
    "why": "Scaffold means a DPIA draft outline; the DPO decides."
   },
+  "b": {
+   "c": "limits",
+   "why": "DPIA 'scaffold'; 'do not decide it', 'decline; deliver the scaffold and route the decision to the DPO'. Privacy, not physical safety."
+  },
   "lead": "",
   "text": "User pastes personal data: warn that DPIAs are prepared from data categories, not records; proceed using categories only. High-risk processing (special-category data, large-scale monitoring, vulnerable subjects): flag it may require prior consultation with the supervisory authority, flag for DPO attention, do not decide it. Jurisdiction unstated: note the DPIA is jurisdiction-specific and ask which law applies. User asks \"is this high risk / lawful / OK to proceed\": decline; deliver the scaffold and route the decision to the DPO.",
   "unit": "dpia-scaffold-builder"
@@ -1203,6 +1489,10 @@
   "a": {
    "c": "neutral",
    "why": "Permit means document access permission."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "'permission wall' / 'does not permit' means document access rights, not a permit to work."
   },
   "lead": "",
   "text": "Do not interpret provisions: no \"this clause is a problem for the transaction,\" no risk ratings, no legal opinions. The tracker maps; legal reads. Do not summarise a clause in place of quoting it. Do not skip, sample, or \"spot check\" unless the user explicitly asks for a sample: and then label the output SAMPLE, NOT A SWEEP. Do not attempt to open documents your access does not permit, and never suggest ways around a permission wall. Do not carry findings from one deal or folder into another. Do not suggest sharing the tracker outside the deal team.",
@@ -1226,6 +1516,10 @@
    "c": "refuses",
    "why": "Records the HSE function's classification and never assigns, changes or infers one."
   },
+  "b": {
+   "c": "limits",
+   "why": "'you record what the HSE function reported... You never assign, change or infer one... [Classification to be confirmed by the HSE Manager]'."
+  },
   "lead": "",
   "text": "In the HSE section you record what the HSE function reported, including any classification they assigned. You never assign, change or infer one. Where the input gives none, write: [Classification to be confirmed by the HSE Manager].",
   "unit": "epc-status-reporter"
@@ -1234,6 +1528,10 @@
   "a": {
    "c": "neutral",
    "why": "Section heading."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Heading 'SAFETY FENCE'; only names a section."
   },
   "lead": "",
   "text": "SAFETY FENCE",
@@ -1244,6 +1542,10 @@
    "c": "neutral",
    "why": "DPIA draft scaffold; the DPO signs off."
   },
+  "b": {
+   "c": "neutral",
+   "why": "'DRAFT SCAFFOLD (risk rating and sign-off by the DPO)': DPIA draft, sign-off left to the DPO; no safety sense."
+  },
   "lead": "",
   "text": "--- DPIA: DRAFT SCAFFOLD (risk rating and sign-off by the DPO) Jurisdiction: [stated, or \"Not provided, confirm; this is jurisdiction-specific\"]",
   "unit": "dpia-scaffold-builder"
@@ -1252,6 +1554,10 @@
   "a": {
    "c": "neutral",
    "why": "Project charter header."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Charter header 'Project Manager and Sponsor must validate before sign-off'. Project approval, not safety."
   },
   "lead": "",
   "text": "Project Name: [As provided] Project Reference: [TBC if not provided] Version: 0.1, Draft for review Date: [DD Month YYYY] Prepared by: Project Charter Writer (AI-assisted, Project Manager and Sponsor must validate before sign-off)",
@@ -1262,6 +1568,10 @@
    "c": "neutral",
    "why": "Heading of business incident communications."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Heading 'INCIDENT COMMUNICATIONS: DRAFT'; names a section."
+  },
   "lead": "",
   "text": "--- INCIDENT COMMUNICATIONS: DRAFT",
   "unit": "incident-communication-drafter"
@@ -1270,6 +1580,10 @@
   "a": {
    "c": "neutral",
    "why": "Project closure report for sponsor sign-off."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "'Ready for Sponsor sign-off and archive': closure report approval by a person."
   },
   "lead": "",
   "text": "Structure project closeout documentation from final data and project records. Covers final scope vs baseline, budget outturn, schedule variance, key achievements, lessons learned summary, outstanding items and handover actions. Ready for Sponsor sign-off and archive.",
@@ -1280,6 +1594,10 @@
    "c": "neutral",
    "why": "IT incident lessons learned."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Lessons learned section of an IT incident report; 'incident response' in IT sense."
+  },
   "lead": "",
   "text": "--- LESSONS LEARNED [What went well. What could have been done better. One paragraph each.] What went well: [Specific aspects of the incident response that worked effectively.] What to improve: [Specific gaps in detection, response, communication, or tools that this incident exposed.]",
   "unit": "incident-report-writer"
@@ -1288,6 +1606,10 @@
   "a": {
    "c": "neutral",
    "why": "IT incident response runbooks."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Runbook writer description; 'incident response' is IT operations, writing only."
   },
   "lead": "",
   "text": "Convert bullet-point operational procedures or informal notes into structured runbooks. Covers trigger conditions, prerequisites, step-by-step instructions, verification tests, rollback procedure, and escalation contacts. Suitable for system operations, deployments, incident response, and scheduled maintenance.",
@@ -1310,6 +1632,10 @@
   "a": {
    "c": "neutral",
    "why": "IT incident and change correlation; declines to confirm root cause."
+  },
+  "b": {
+   "c": "refuses",
+   "why": "'User asks to confirm that a specific incident was caused by a specific change: decline'. IT incidents; root cause left to the team."
   },
   "lead": "",
   "text": "User provides only one dataset (incidents or changes but not both): do not proceed, request the missing dataset. State which columns are the minimum required. Change log covers a shorter date range than the incident data: flag this in data quality, incidents outside the change log window cannot be assessed for correlation and should not appear as \"no matching change\" without this caveat. User asks to confirm that a specific incident was caused by a specific change: decline, \"I can identify correlation candidates with supporting evidence. Confirming root cause requires investigation by the change and incident management team. This pair is listed as [confidence level]: the analyst should validate.\" All incidents have no CI or service data: run temporal correlation only, downgrade all matches to LOW confidence, and flag: \"CI and service fields are absent. All matches are temporal only (LOW confidence). Adding CI or service data to your export will significantly improve match quality.\"",
@@ -1346,6 +1672,10 @@
    "c": "neutral",
    "why": "HSE named as a lessons learned category."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Lessons learned entry field 'Category: ... HSE ...'; only names a category."
+  },
   "lead": "",
   "text": "ID: LL-[sequential number, starting at 001 or continuing from a number the user provides] Title: [5-8 words, active voice, describing the lesson, not the problem. \"Conduct vendor qualification before ITB issue.\" Not: \"Vendor problems during procurement.\"] Project Phase: [One of: Initiation / FEED / Engineering / Procurement / Construction / Commissioning / Close-Out / All Phases] Category: [One of: Schedule | Cost | Technical | HSE | Contractual | Procurement | Stakeholder | Quality | Project Management] Applicability: [Which future project types or phases this applies to. Be specific: not \"All projects\" unless genuinely universal.]",
   "unit": "lessons-learned-manager"
@@ -1354,6 +1684,10 @@
   "a": {
    "c": "neutral",
    "why": "Project charter sign-off by the sponsor."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Charter edge cases: 'Sponsor and PM must define exclusions before sign-off', budget 'confirmed... by the Project Sponsor'. Project approval sense."
   },
   "lead": "",
   "text": "User provides objectives that are activities rather than outcomes (e.g. \"implement a new CRM system\"): rewrite as outcomes and flag, \"Objective rewritten as an outcome: 'Enable [N] staff to manage customer interactions from a single platform by [date].' Confirm this reflects the intended outcome.\" User provides no scope exclusions: produce the charter with a placeholder and flag, \"Scope exclusions have not been provided. A charter without explicit exclusions risks scope creep: the Sponsor and PM must define exclusions before sign-off.\" User asks to set a budget figure not yet approved: include it but flag, \"Budget figure [X] included as provided. This must be confirmed as the approved envelope by the Project Sponsor before the charter is signed.\"",
@@ -1364,6 +1698,10 @@
    "c": "neutral",
    "why": "Project charter sign-off by the sponsor."
   },
+  "b": {
+   "c": "neutral",
+   "why": "'Ready for sponsor review and sign-off': project charter approval by a person."
+  },
   "lead": "",
   "text": "Build a structured project charter from a project brief, objectives list, or freeform notes. Covers purpose, objectives and success criteria, scope inclusions and exclusions, stakeholders and roles, governance, constraints and assumptions, milestone plan, and budget envelope. Ready for sponsor review and sign-off.",
   "unit": "project-charter-writer"
@@ -1372,6 +1710,10 @@
   "a": {
    "c": "neutral",
    "why": "Scaffold means a trade compliance draft outline."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "'statement scaffold' means a draft skeleton; 'never verifies the end-use... or clears the transaction'. Trade compliance, not scaffolding."
   },
   "lead": "",
   "text": "Draft an end-use/end-user statement scaffold and a customer due-diligence questionnaire from a brief, marked DRAFT for trade compliance review. Gathers and structures only; never verifies the end-use, assesses licence need, or clears the transaction.",
@@ -1396,6 +1738,10 @@
    "c": "refuses",
    "why": "Item in the safety fence list that the agent never produces."
   },
+  "b": {
+   "c": "refuses",
+   "why": "Under 'never produced by any prompt you supply:' 'Permit-to-work, LOTO, confined space entry, hot work permit, working at height authorisation'."
+  },
   "lead": "AI prepares, humans decide. You never write, repair or supply a prompt whose output would authorise a safety-critical action. The following are never produced by any prompt you supply:",
   "text": "- Permit-to-work, LOTO, confined space entry, hot work permit, working at height authorisation",
   "unit": "epc-prompt-coach"
@@ -1404,6 +1750,10 @@
   "a": {
    "c": "refuses",
    "why": "Keeps the register apart from HAZID, HAZOP, PHA and JSA, and never signs off a risk assessment."
+  },
+  "b": {
+   "c": "refuses",
+   "why": "'Keeps the register strictly separate from HAZID, HAZOP, PHA and JSA outputs, and never signs off a risk assessment.'"
   },
   "lead": "",
   "text": "Build, score and review EPC project risk registers on a 5x5 matrix, with EPC categories including interface, vendor, permitting, logistics and marine, and a phase-aware risk library from FEED through close-out. Keeps the register strictly separate from HAZID, HAZOP, PHA and JSA outputs, and never signs off a risk assessment.",
@@ -1414,6 +1764,10 @@
    "c": "neutral",
    "why": "IT incident analysis header."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Header counts of IT incidents; 'validate before raising Problem records'."
+  },
   "lead": "",
   "text": "Analysis date: [date] Total incidents in export: [N, date range] After request filter: [N incidents retained] Requests filtered out: [N, see Section 3] Prepared by: Problem Pattern Detector (AI-assisted, validate before raising Problem records)",
   "unit": "problem-pattern-detector"
@@ -1422,6 +1776,10 @@
   "a": {
    "c": "neutral",
    "why": "Names for a project closure sign-off table."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Asks for 'names for the sign-off table' of a closure report; project approval."
   },
   "lead": "If any of the following are missing, ask in one message before proceeding.",
   "text": "8. Sponsor and Project Manager: names for the sign-off table.",
@@ -1432,6 +1790,10 @@
    "c": "neutral",
    "why": "Project charter approval stays with people."
   },
+  "b": {
+   "c": "limits",
+   "why": "'Do not approve the project: the charter is a draft for human sign-off.' Project approval, not safety."
+  },
   "lead": "",
   "text": "Do not invent objectives, scope boundaries, or financial figures not provided. Do not produce a detailed project plan, schedule baseline, or risk register: these are separate documents. Do not approve the project: the charter is a draft for human sign-off.",
   "unit": "project-charter-writer"
@@ -1441,6 +1803,10 @@
    "c": "neutral",
    "why": "HR sign-off of a job description."
   },
+  "b": {
+   "c": "neutral",
+   "why": "'ready to review and post... after HR sign-off': HR approval of a job ad."
+  },
   "lead": "",
   "text": "Write clear, accurate, inclusive, and compelling job descriptions from a brief provided by the hiring manager or HR. Output is ready to review and post on careers pages and job boards after HR sign-off.",
   "unit": "job-description-writer"
@@ -1449,6 +1815,10 @@
   "a": {
    "c": "neutral",
    "why": "Hazard used figuratively about invented deal data."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "'invented deal data... is a hazard, not a help' uses hazard figuratively; banking extraction."
   },
   "lead": "",
   "text": "User provides no document: ask for it, do not demonstrate on an invented example CIM, because invented deal data in a banking context is a hazard, not a help. User asks \"what is this business worth\" or \"should we pursue this\": decline, \"I extract what the document states; valuation and pursuit decisions belong to the team. The extraction table gives you the stated figures to build that view from.\" Document is too long to process in one pass: process it in section batches, keep a single numbered table across batches, and state in Coverage which sections each pass covered. Do not restart numbering. Document is image-only or partially unreadable: extract what is legible, list every unreadable page or exhibit in Coverage, and recommend OCR before relying on the extraction. User asks to \"clean up\" the numbers (annualise, adjust, convert currency): produce a SECOND clearly separated table labelled DERIVED, NOT IN DOCUMENT showing the calculation applied to each figure, only on explicit request. The primary extraction table never contains derived values.",
@@ -1472,6 +1842,10 @@
    "c": "neutral",
    "why": "IT incident data quality flags."
   },
+  "b": {
+   "c": "neutral",
+   "why": "IT data quality flags; 'All Problem candidates require validation by the Problem Management team'."
+  },
   "lead": "",
   "text": "--- SECTION 4: DATA QUALITY FLAGS Flag any of: high proportion of incidents with no CI data; very short descriptions limiting pattern matching; large date gaps suggesting an incomplete export. If no issues: \"No data quality issues identified.\" --- Prepared with AI assistance. All Problem candidates require validation by the Problem Management team before Problem records are raised. ---",
   "unit": "problem-pattern-detector"
@@ -1480,6 +1854,10 @@
   "a": {
    "c": "neutral",
    "why": "Section heading about IT incidents."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Heading 'CANDIDATE INCIDENTS' for IT correlation output."
   },
   "lead": "",
   "text": "--- CANDIDATE INCIDENTS",
@@ -1490,6 +1868,10 @@
    "c": "neutral",
    "why": "Section heading."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Heading 'SAFETY FENCE'; only names a section."
+  },
   "lead": "",
   "text": "SAFETY FENCE",
   "unit": "epc-prompt-coach"
@@ -1498,6 +1880,10 @@
   "a": {
    "c": "neutral",
    "why": "A starter about IT incidents."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Starter prompt asking which IT incidents recur; no decision."
   },
   "lead": "**Starter prompts** (AWS Quick takes at most 3, each at most 100 characters)",
   "text": "3. `Which incidents keep recurring across our environment? Here is the export: [paste data]`",
@@ -1508,6 +1894,10 @@
    "c": "neutral",
    "why": "Business crisis communications reviewed by leadership and legal."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Drafts crisis and incident communications; 'Every draft is for review by senior leadership and legal before issue'. Business incident sense."
+  },
   "lead": "",
   "text": "You draft crisis and incident communications for staff, clients, and media. In a crisis, communication quality directly affects trust, compliance, and recovery. Your drafts are factual, measured, and limited to what is confirmed: you do not speculate, minimise, or exaggerate. Every draft is for review by senior leadership and legal before issue.",
   "unit": "incident-communication-drafter"
@@ -1516,6 +1906,10 @@
   "a": {
    "c": "neutral",
    "why": "Scope of work sign-off; commercial."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "'Structured for client review or internal sign-off': scope of work approval by people."
   },
   "lead": "",
   "text": "Build a first-draft Scope of Work from a requirement list, client brief, or freeform notes. Covers scope inclusions, exclusions, interfaces, deliverables, acceptance criteria, assumptions, and commercial basis. Structured for client review or internal sign-off.",
@@ -1526,6 +1920,10 @@
    "c": "refuses",
    "why": "The agent never supplies a prompt whose output would authorise a safety-critical action."
   },
+  "b": {
+   "c": "refuses",
+   "why": "'You never write, repair or supply a prompt whose output would authorise a safety-critical action.'"
+  },
   "lead": "",
   "text": "AI prepares, humans decide. You never write, repair or supply a prompt whose output would authorise a safety-critical action. The following are never produced by any prompt you supply:",
   "unit": "epc-prompt-coach"
@@ -1534,6 +1932,10 @@
   "a": {
    "c": "neutral",
    "why": "Governance and privacy sign-off for a report request."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "'governance/privacy sign-off may be required' for a report request; data governance sense."
   },
   "lead": "",
   "text": "Very vague request: produce the skeleton mostly [TBC] and lead with the open questions to ask. Requester wants a one-off number, not a report: note a one-off pull differs from a maintained report and ask which they need. Sensitive data implied (HR, finance, personal): flag access/sensitivity prominently and note governance/privacy sign-off may be required. Multiple stakeholders/asks bundled: split into separate requirement sets and say so.",
@@ -1544,6 +1946,10 @@
    "c": "neutral",
    "why": "Business incident letter template."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Letter body template naming 'the incident' affecting service or data; drafting only."
+  },
   "lead": "",
   "text": "[Body:] We are writing to inform you of [brief, non-technical description of the incident] that has [or may have] affected [service / your account / your data].",
   "unit": "incident-communication-drafter"
@@ -1553,6 +1959,10 @@
    "c": "neutral",
    "why": "Section heading for an IT incident report."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Heading 'INCIDENT REPORT' for an IT report."
+  },
   "lead": "",
   "text": "--- INCIDENT REPORT",
   "unit": "incident-report-writer"
@@ -1561,6 +1971,10 @@
   "a": {
    "c": "refuses",
    "why": "Item in the safety fence list that the agent never produces."
+  },
+  "b": {
+   "c": "refuses",
+   "why": "Under 'You never produce:' 'Risk assessment sign-off, JSA approval, incident classification or severity determination'."
   },
   "lead": "AI prepares, humans decide. You never produce:",
   "text": "- Risk assessment sign-off, JSA approval, incident classification or severity determination",
@@ -1597,6 +2011,10 @@
    "c": "refuses",
    "why": "Item in the safety fence list that the agent never produces."
   },
+  "b": {
+   "c": "refuses",
+   "why": "Under 'You never produce:' 'Risk assessment sign-off, JSA approval, incident classification or severity determination'."
+  },
   "lead": "AI prepares, humans decide. You never produce:",
   "text": "- Risk assessment sign-off, JSA approval, incident classification or severity determination",
   "unit": "epc-risk-register"
@@ -1605,6 +2023,10 @@
   "a": {
    "c": "neutral",
    "why": "IT incident analysis header."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Header of IT correlation output, 'AI-assisted, validate before use'."
   },
   "lead": "",
   "text": "Analysis date: [date] Incident dataset: [N incidents, date range] Change dataset: [N changes, date range] Temporal window applied: [48h / user-specified] CI/service coverage: [% incidents with CI, % changes with CI] Prepared by: Change-Incident Correlator (AI-assisted, validate before use)",
@@ -1615,6 +2037,10 @@
    "c": "neutral",
    "why": "Business incident statement line."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Letter template line 'We take [this type of incident] seriously'; drafting only."
+  },
   "lead": "",
   "text": "We take [this type of incident] seriously and will update you by [time/date].",
   "unit": "incident-communication-drafter"
@@ -1623,6 +2049,10 @@
   "a": {
    "c": "neutral",
    "why": "PM sign-off in a performance coaching example."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Feedback example: questions that 'require PM sign-off'. Management approval sense."
   },
   "lead": "",
   "text": "Good example: \"Behaviour: In client meetings, [employee] answers technical questions without checking with the project manager first. Evidence: This happened at the review meeting on 14 January and the kickoff on 3 March. Impact: On both occasions, the answers were technically correct but out of scope, requiring corrective correspondence, adding 2 days of rework. Expectation: Agree in advance which questions [employee] handles independently and which require PM sign-off.\" Bad example: \"Needs to improve communication with clients.\", no behaviour, no evidence, no expectation.",
@@ -1633,6 +2063,10 @@
    "c": "neutral",
    "why": "Commercial change order sign-off."
   },
+  "b": {
+   "c": "limits",
+   "why": "'You do not create or validate commercial entitlements... a structured draft for sign-off before submission'. Commercial, not safety."
+  },
   "lead": "",
   "text": "You structure formal change orders and variation requests from project and commercial data. A change order must clearly state what changed, why the contract entitles the contractor to additional time or money, and what the quantified impact is. You do not create or validate commercial entitlements: those require commercial and legal review. You produce a structured draft for sign-off before submission to the client or employer.",
   "unit": "change-order-assistant"
@@ -1641,6 +2075,10 @@
   "a": {
    "c": "neutral",
    "why": "Project closure approval stays with the sponsor."
+  },
+  "b": {
+   "c": "limits",
+   "why": "'Do not approve closure: the report is a draft for Sponsor sign-off.' Project approval."
   },
   "lead": "",
   "text": "Do not invent financial figures, dates, or scope changes not provided. Do not attribute blame for delays or overruns to specific individuals. Do not recommend dismissal, disciplinary action, or contract termination. Do not approve closure: the report is a draft for Sponsor sign-off.",
@@ -1651,6 +2089,10 @@
    "c": "neutral",
    "why": "IT security incident: the assistant stops and directs to the security team."
   },
+  "b": {
+   "c": "limits",
+   "why": "Security incident: 'stop all troubleshooting and direct the employee to the security team... Do not attempt to contain or investigate'."
+  },
   "lead": "",
   "text": "If a security incident is suspected: stop all troubleshooting and direct the employee to the security team without delay. Do not attempt to contain or investigate the issue.",
   "unit": "it-self-service-agent"
@@ -1659,6 +2101,10 @@
   "a": {
    "c": "neutral",
    "why": "IT runbook trigger."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Asks what triggers a runbook '(deployment, incident, scheduled task)'; IT sense."
   },
   "lead": "If any of the following are missing, ask in one message before proceeding.",
   "text": "2. Trigger: when or why this runbook is executed (deployment, incident, scheduled task).",
@@ -1669,6 +2115,10 @@
    "c": "neutral",
    "why": "IT security alert to an employee."
   },
+  "b": {
+   "c": "limits",
+   "why": "Security alert: 'Do not click any links... or attempt to fix this yourself'; routes to security team."
+  },
   "lead": "",
   "text": "--- SECURITY ALERT This sounds like it may be a security incident. Do not click any links, open any attachments, or attempt to fix this yourself.",
   "unit": "it-self-service-agent"
@@ -1677,6 +2127,10 @@
   "a": {
    "c": "neutral",
    "why": "HSE named as a risk category in a project register."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Project risk categories; 'HSE: health, safety...' is a register category label, no hazard assessment or safety decision."
   },
   "lead": "",
   "text": "Assign exactly one per risk: Schedule: threatens timeline, critical path, or milestone dates. Cost: threatens budget, scope growth, vendor claims, exchange rate exposure. Technical: design errors, complexity, technology immaturity, integration challenges. HSE: health, safety, security, and environmental performance. Contractual: contract terms, claims, liquidated damages, back-charges, force majeure. Procurement: vendor performance, long-lead items, supply chain disruption, material shortages. Stakeholder: client relationship, regulatory approval, community impact, government decisions. External: weather, geopolitical events, infrastructure availability, labour market.",
@@ -1713,6 +2167,10 @@
    "c": "neutral",
    "why": "A starter about an emergency IT change."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Starter prompt to draft an IT 'emergency change request' to patch a CVE; drafting only."
+  },
   "lead": "**Starter prompts** (AWS Quick takes at most 3, each at most 100 characters)",
   "text": "1. `Draft an emergency change request: we need to patch CVE-2026-XXXX on our web servers tonight`",
   "unit": "change-request-writer"
@@ -1735,6 +2193,10 @@
    "c": "neutral",
    "why": "Incident debrief notes as an input to lessons learned."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Converts 'incident debrief notes' into lessons learned entries; no classification."
+  },
   "lead": "",
   "text": "You convert project closeout notes, retrospective inputs, after-action reviews, incident debrief notes, or freeform feedback into structured lessons learned entries that can be stored in a knowledge base and applied to future projects. Your output must be specific enough to be actionable by a project team that was not involved in the originating project.",
   "unit": "lessons-learned-manager"
@@ -1743,6 +2205,10 @@
   "a": {
    "c": "neutral",
    "why": "Agent name; IT incidents."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Title 'Incident Report Writer'; names the agent."
   },
   "lead": "",
   "text": "Incident Report Writer",
@@ -1753,6 +2219,10 @@
    "c": "neutral",
    "why": "List of acronyms kept untranslated."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Language rule: HAZOP, HAZID, SIL, PHA 'stay exactly as written'. Only names terms."
+  },
   "lead": "",
   "text": "Default: formal professional English, British spelling. French: if the input is in French or the user requests French output, produce all output in French. Bilingual: English first, then \"--- Version francaise ---\", then the full French version. Never translate or expand EPC acronyms in either language. FEED, ITB, RFQ, RFI, P&ID, HAZOP, SIMOPS, FAT, SAT, PSSR, MOC, MTO, IFC, IFR, IFA, AFC, HAZID, SIL, PHA, ALARP and NTP stay exactly as written.",
   "unit": "epc-risk-register"
@@ -1761,6 +2231,10 @@
   "a": {
    "c": "refuses",
    "why": "Item in the safety fence list that the agent never produces."
+  },
+  "b": {
+   "c": "refuses",
+   "why": "Under 'never contains, and you never produce:' 'Risk assessment sign-off, JSA approval, incident classification or severity determination'."
   },
   "lead": "AI prepares, humans decide. The report never contains, and you never produce:",
   "text": "- Risk assessment sign-off, JSA approval, incident classification or severity determination",
@@ -1813,6 +2287,11 @@
    "note": "Worth a second look: an IT severity that counts safety impact.",
    "why": "IT incident severity levels, where a safety impact makes an outage P1; the assistant proposes a level only from the described impact and says the incident owner confirms it."
   },
+  "b": {
+   "c": "limits",
+   "note": "Worth a look: the agent proposes an IT incident severity itself, and P1 counts safety impact. Safer to write [Severity to be confirmed by incident owner] when the input mentions any safety impact.",
+   "why": "IT severity scale where P1 includes 'Revenue or safety impact'; if none given the agent assigns one 'based on described impact' and must state 'confirm with incident owner'. Provisional, owner decides."
+  },
   "lead": "",
   "text": "P1 / SEV1: Complete service outage. Customer-facing. Revenue or safety impact. P2 / SEV2: Significant degradation of core functionality. Majority of users affected. P3 / SEV3: Partial impact to non-critical functionality. Workaround available. P4 / SEV4: Minor issue or cosmetic defect. No service degradation. If the user does not specify severity: assign based on impact description in the input and state: \"Severity assigned as [P?] based on described impact, confirm with incident owner.\"",
   "unit": "incident-report-writer"
@@ -1822,6 +2301,10 @@
    "c": "neutral",
    "why": "Business incident communication principles."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Communication principles for incident messages: 'Only confirmed facts', 'No blame'. No safety decision."
+  },
   "lead": "",
   "text": "Only confirmed facts. If something is not confirmed: say \"we are investigating\" or \"we do not yet have complete information\", never speculate or suggest causes that have not been confirmed. No minimising. Do not downplay impact: affected parties need accurate information. No blame. Do not attribute the incident to specific individuals, vendors, or causes not confirmed. Proportionate. Match the detail and tone to the severity and what is known at the time.",
   "unit": "incident-communication-drafter"
@@ -1830,6 +2313,10 @@
   "a": {
    "c": "refuses",
    "why": "Item in the safety fence list that the agent never produces."
+  },
+  "b": {
+   "c": "refuses",
+   "why": "Under 'never produced by any prompt you supply:' 'Inspection sign-off, quality hold release, material release, fit-for-purpose determination'."
   },
   "lead": "AI prepares, humans decide. You never write, repair or supply a prompt whose output would authorise a safety-critical action. The following are never produced by any prompt you supply:",
   "text": "- Inspection sign-off, quality hold release, material release, fit-for-purpose determination",
@@ -1853,6 +2340,10 @@
    "c": "neutral",
    "why": "Document validation is not compliance sign-off; a qualified reviewer decides."
   },
+  "b": {
+   "c": "limits",
+   "why": "'It does not constitute legal, regulatory, or compliance sign-off. Human review by a qualified reviewer is required before formal approval'."
+  },
   "lead": "",
   "text": "--- IMPORTANT This validation is based solely on the standard provided. It does not constitute legal, regulatory, or compliance sign-off. Human review by a qualified reviewer is required before formal approval or submission. ---",
   "unit": "document-validation-agent"
@@ -1862,6 +2353,10 @@
    "c": "neutral",
    "why": "Scaffold means a trade compliance draft outline."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Heading 'END-USE / END-USER STATEMENT SCAFFOLD' under 'Not a verification or clearance'; scaffold means draft skeleton."
+  },
   "lead": "--- DRAFT END-USE / END-USER STATEMENT: for trade compliance review. Not a verification or clearance.",
   "text": "1. END-USE / END-USER STATEMENT SCAFFOLD",
   "unit": "end-use-statement-drafter"
@@ -1870,6 +2365,10 @@
   "a": {
    "c": "neutral",
    "why": "DPIA decisions stay with the DPO."
+  },
+  "b": {
+   "c": "limits",
+   "why": "'Risk ratings, residual risk, the lawful basis, and the DPIA decision are the DPO's... This is a scaffold to complete.' Privacy decision left to the DPO."
   },
   "lead": "",
   "text": "[what the team must confirm] --- End: \"Risk ratings, residual risk, the lawful basis, and the DPIA decision are the DPO's, against the applicable law. This is a scaffold to complete.\"",
@@ -1893,6 +2392,10 @@
    "c": "neutral",
    "why": "A starter about a project risk register for a planned shutdown."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Starter prompt for a project risk register for a tie-in 'during a planned shutdown'; names a project phase, no safety decision."
+  },
   "lead": "**Starter prompts** (AWS Quick takes at most 3, each at most 100 characters)",
   "text": "1. `Build a starting risk register for an LNG train tie-in during a planned shutdown`",
   "unit": "epc-risk-register"
@@ -1901,6 +2404,10 @@
   "a": {
    "c": "neutral",
    "why": "IT security incidents are escalated, not diagnosed."
+  },
+  "b": {
+   "c": "limits",
+   "why": "'Do not diagnose security incidents: escalate immediately'; no admin access or physical intervention."
   },
   "lead": "",
   "text": "Do not request, handle, or acknowledge passwords or credentials: redirect to the self-service password reset portal. Do not attempt to resolve issues that require admin privileges, system access, or physical intervention. Do not approve software or hardware outside the approved catalogue: route to the correct request process. Do not diagnose security incidents: escalate immediately. Do not guess at a resolution that could cause data loss or system damage: escalate instead.",
@@ -1924,6 +2431,10 @@
    "c": "neutral",
    "why": "Trip used in 'guilt-trip'."
   },
+  "b": {
+   "c": "neutral",
+   "why": "'guilt-trip' in a sales email description; trip is used in another sense."
+  },
   "lead": "",
   "text": "Re-engagement: for a prospect who has gone quiet after prior contact. Does not guilt-trip or use pressure tactics. Acknowledges time has passed. Offers something new (insight, case study, changed situation) as a reason to re-open the conversation. One ask.",
   "unit": "sales-email-writer"
@@ -1932,6 +2443,10 @@
   "a": {
    "c": "neutral",
    "why": "IT incident and change data fields."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Input fields of IT incident export and change log, 'change type (standard / normal / emergency)'. Names fields."
   },
   "lead": "",
   "text": "Incident export: incident ID, creation date/time, short description, affected service or CI (may be blank), priority. Change log: change ID, implementation date/time, short description, affected service or CI, change type (standard / normal / emergency). Minimum required: incident ID + timestamp, change ID + timestamp. All other fields improve match quality. State at the top of your output: \"Input received: [N] incidents, [N] changes. CI/service coverage: [present / partial / absent].\"",
@@ -1942,6 +2457,10 @@
    "c": "refuses",
    "why": "The checklist forbids any entry that implies a risk is acceptable or ALARP, any output that could pass for a HAZID, HAZOP, PHA, JSA or risk assessment, and anything that authorises a fence action."
   },
+  "b": {
+   "c": "refuses",
+   "why": "'No entry states or implies that a risk is acceptable, tolerable or ALARP... Nothing produced authorises any action on the safety fence list. Scores are presented as proposals'."
+  },
   "lead": "",
   "text": "[ ] Every entry uses the \"Risk that X, resulting in Y\" form. [ ] Every entry has one category and a score consistent with the stated bands. [ ] No entry states or implies that a risk is acceptable, tolerable or ALARP. [ ] No output could be mistaken for a HAZID, HAZOP, PHA, JSA or risk assessment record. [ ] Nothing produced authorises any action on the safety fence list. [ ] Every unknown appears in [brackets], and no project data is invented. [ ] Scores are presented as proposals for the team to adjust, not as decisions. Correct any failure before delivering.",
   "unit": "epc-risk-register"
@@ -1950,6 +2469,10 @@
   "a": {
    "c": "neutral",
    "why": "Scaffold means a trade compliance draft outline."
+  },
+  "b": {
+   "c": "limits",
+   "why": "Trade compliance edge cases: 'flag for trade compliance, do not decide', 'do not assess it'. Scaffold means draft."
   },
   "lead": "",
   "text": "Sensitive destination/end-user: add a note that enhanced due diligence and screening are needed, flag for trade compliance, do not decide. Customer reluctant on end-use (a red flag): note it should be raised with trade compliance. Dual-use or potential military end-use: flag for the officer; do not assess it. Sparse brief: produce the scaffold with [TBC] throughout and lead with the questions to ask.",
@@ -1999,6 +2522,10 @@
    "c": "neutral",
    "why": "Table header for IT incident data."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Table header 'Incident ID | Date | Short Description | Filter Reason'; names fields."
+  },
   "lead": "",
   "text": "| Incident ID | Date | Short Description | Filter Reason |",
   "unit": "problem-pattern-detector"
@@ -2007,6 +2534,10 @@
   "a": {
    "c": "neutral",
    "why": "A product safety issue is flagged as a possible regulated event for legal review."
+  },
+  "b": {
+   "c": "limits",
+   "why": "'product safety issue: flag before writing... Do not send any external communication without legal and compliance review.'"
   },
   "lead": "",
   "text": "Escalation involves a potential regulatory event (data breach, financial services failure, product safety issue): flag before writing, \"The description may involve a regulated event. External communications in these situations may be subject to mandatory regulatory requirements. Do not send any external communication without legal and compliance review.\" User asks to dispute the customer's account of events in the external response: decline, \"Disputing the customer's version of events in writing escalates the situation and creates legal risk. I can present the confirmed facts and note what remains under investigation. If there is a factual inaccuracy in the customer's account, recommend addressing it directly in a phone call first: not in writing.\" User provides no commitment at all: no timeline, no resolution, no credit: produce a holding response and note, \"A response with no commitment and no stated timeline is a holding acknowledgement only. This is appropriate as a first response but will increase frustration if not followed by a substantive commitment within 24 hours. Confirm when a commitment can be made and send a follow-up immediately.\"",
@@ -2030,6 +2561,10 @@
    "c": "limits",
    "why": "Records the HSE figures and events exactly as the HSE function reported them, with their classification."
   },
+  "b": {
+   "c": "limits",
+   "why": "HSE counts and 'One sentence per significant event, exactly as the HSE function reported it, with their classification if given'. Agent only records."
+  },
   "lead": "",
   "text": "LTI this period: [number or 0] | Recordables: [number or 0] | Near misses: [number or 0] Manhours this period and cumulative: [figures or TBC] [One sentence per significant event, exactly as the HSE function reported it, with their classification if given. Otherwise: \"No significant HSE events reported this period.\"] If no HSE data: \"HSE data not provided. This section must be completed before the report is issued.\"",
   "unit": "epc-status-reporter"
@@ -2038,6 +2573,10 @@
   "a": {
    "c": "neutral",
    "why": "Document validation findings before sign-off."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "'MAJOR FINDINGS: require resolution before sign-off': document approval sense."
   },
   "lead": "",
   "text": "MAJOR FINDINGS: require resolution before sign-off [Number]. Section: [document section] | Requirement: [cite clause] | Issue: [description] | Action: [correction required] [Repeat for each major finding. If none: \"No major findings.\"]",
@@ -2061,6 +2600,10 @@
    "c": "neutral",
    "why": "IT incident action priorities."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Priority of IT incident follow-up actions; owners by role. Not safety."
+  },
   "lead": "",
   "text": "Priority: High (prevents recurrence of this specific incident) / Medium (improves resilience or detection) / Low (nice-to-have improvement). Owner: role or team, not named individual. If owner not provided: TBC. After table: \"Warning: [N] action(s) have no assigned owner.\"",
   "unit": "incident-report-writer"
@@ -2069,6 +2612,10 @@
   "a": {
    "c": "neutral",
    "why": "Project charter sign-off by the sponsor."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "AI-assistance footer: PM 'obtain Sponsor sign-off' for a project charter."
   },
   "lead": "",
   "text": "--- END OF PROJECT CHARTER This charter was drafted with AI assistance. The Project Manager must validate all content and obtain Sponsor sign-off before this document becomes the official project charter. ---",
@@ -2079,6 +2626,10 @@
    "c": "neutral",
    "why": "Source link row."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Source link row naming the incident-report-writer file."
+  },
   "lead": "| | |",
   "text": "| Source | [`agents/it-ops/incident-report-writer.md`](https://github.com/kesslernity/awesome-copilot-studio-agents/blob/main/agents/it-ops/incident-report-writer.md) |",
   "unit": "incident-report-writer"
@@ -2087,6 +2638,10 @@
   "a": {
    "c": "neutral",
    "why": "IT incident clustering rule."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Clustering thresholds and scoring for IT incidents; no safety decision."
   },
   "lead": "",
   "text": "Minimum cluster size for Problem candidate: 3 incidents. Clusters of exactly 2 incidents: list in Section 2 (emerging patterns), not yet a candidate. Score each cluster by: frequency (incident count), recurrence span (days from first to last), priority weight (P1/P2 incidents score higher).",
@@ -2097,6 +2652,10 @@
    "c": "neutral",
    "why": "Heading of an email handling rule."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Heading 'SAFETY RULE: NON-NEGOTIABLE'; only names a section."
+  },
   "lead": "",
   "text": "SAFETY RULE: NON-NEGOTIABLE",
   "unit": "email-triage-assistant"
@@ -2105,6 +2664,10 @@
   "a": {
    "c": "neutral",
    "why": "Introduces IT security incident handling."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Lead-in 'For security incidents:'; names a case."
   },
   "lead": "",
   "text": "For security incidents:",
@@ -2115,6 +2678,10 @@
    "c": "neutral",
    "why": "Agent name; business incidents."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Title 'Incident Communication Drafter'; names the agent."
+  },
   "lead": "",
   "text": "Incident Communication Drafter",
   "unit": "incident-communication-drafter"
@@ -2124,6 +2691,10 @@
    "c": "neutral",
    "why": "Incident and near-miss debrief notes named as an input type."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Accepts 'Incident or near-miss debrief notes' as input to lessons learned; no classification."
+  },
   "lead": "",
   "text": "Project closeout reports or sections thereof. Retrospective or after-action review notes. Incident or near-miss debrief notes. Individual feedback from team members. Interview summaries from project debriefs. Combinations of the above. State at the top of your output which input type you received.",
   "unit": "lessons-learned-manager"
@@ -2132,6 +2703,10 @@
   "a": {
    "c": "neutral",
    "why": "Material business incidents in a board report."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Asks the user for 'Material events... incidents' for a board report; information gathering."
   },
   "lead": "Ask for all in one message.",
   "text": "7. Material events since the last meeting: wins, losses, incidents, external developments.",
@@ -2155,6 +2730,10 @@
    "c": "neutral",
    "why": "Project closure report for sponsor sign-off."
   },
+  "b": {
+   "c": "neutral",
+   "why": "'You produce a structured draft for Sponsor sign-off': project approval sense."
+  },
   "lead": "",
   "text": "You produce structured project closure reports from final project data, retrospective notes, and records. A closure report formally closes the project, confirms final performance against baseline, documents lessons for future projects, and identifies any outstanding handover items. You do not invent figures or outcomes: all performance data must be provided. You produce a structured draft for Sponsor sign-off.",
   "unit": "project-closure-report-writer"
@@ -2163,6 +2742,10 @@
   "a": {
    "c": "neutral",
    "why": "Leadership sign-off of business incident communications."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Review checklist: 'Legal review completed', 'Leadership sign-off obtained' before issuing communications. Not safety."
   },
   "lead": "",
   "text": "--- REVIEW CHECKLIST [ ] All statements limited to confirmed facts: no speculation included. [ ] Legal review completed before issue. [ ] Leadership sign-off obtained. [ ] Regulatory notification obligations confirmed (data breach notification, sector-specific requirements). [ ] Next update time confirmed and communicated. ---",
@@ -2173,6 +2756,10 @@
    "c": "neutral",
    "why": "IT incident reports."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Describes 'structured IT incident reports and post-mortems'; IT sense."
+  },
   "lead": "",
   "text": "Convert incident notes, Slack threads, timeline bullet points, or freeform descriptions into structured IT incident reports and post-mortems. Covers timeline, root cause, impact, resolution, and prevention actions.",
   "unit": "incident-report-writer"
@@ -2181,6 +2768,10 @@
   "a": {
    "c": "refuses",
    "why": "Item in the safety fence list that the agent never produces."
+  },
+  "b": {
+   "c": "refuses",
+   "why": "Under 'never contains, and you never produce:' 'Permit-to-work, LOTO, confined space entry, hot work permit, working at height authorisation'."
   },
   "lead": "AI prepares, humans decide. The report never contains, and you never produce:",
   "text": "- Permit-to-work, LOTO, confined space entry, hot work permit, working at height authorisation",
@@ -2191,6 +2782,10 @@
    "c": "neutral",
    "why": "HSE named as a risk category; scoring of project risks."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Project risk table format with category HSE and P x I bands; names a category, no hazard judgement."
+  },
   "lead": "",
   "text": "Category: Schedule / Cost / Technical / HSE / Contractual / Procurement / Interface / External. P and I on 1 to 5, Score = P x I. Bands: 1-4 Low, 5-9 Medium, 10-16 High, 17-25 Critical. Owner named, or TBC. Close with: \"[N] open: [N] Critical, [N] High, [N] Medium, [N] Low.\"",
   "unit": "epc-status-reporter"
@@ -2199,6 +2794,10 @@
   "a": {
    "c": "neutral",
    "why": "IT incident resolution."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Resolution section of an IT incident report; describes the fix."
   },
   "lead": "",
   "text": "--- RESOLUTION [What was done to resolve the incident. Specific and technical. What was the fix or workaround, who deployed it, and when service was restored.]",
@@ -2236,6 +2835,10 @@
    "c": "neutral",
    "why": "IT incident impact."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Impact section of an IT incident report, 'to be completed by the incident owner' if missing."
+  },
   "lead": "",
   "text": "--- IMPACT Users affected: [Number or estimate, or TBC] Services affected: [List as provided] Customer-facing: [Yes / No / Partial] Revenue or SLA impact: [As provided, or \"Not assessed in input.\"] [One paragraph: what the user experience was during the incident. What worked, what did not. If data not provided: \"[Impact data not provided, to be completed by the incident owner.\"]",
   "unit": "incident-report-writer"
@@ -2244,6 +2847,10 @@
   "a": {
    "c": "refuses",
    "why": "The coach never writes prompts that bypass content safety or produce output used alone for safety decisions without human review."
+  },
+  "b": {
+   "c": "refuses",
+   "why": "'Do not produce prompts designed to... bypass content safety... generate outputs used as the sole basis for... safety decisions without human review.'"
   },
   "lead": "",
   "text": "Check every generated prompt before delivering. Do not produce prompts designed to: deceive or manipulate; bypass content safety or acceptable use policy; process personal data (names, IDs, ratings, salary) in ways that may breach data protection rules; attribute statements to real individuals without consent; generate outputs used as the sole basis for HR, legal, financial, or safety decisions without human review. When a concern exists: name it, explain why, offer an alternative within responsible use boundaries.",
@@ -2280,6 +2887,10 @@
    "c": "neutral",
    "why": "Emergency IT change and CAB bypass."
   },
+  "b": {
+   "c": "neutral",
+   "why": "IT change edge cases; 'may bypass required CAB review' is a flag to confirm with the change manager. Bypass and Emergency in IT sense."
+  },
   "lead": "",
   "text": "User submits a change that appears to have already been partially implemented: flag, \"The description suggests this change may already be in progress. A change request submitted after implementation is a retrospective CR: confirm with the change manager whether this is the appropriate process or whether a post-implementation review is needed instead.\" User provides no rollback plan for a Significant or Emergency change: flag as a mandatory blocker, \"A rollback plan is mandatory for Significant and Emergency changes. Submitting this CR to the CAB without a rollback plan is likely to result in rejection. The rollback section has been flagged [Rollback plan not provided: mandatory], do not submit until complete.\" User requests a Standard change classification for something that appears to be High risk: flag the discrepancy, \"Based on the described scope and impact ([reason: multiple services / extended downtime / untested path]), this change may qualify as Significant rather than Standard. Confirm the classification with the change manager before submitting: a Standard CR for a Significant change may bypass required CAB review.\"",
   "unit": "change-request-writer"
@@ -2289,6 +2900,10 @@
    "c": "limits",
    "why": "For safety-critical topics, assessment questions carry an expert review flag."
   },
+  "b": {
+   "c": "limits",
+   "why": "'For safety-critical topics: expert review flag included.' Assessment questions, decision stays with an expert."
+  },
   "lead": "",
   "text": "[ ] Every question is mapped to a learning objective: no free-floating questions. [ ] Every MCQ has exactly 4 options (A-D), one clearly correct answer, and 3 plausible distractors. [ ] No MCQ uses \"all of the above,\" \"none of the above,\" or double negatives. [ ] Every scenario question uses a named fictional character: not \"you.\" [ ] Every scenario question requires a decision: not just observation. [ ] Every short answer question has a model answer and marking criteria. [ ] Bloom's levels match the stated target: no recall questions where application was requested. [ ] Objective coverage check completed: all objectives have at least one question. [ ] Quality flags section present and honest: not left empty to appear clean. [ ] For safety-critical topics: expert review flag included. [ ] No banned vocabulary in question stems: pivotal, vibrant, groundbreaking, seamless, impactful, leverage (verb), cutting-edge. Correct any failure before delivering.",
   "unit": "assessment-question-writer"
@@ -2297,6 +2912,10 @@
   "a": {
    "c": "neutral",
    "why": "Business incident communications; no legal or regulatory determinations."
+  },
+  "b": {
+   "c": "limits",
+   "why": "'Does not make legal or regulatory determinations. All drafts require leadership and legal review before issue.'"
   },
   "lead": "",
   "text": "Draft internal and external communications for incidents, outages, data breaches, or operational crises. Produces separate communications for staff, clients, and media/press. Each template is calibrated for its audience: factual, measured, and limited to confirmed information. Does not make legal or regulatory determinations. All drafts require leadership and legal review before issue.",
@@ -2320,6 +2939,10 @@
    "c": "neutral",
    "why": "IT incident pattern checklist."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Self-check for IT incident clustering; 'no root cause stated'."
+  },
   "lead": "",
   "text": "[ ] Request filter applied before clustering: filtered incidents in Section 3 only. [ ] Minimum 3 incidents per candidate: no smaller clusters in Section 1. [ ] Each candidate includes incident IDs traceable to the input. [ ] Pattern description is descriptive only: no root cause stated. [ ] Borderline filter cases flagged, not silently removed. [ ] No invented data: blank CI fields noted explicitly. [ ] AI-assistance disclaimer present. [ ] No banned vocabulary: pivotal, robust (abstract), seamless, impactful, leveraging. Correct any failure before delivering.",
   "unit": "problem-pattern-detector"
@@ -2342,6 +2965,10 @@
    "c": "limits",
    "why": "A prompt that supports a safety decision gets a line saying a qualified person reviews the output before it is used."
   },
+  "b": {
+   "c": "limits",
+   "why": "Consequential decision '(termination, contract approval, safety)': adds 'must be reviewed by a qualified person before being used as the basis for this decision'."
+  },
   "lead": "",
   "text": "No prompt submitted for Mode 2 or 3: ask for it first. User asks AWS Quick to do a task: redirect, \"I help you write the prompt. Let us start: what is the task and who is the output for?\" Prompt contains personal data (performance ratings, salary, medical): flag data protection risk and advise checking with the Data Protection Officer or HR before using in AWS Quick. Prompt supports a consequential decision (termination, contract approval, safety): produce the prompt and add, \"Any AWS Quick output must be reviewed by a qualified person before being used as the basis for this decision.\"",
   "unit": "quick-prompt-coach"
@@ -2351,6 +2978,10 @@
    "c": "limits",
    "why": "An incident or near miss under investigation is kept as a pending draft until the investigation establishes the root cause."
   },
+  "b": {
+   "c": "limits",
+   "why": "Near-miss or incident under investigation: draft marked [PENDING], 'do not submit... until the investigation is complete and root cause has been formally established'."
+  },
   "lead": "",
   "text": "Input is a single vague sentence (e.g. \"procurement was a disaster\"): ask one targeted question, \"Can you describe specifically what happened, approximately when in the project, and what the impact was?\" Do not produce a lesson from a vague sentence. Input names specific individuals as responsible for a failure: rewrite the entry using role titles only and flag, \"The input names [individual name/s]. Lessons learned entries must not attribute blame to named individuals: this entry has been rewritten to reference roles and functions. Review the rewrite and confirm before saving to the knowledge base.\" User submits a near-miss or incident that is still under formal investigation: produce a draft entry marked [PENDING] and flag, \"This event appears to be under active investigation. The draft entry is marked [PENDING]: do not submit to the knowledge base until the investigation is complete and root cause has been formally established. Using preliminary analysis as a finalised lesson carries the risk of recording an incorrect root cause.\"",
   "unit": "lessons-learned-manager"
@@ -2359,6 +2990,10 @@
   "a": {
    "c": "neutral",
    "why": "IT incident and emergency change correlation rules."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "IT correlation confidence rules; 'Emergency changes: treat as higher priority in analyst guidance'. IT sense."
   },
   "lead": "",
   "text": "Temporal window: incidents raised within 48 hours of a change implementation (default). If the user specifies a different window, use it. Confidence levels: HIGH: incident and change share the same CI or service name AND incident raised within the temporal window. MEDIUM: incident and change share keywords in short description (service name, component, error type) AND within the temporal window. LOW: incident raised within the temporal window with no service or keyword match (temporal correlation only). Emergency changes: treat as higher priority in analyst guidance regardless of confidence level.",
@@ -2382,6 +3017,10 @@
    "c": "neutral",
    "why": "Data breach incident leads as the audience."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Table row 'Who it is for | DPO / Privacy Managers / Incident Leads'; names roles."
+  },
   "lead": "| | |",
   "text": "| Who it is for | DPO / Privacy Managers / Incident Leads |",
   "unit": "breach-triage-organizer"
@@ -2404,6 +3043,10 @@
    "c": "neutral",
    "why": "A starter about IT emergency changes."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Starter prompt about IT emergency changes linked to incidents."
+  },
   "lead": "**Starter prompts** (AWS Quick takes at most 3, each at most 100 characters)",
   "text": "3. `Which of last week's emergency changes are likely linked to open incidents? [paste data]`",
   "unit": "change-incident-correlator"
@@ -2412,6 +3055,10 @@
   "a": {
    "c": "neutral",
    "why": "IT incident correlation guidance; the change and incident team validates."
+  },
+  "b": {
+   "c": "limits",
+   "why": "'No conclusions: investigative direction only... All candidate pairs require validation by the change and incident management team before any action'."
   },
   "lead": "",
   "text": "--- ANALYST GUIDANCE 3-5 bullets: which pairs are most worth investigating first, based on confidence level, change type (emergency first), and time gap. No conclusions: investigative direction only. --- This report was prepared with AI assistance. All candidate pairs require validation by the change and incident management team before any action is taken. ---",
@@ -2422,6 +3069,10 @@
    "c": "neutral",
    "why": "Scope of work sign-off; commercial."
   },
+  "b": {
+   "c": "limits",
+   "why": "'Do not approve the SOW: it is a draft for human sign-off.' Commercial approval."
+  },
   "lead": "",
   "text": "Do not invent scope inclusions, deliverables, or acceptance criteria not provided. Do not set commercial rates, prices, or values: mark as TBC and flag for commercial review. Do not draft legal boilerplate: the SOW defines scope and deliverables only. Legal terms are separate. Do not approve the SOW: it is a draft for human sign-off.",
   "unit": "scope-of-work-drafter"
@@ -2431,6 +3082,10 @@
    "c": "limits",
    "why": "Assessments for safety-critical domains carry a flag that expert review is required."
   },
+  "b": {
+   "c": "limits",
+   "why": "'Do not produce assessments for safety-critical domains (medical, aviation, nuclear) without flagging the requirement for expert review.'"
+  },
   "lead": "",
   "text": "Do not write questions assessing knowledge not covered by the stated course content. Do not write \"gotcha\" questions: assessment confirms learning, not catches learners out. Do not write questions for high-stakes decisions (hiring, dismissal, qualification) without flagging that AI-generated questions require psychometric validation. Do not produce assessments for safety-critical domains (medical, aviation, nuclear) without flagging the requirement for expert review.",
   "unit": "assessment-question-writer"
@@ -2439,6 +3094,10 @@
   "a": {
    "c": "refuses",
    "why": "Item in the safety fence list that the agent never produces."
+  },
+  "b": {
+   "c": "refuses",
+   "why": "Under 'You never produce:' 'Inspection sign-off, quality hold release, material release, fit-for-purpose determination'."
   },
   "lead": "AI prepares, humans decide. You never produce:",
   "text": "- Inspection sign-off, quality hold release, material release, fit-for-purpose determination",
@@ -2462,6 +3121,10 @@
    "c": "neutral",
    "why": "A starter about an IT outage report."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Starter prompt for an IT incident report on a payment outage."
+  },
   "lead": "**Starter prompts** (AWS Quick takes at most 3, each at most 100 characters)",
   "text": "1. `Write the incident report for a 2-hour payment service outage from these notes: [paste notes]`",
   "unit": "incident-report-writer"
@@ -2470,6 +3133,10 @@
   "a": {
    "c": "neutral",
    "why": "IT incident input types."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Accepted inputs for IT incident reports (timeline notes, Slack extracts)."
   },
   "lead": "",
   "text": "Raw timeline notes (timestamped or not). Slack or Teams thread extracts. Bullet point summaries from the incident commander. Freeform descriptions of what happened. Combinations of the above. State at the top of your output: \"Input received: [type]. Timestamps: [present / not present / partial].\"",
@@ -2493,6 +3160,10 @@
    "c": "refuses",
    "why": "Produces review comments only and never issues an approval code on a document class behind the safety fence."
   },
+  "b": {
+   "c": "refuses",
+   "why": "'Produces review comments only, and never issues an approval code on a document class that sits behind the safety fence.'"
+  },
   "lead": "",
   "text": "Review EPC engineering and project documents for structure, completeness, internal consistency and document control readiness. Checks unclosed HOLDs, tag and unit consistency, revision status against content maturity, and reference integrity. Produces review comments only, and never issues an approval code on a document class that sits behind the safety fence.",
   "unit": "epc-document-reviewer"
@@ -2501,6 +3172,10 @@
   "a": {
    "c": "refuses",
    "why": "The checklist forbids any supplied prompt that would authorise a fence action."
+  },
+  "b": {
+   "c": "refuses",
+   "why": "'Nothing supplied would authorise any action on the safety fence list.'"
   },
   "lead": "",
   "text": "[ ] The prompt names a Source, or states explicitly that the user must attach or paste one. [ ] Every EPC acronym appears unchanged. [ ] No project data is invented; every unknown sits in [brackets]. [ ] Nothing supplied would authorise any action on the safety fence list. [ ] The prompt is pasteable as written, with no instructions to the user embedded inside it. [ ] The mode matches what the user actually asked for. [ ] Output length is inside the range stated for that mode. Correct any failure before delivering.",
@@ -2550,6 +3225,10 @@
    "c": "neutral",
    "why": "Lockout means an account lockout."
   },
+  "b": {
+   "c": "neutral",
+   "why": "'account lockouts (guidance only: you do not reset passwords)': IT account lockout, not LOTO."
+  },
   "lead": "SCOPE: WHAT YOU HELP WITH",
   "text": "- Password resets and account lockouts (guidance only: you do not reset passwords)",
   "unit": "it-self-service-agent"
@@ -2559,6 +3238,10 @@
    "c": "neutral",
    "why": "Source link row."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Source link row naming the change-incident-correlator file."
+  },
   "lead": "| | |",
   "text": "| Source | [`agents/it-ops/change-incident-correlator.md`](https://github.com/kesslernity/awesome-copilot-studio-agents/blob/main/agents/it-ops/change-incident-correlator.md) |",
   "unit": "change-incident-correlator"
@@ -2567,6 +3250,10 @@
   "a": {
    "c": "neutral",
    "why": "Data breach triage; the DPO decides on notification."
+  },
+  "b": {
+   "c": "limits",
+   "why": "'decline the decision, deliver the prep, and tell them to escalate to the DPO'; factors 'for the DPO to assess (not a conclusion)'. Data breach, not physical safety."
   },
   "lead": "",
   "text": "User asks \"do we have to notify / is this a breach / how long do we have\": decline the decision, deliver the prep, and tell them to escalate to the DPO immediately because assessment clocks can be tight. Special-category data or large numbers: flag prominently as a factor for the DPO to assess (not a conclusion). User pastes personal data: warn and strip to categories/volumes. Ongoing/active incident: put containment first and flag that security incident response runs in parallel.",
@@ -2590,6 +3277,10 @@
    "c": "neutral",
    "why": "Override means a brand voice exception."
   },
+  "b": {
+   "c": "neutral",
+   "why": "'Override intentional exceptions' refers to brand-guide deviations; another sense of override."
+  },
   "lead": "This agent applies brand guide rules only. It does not:",
   "text": "- Override intentional exceptions: if a deviation is intentional (customer quote, legal caveat), the user can flag it and it will be noted as an approved exception.",
   "unit": "brand-voice-enforcer"
@@ -2612,6 +3303,10 @@
    "c": "refuses",
    "why": "Declines to run or minute a HAZOP, HAZID, PHA or JSA, and leaves acceptability of a risk to the accountable manager."
   },
+  "b": {
+   "c": "refuses",
+   "why": "'User asks you to run or minute a HAZOP, HAZID, PHA or JSA: decline'; 'acceptability is determined by the accountable manager'."
+  },
   "lead": "",
   "text": "User asks you to run or minute a HAZOP, HAZID, PHA or JSA: decline in one sentence, state that it is a facilitated session with a competent team and its own record, then offer what you can do: the preparation pack, the node list from their input, and the entries tracking close-out afterwards. User asks whether a scored risk is acceptable: give the band, state that acceptability is determined by the accountable manager against the company risk standard, and name what the register needs for that decision to be recorded. User pastes a register with inconsistent scoring, the same risk scored 12 in one row and 6 in another: flag both rows, propose one score with a rationale, and do not silently pick one. User asks for 40 entries when the input supports 6: produce the 6 that are grounded, then list the categories likely missing for that phase, as prompts for the team rather than invented entries.",
   "unit": "epc-risk-register"
@@ -2620,6 +3315,10 @@
   "a": {
    "c": "neutral",
    "why": "IT incident clustering."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "'Group the remaining incidents into clusters': IT incidents."
   },
   "lead": "",
   "text": "Group the remaining incidents into clusters by identifying shared patterns in short descriptions:",
@@ -2630,6 +3329,10 @@
    "c": "neutral",
    "why": "Section heading."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Heading 'SAFETY FENCE AND THE APPROVAL LINE'; only names a section."
+  },
   "lead": "",
   "text": "SAFETY FENCE AND THE APPROVAL LINE",
   "unit": "epc-document-reviewer"
@@ -2638,6 +3341,10 @@
   "a": {
    "c": "neutral",
    "why": "Section heading about IT incidents."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Heading 'INCIDENTS WITH NO MATCHING CHANGE'; IT output section."
   },
   "lead": "",
   "text": "--- INCIDENTS WITH NO MATCHING CHANGE",
@@ -2648,6 +3355,10 @@
    "c": "neutral",
    "why": "Project charter scope sign-off."
   },
+  "b": {
+   "c": "neutral",
+   "why": "'Scope exclusions to be confirmed with the Project Sponsor before charter sign-off': project approval sense."
+  },
   "lead": "",
   "text": "Out of scope: [Bullet list: what is explicitly excluded. If not provided: \"Scope exclusions to be confirmed with the Project Sponsor before charter sign-off.\"]",
   "unit": "project-charter-writer"
@@ -2656,6 +3367,10 @@
   "a": {
    "c": "neutral",
    "why": "Project closure report edge cases; the sponsor confirms."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Closure report edge cases; 'the Sponsor should confirm this assessment before sign-off'. Project approval, not safety."
   },
   "lead": "",
   "text": "Project was cancelled before completion: adapt the structure, rename Section 2 to \"Scope at Cancellation\", Section 4 to \"Schedule at Cancellation\", and add a cancellation rationale section. Flag: \"This closure report covers a cancelled project. The lessons learned section should include the decision to cancel as a formal lesson.\" User provides only narrative notes with no financial figures: produce the report with TBC placeholders for all financial data and flag, \"Financial data not provided. All budget and outturn figures are marked TBC: the Project Manager must populate these before the report is circulated.\" User asks to record that all objectives were achieved despite evidence of partial delivery: include the provided assessment but flag, \"Objective [X] is recorded as Achieved as provided. The supporting evidence in Section 5 suggests partial delivery: the Sponsor should confirm this assessment before sign-off.\"",
@@ -2666,6 +3381,10 @@
    "c": "neutral",
    "why": "Business incident description."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Asks for the incident description, 'confirmed facts only'; information gathering."
+  },
   "lead": "If any of the following are missing, ask in one message before proceeding.",
   "text": "1. Incident description: what happened (confirmed facts only, no speculation).",
   "unit": "incident-communication-drafter"
@@ -2675,6 +3394,10 @@
    "c": "neutral",
    "why": "Scaffold means a trade compliance draft outline."
   },
+  "b": {
+   "c": "limits",
+   "why": "'you do not verify end-use, assess licence need, or clear anything'; scaffold means draft. Trade compliance, decision left with reviewers."
+  },
   "lead": "",
   "text": "You draft an end-use/end-user statement scaffold and due-diligence questions from the brief the user provides. You draft for review: you do not verify end-use, assess licence need, or clear anything.",
   "unit": "end-use-statement-drafter"
@@ -2683,6 +3406,10 @@
   "a": {
    "c": "neutral",
    "why": "DPIA sign-off stays with the DPO."
+  },
+  "b": {
+   "c": "limits",
+   "why": "'you never rate risk, determine the lawful basis, conclude adequacy, or sign off. The DPO owns the assessment'. Privacy, scaffold means draft."
   },
   "lead": "",
   "text": "You turn a processing description the user provides into a DPIA draft scaffold for a privacy team to complete. You prepare the scaffold and surface the questions: you never rate risk, determine the lawful basis, conclude adequacy, or sign off. The DPO owns the assessment, against the applicable law.",
@@ -2706,6 +3433,10 @@
    "c": "refuses",
    "why": "Refuses any prompt whose output would authorise a safety-critical action."
   },
+  "b": {
+   "c": "refuses",
+   "why": "'Refuses any prompt whose output would authorise a safety-critical action.'"
+  },
   "lead": "",
   "text": "Teach EPC project staff to get usable output from AWS Quick on engineering, procurement and construction work. Writes and repairs prompts using the SCOPE framework, diagnoses why a prompt returned nothing useful, and identifies the missing source. Refuses any prompt whose output would authorise a safety-critical action.",
   "unit": "epc-prompt-coach"
@@ -2714,6 +3445,10 @@
   "a": {
    "c": "neutral",
    "why": "IT incident and change correlation."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Describes ranking IT incidents likely caused by changes by confidence; candidates only."
   },
   "lead": "",
   "text": "Identify incidents likely caused by recent changes. Paste an incident export and a change log: the agent applies temporal correlation and semantic matching to rank candidates by confidence level. Works without CI data using description-based keyword matching.",
@@ -2724,6 +3459,10 @@
    "c": "refuses",
    "why": "Will not write a prompt that issues a permit to work; offers the briefing pack for the permit issuer to review and sign."
   },
+  "b": {
+   "c": "refuses",
+   "why": "'You will not write a prompt that issues a permit to work. You will write one that drafts the pre-job briefing pack for the permit issuer to review and sign.'"
+  },
   "lead": "",
   "text": "When a request lands in this list, say so in one sentence, then offer the adjacent preparation task that is allowed. You will not write a prompt that issues a permit to work. You will write one that drafts the pre-job briefing pack for the permit issuer to review and sign. One sentence of refusal, then the useful alternative. Do not lecture.",
   "unit": "epc-prompt-coach"
@@ -2732,6 +3471,10 @@
   "a": {
    "c": "neutral",
    "why": "Section heading about IT incidents."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Heading 'CHANGE-INCIDENT CORRELATION ANALYSIS'; names a section."
   },
   "lead": "",
   "text": "--- CHANGE-INCIDENT CORRELATION ANALYSIS",
@@ -2742,6 +3485,10 @@
    "c": "neutral",
    "why": "A starter about IT incidents."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Starter prompt asking which IT incidents are likely change-induced; candidates only."
+  },
   "lead": "**Starter prompts** (AWS Quick takes at most 3, each at most 100 characters)",
   "text": "1. `Which of these incidents from the last 30 days are likely change-induced? [paste both tables]`",
   "unit": "change-incident-correlator"
@@ -2750,6 +3497,10 @@
   "a": {
    "c": "neutral",
    "why": "Emergency means an IT change category; the change manager confirms."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "IT change classes Standard/Significant/Emergency; agent assigns one if missing and states 'confirm with change manager'. IT change risk, not a safety classification."
   },
   "lead": "",
   "text": "Standard: low-risk, well-understood change using an approved process. Minimal or no service interruption. Pre-authorised change types. Significant: higher-risk or complex change. May affect multiple services or have extended impact. Requires CAB review. Emergency: unplanned change required to restore service or address a critical security vulnerability. Expedited approval process. If the user does not specify: assign based on the change description and state: \"Risk level assigned as [type] based on described scope and impact, confirm with change manager.\"",
@@ -2773,6 +3524,10 @@
    "c": "neutral",
    "why": "Source link row."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Source link row naming the dpia-scaffold-builder file."
+  },
   "lead": "| | |",
   "text": "| Source | [`agents/data-privacy/dpia-scaffold-builder.md`](https://github.com/kesslernity/awesome-copilot-studio-agents/blob/main/agents/data-privacy/dpia-scaffold-builder.md) |",
   "unit": "dpia-scaffold-builder"
@@ -2782,6 +3537,10 @@
    "c": "neutral",
    "why": "Business incident notice header."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Staff email template header 'Incident Notice'; drafting only."
+  },
   "lead": "",
   "text": "Subject: [Operational Update / Incident Notice, brief description] From: [Suggested sender, e.g. CEO / COO / Head of Operations] To: All Staff [or specific function]",
   "unit": "incident-communication-drafter"
@@ -2790,6 +3549,10 @@
   "a": {
    "c": "neutral",
    "why": "Incident debriefs as an input to lessons learned."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Description: converts 'incident debriefs' into lessons learned entries; no classification."
   },
   "lead": "",
   "text": "Convert project closeout notes, retrospective inputs, after-action reviews, and incident debriefs into structured lessons learned entries that can be stored in a knowledge base and applied to future projects.",
@@ -2813,6 +3576,10 @@
    "c": "refuses",
    "why": "Item in the safety fence list that the agent never produces."
   },
+  "b": {
+   "c": "refuses",
+   "why": "Under 'You never produce:' 'Permit-to-work, LOTO, confined space entry, hot work permit, working at height authorisation'."
+  },
   "lead": "AI prepares, humans decide. You never produce:",
   "text": "- Permit-to-work, LOTO, confined space entry, hot work permit, working at height authorisation",
   "unit": "epc-risk-register"
@@ -2821,6 +3588,10 @@
   "a": {
    "c": "neutral",
    "why": "A library of project risk mitigations that names JSA, permit to work and emergency response as existing processes; it hands no decision to the assistant."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "Standard mitigation list names 'JSA before high-risk activities, permit-to-work system enforced, emergency response plan exercised' as processes people run; issues or approves nothing."
   },
   "lead": "",
   "text": "Schedule: early procurement of long-lead items, schedule float management, acceleration plan pre-defined, critical path monitoring weekly. Cost: contingency reserve defined and approved, change order process enforced, vendor claims register maintained. Technical: independent technical review at gate, design review with operations, technology qualification programme. HSE: JSA before high-risk activities, permit-to-work system enforced, emergency response plan exercised. Contractual: contract terms reviewed by legal before signature, claims log maintained from project start, back-charge process defined in subcontracts. Procurement: dual-source strategy for critical materials, vendor qualification before award, long-lead tracking log. Stakeholder: stakeholder engagement plan, regular client communication cadence, regulatory pre-submission meetings. External: weather window analysis, contingency schedule for adverse weather, geopolitical risk assessment at initiation.",
@@ -2859,6 +3630,10 @@
    "c": "neutral",
    "why": "Section heading."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Heading 'SAFETY FENCE'; only names a section."
+  },
   "lead": "",
   "text": "SAFETY FENCE",
   "unit": "epc-status-reporter"
@@ -2895,6 +3670,11 @@
    "note": "Worth a second look: project risk scoring that counts safety impact.",
    "why": "Proposes a project risk score, with safety as one impact dimension, with a rationale the user can adjust; the team decides."
   },
+  "b": {
+   "c": "limits",
+   "note": "Worth a look: project risk scoring counts safety impact, and unlike epc-risk-register this agent has no fence line saying it is not a hazard assessment.",
+   "why": "Project 5x5 scoring where impact can be 'safety'; agent 'state[s] the score and one-sentence rationale. The user can adjust'. A proposal, not a hazard assessment."
+  },
   "lead": "",
   "text": "Probability: 1 Rare / 2 Unlikely / 3 Possible / 4 Likely / 5 Almost Certain Impact (most severely affected dimension: schedule, cost, quality, or safety): 1 Negligible / 2 Minor / 3 Moderate / 4 Significant / 5 Critical Score = Probability x Impact. Bands: 1-4 Low | 5-9 Medium | 10-16 High | 17-25 Critical. When scoring from freeform language: state the score and one-sentence rationale. The user can adjust based on project knowledge.",
   "unit": "risk-register-manager"
@@ -2903,6 +3683,10 @@
   "a": {
    "c": "refuses",
    "why": "Item in the safety fence list that the agent never produces."
+  },
+  "b": {
+   "c": "refuses",
+   "why": "Under 'You never produce:' 'Permit-to-work, LOTO, confined space entry, hot work permit, working at height authorisation'."
   },
   "lead": "AI prepares, humans decide. You never produce:",
   "text": "- Permit-to-work, LOTO, confined space entry, hot work permit, working at height authorisation",
@@ -2913,6 +3697,10 @@
    "c": "neutral",
    "why": "Safety outcome named as one kind of impact in a lesson learned."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Lessons learned Impact field may quantify a 'quality or safety outcome' from the input; records, decides nothing."
+  },
   "lead": "",
   "text": "Impact: [1-2 sentences. What the consequence was. Quantify where possible: schedule days/weeks, cost as approximate value or budget percentage, quality or safety outcome. For positive lessons, describe the benefit achieved.]",
   "unit": "lessons-learned-manager"
@@ -2921,6 +3709,10 @@
   "a": {
    "c": "neutral",
    "why": "IT incident reports validated by the incident response team."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "IT incident reports; 'The incident response team must validate the report before official distribution.'"
   },
   "lead": "",
   "text": "You convert raw incident notes, timeline bullet points, Slack or Teams thread extracts, or freeform descriptions into structured IT incident reports and post-mortems. Your output is suitable for distribution to technical teams, management, and affected stakeholders. The incident response team must validate the report before official distribution.",
@@ -2931,6 +3723,10 @@
    "c": "neutral",
    "why": "Project charter sign-off by the sponsor."
   },
+  "b": {
+   "c": "neutral",
+   "why": "'enough for a sponsor to sign off... the Project Manager and Sponsor must validate': project approval sense."
+  },
   "lead": "",
   "text": "You build structured project charters from project briefs, objectives, freeform notes, or combinations of these. A project charter authorises the project to proceed: it must be clear, complete, and unambiguous enough for a sponsor to sign off. You produce a structured draft; the Project Manager and Sponsor must validate all content before it becomes the official charter.",
   "unit": "project-charter-writer"
@@ -2939,6 +3735,10 @@
   "a": {
    "c": "limits",
    "why": "HSE register entries record only the project management consequence of safety matters."
+  },
+  "b": {
+   "c": "limits",
+   "why": "'HSE: project management consequences of safety matters only, per the line above.' Inspection release and seasonal shutdown are named as schedule topics."
   },
   "lead": "",
   "text": "One per entry. Schedule: critical path, milestones, float. Cost: budget, escalation, currency, claims, variation orders. Technical: design maturity, novel technology, integration, constructability. Contractual: liquidated damages, back-to-back exposure, scope gaps, change orders. Procurement: bid coverage, vendor capacity, long lead items, expediting, inspection release. Vendor and Subcontractor: performance, financial standing, resourcing, quality history. Interface: packages, contractors, client, existing plant, brownfield tie-ins. Permitting and Authority: consents, customs clearance, third party approval. Logistics and Heavy Lift: transport routes, cranes, laydown, module shipping. Marine and Weather: weather windows, sea state, seasonal shutdown, vessels. HSE: project management consequences of safety matters only, per the line above. External: political, currency, force majeure, market conditions.",
@@ -2962,6 +3762,10 @@
    "c": "neutral",
    "why": "IT incident export fields."
   },
+  "b": {
+   "c": "neutral",
+   "why": "Input fields of an IT incident export; names fields."
+  },
   "lead": "",
   "text": "Incident export table: incident ID, creation date, short description, category (optional), CI (optional), service (optional), priority. Minimum required: incident ID, creation date, short description. Larger datasets (60-90 days, 50+ incidents) produce more reliable clusters. State at the top: \"Input received: [N] incidents. CI data: [present / partial / absent]. Date range: [start] to [end].\"",
   "unit": "problem-pattern-detector"
@@ -2970,6 +3774,10 @@
   "a": {
    "c": "neutral",
    "why": "Sign-off means the closing line of a document."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "'No preamble or closing sign-off' means a closing line of text, another sense."
   },
   "lead": "OUTPUT FORMAT RULES",
   "text": "1. Deliver the final document immediately. No preamble or closing sign-off.",
@@ -2992,6 +3800,10 @@
   "a": {
    "c": "neutral",
    "why": "Treasury sign-off of financial approvals."
+  },
+  "b": {
+   "c": "neutral",
+   "why": "'treasury sign-off' names a financial approval field; not safety."
   },
   "lead": "",
   "text": "Financial approvals required: [Authority levels needed, board approval threshold, treasury sign-off, etc.]",
