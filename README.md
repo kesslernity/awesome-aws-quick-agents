@@ -12,11 +12,9 @@ An administrator can use `create-agent.json` in the same folder instead: it is t
 
 ## Videos
 
-Three short videos on AWS Quick, under four minutes each. Watch them in order in the [AWS Quick playlist](https://www.youtube.com/playlist?list=PLXC7umP7uZ9M).
+**[Watch the AWS Quick playlist on YouTube](https://www.youtube.com/playlist?list=PLXC7umP7uZ9M)**
 
-- [AWS Quick, explained](https://youtu.be/66Pr2JJ4qv4): what it is, who it's for and what it costs.
-- [Your first useful hour in AWS Quick](https://youtu.be/H0-C6tkqIrA): five real jobs, using the free prompts.
-- [AWS Quick Flows: a test run takes real actions](https://youtu.be/j84iLaOHRvw): building flows that only read first, then flows that wait for your yes.
+Short videos on AWS Quick, under four minutes each. Start with [AWS Quick, explained](https://youtu.be/66Pr2JJ4qv4): what it is, who it's for and what it costs. New videos join the playlist as they come out.
 
 ## The agents
 
