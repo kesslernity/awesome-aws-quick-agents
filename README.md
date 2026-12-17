@@ -2,6 +2,8 @@
 
 <!-- ready:start -->101<!-- ready:end --> ready-to-paste agents for AWS Quick. Each one does one job, such as a board paper, a risk register or a contract summary, from what the user pastes or attaches, and returns a draft a person checks.
 
+**Rolling AWS Quick out at work?** [The AWS Quick Deployment Kit, $97](https://store.kesslernity.com/l/aws-quick-deployment-kit?utm_source=github&utm_medium=readme&utm_campaign=awsq_agents&utm_content=first_screen_paid): 27 field guides, a 90-day plan, a governance checklist, ten agent configurations and worksheets. A paid product with its own terms.
+
 ## Make one in AWS Quick
 
 1. Pick an agent below and open its folder.
