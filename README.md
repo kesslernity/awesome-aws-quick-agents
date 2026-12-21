@@ -2,7 +2,11 @@
 
 <!-- ready:start -->101<!-- ready:end --> ready-to-paste agents for AWS Quick. Each does one job and returns a draft a person checks.
 
-**Rolling AWS Quick out at work?** [The AWS Quick Deployment Kit, $97](https://store.kesslernity.com/l/aws-quick-deployment-kit?utm_source=github&utm_medium=readme&utm_campaign=awsq_agents&utm_content=first_screen_paid): 27 field guides, a 90-day plan, a governance checklist, ten agent configurations and worksheets. A paid product with its own terms.
+> **Rolling AWS Quick out at work?** [The AWS Quick Deployment Kit, $97](https://store.kesslernity.com/l/aws-quick-deployment-kit?utm_source=github&utm_medium=readme&utm_campaign=awsq_agents&utm_content=first_screen_paid): a 90-day plan, the governance checklist and the cost math, paid once.
+>
+> **Free AI tips for work, every Tuesday:** the [AI at Work](https://newsletter.kesslernity.com/?utm_source=github&utm_medium=readme&utm_campaign=awsq_agents&utm_content=hero) newsletter, a four minute read.
+>
+> **All four free AWS Quick libraries:** [Skills](https://github.com/kesslernity/awesome-aws-quick-skills) · **Agents** (this page) · [Prompts](https://github.com/kesslernity/awesome-aws-quick-prompts) · [Flows](https://github.com/kesslernity/awesome-aws-quick-flows)
 
 ## Make one in AWS Quick
 
@@ -17,6 +21,19 @@ An administrator can use `create-agent.json` in the same folder instead: it is t
 **[Watch the AWS Quick playlist on YouTube](https://www.youtube.com/playlist?list=PLXC7umP7uZ9M)**
 
 Short videos on AWS Quick, under four minutes each. Start with [AWS Quick, explained](https://youtu.be/66Pr2JJ4qv4): what it is, who it's for and what it costs. New videos join the playlist as they come out.
+
+## The AWS Quick set
+
+Four free libraries for AWS Quick, from the same author:
+
+- [Skills](https://github.com/kesslernity/awesome-aws-quick-skills): add one once, then ask for the job in your own words.
+- **Agents** (this page): paste one in; each does one job and returns a draft.
+- [Prompts](https://github.com/kesslernity/awesome-aws-quick-prompts): copy one into Chat, Research, Spaces, Quick Sight or Flows.
+- [Flows](https://github.com/kesslernity/awesome-aws-quick-flows): a job Quick does the same way every time.
+
+**Newsletter:** [AI at Work](https://newsletter.kesslernity.com/?utm_source=github&utm_medium=readme&utm_campaign=awsq_agents&utm_content=aws_quick_set) is free and comes out every Tuesday. The [18 December issue](https://newsletter.kesslernity.com/p/free-for-aws-quick-136-skills-101-agents-30-prompts-15-flows-and-a-short-video-series?utm_source=github&utm_medium=readme&utm_campaign=awsq_agents&utm_content=aws_quick_set) covers all four libraries.
+
+**Rolling AWS Quick out at work?** [The AWS Quick Deployment Kit, $97](https://store.kesslernity.com/l/aws-quick-deployment-kit?utm_source=github&utm_medium=readme&utm_campaign=awsq_agents&utm_content=aws_quick_set) gives you a 90-day plan, the governance checklist and the cost math, paid once. Training others or reselling? [The Trainer & Reseller Licence, $997](https://store.kesslernity.com/l/aws-quick-deployment-kit-trainer?utm_source=github&utm_medium=readme&utm_campaign=awsq_agents&utm_content=aws_quick_set_trainer). Both are paid products with their own terms.
 
 ## The agents
 
