@@ -2,9 +2,11 @@
 
 <!-- ready:start -->101<!-- ready:end --> ready-to-paste agents for AWS Quick. Each does one job and returns a draft a person checks.
 
-**Want practical AI tips?** [AI at Work](https://newsletter.kesslernity.com/?utm_source=github&utm_medium=readme&utm_campaign=awsq_agents&utm_content=hero) is a free newsletter every Tuesday with practical AI tips for your work. A four minute read.
-
-**Rolling AWS Quick out at work?** [The AWS Quick Deployment Kit, $97](https://store.kesslernity.com/l/aws-quick-deployment-kit?utm_source=github&utm_medium=readme&utm_campaign=awsq_agents&utm_content=first_screen_paid): 27 field guides, a 90-day plan, a governance checklist, ten agent configurations and worksheets. A paid product with its own terms.
+> **Rolling AWS Quick out at work?** [The AWS Quick Deployment Kit, $97](https://store.kesslernity.com/l/aws-quick-deployment-kit?utm_source=github&utm_medium=readme&utm_campaign=awsq_agents&utm_content=first_screen_paid): a 90-day plan, the governance checklist and the cost math, paid once.
+>
+> **Free AI tips for work, every Tuesday:** the [AI at Work](https://newsletter.kesslernity.com/?utm_source=github&utm_medium=readme&utm_campaign=awsq_agents&utm_content=hero) newsletter, a four minute read.
+>
+> **All four free AWS Quick libraries:** [Skills](https://github.com/kesslernity/awesome-aws-quick-skills) · **Agents** (this page) · [Prompts](https://github.com/kesslernity/awesome-aws-quick-prompts) · [Flows](https://github.com/kesslernity/awesome-aws-quick-flows)
 
 ## Make one in AWS Quick
 
