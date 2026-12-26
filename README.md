@@ -16,6 +16,8 @@
 
 An administrator can use `create-agent.json` in the same folder instead: it is the body of a `CreateAgent` request, without the account ID.
 
+**Before you share an agent backed by a space:** test with harmless documents and two test accounts, one with access to the original resource and one without. AWS says linked Quick resources retain their own access permissions, but files uploaded directly to a space are available to everyone who can access that space. Check both accounts can see only what you intend them to see before attaching real work data. This is a proposed check, not a live test of these agents. [AWS Quick spaces documentation](https://docs.aws.amazon.com/quick/latest/userguide/working-with-spaces.html).
+
 ## Videos
 
 **[Watch the AWS Quick playlist on YouTube](https://www.youtube.com/playlist?list=PLXC7umP7uZ9M)**
